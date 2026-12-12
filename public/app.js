@@ -12,7 +12,7 @@ const pct=(v,t)=>t?Math.round(100*v/t):0
 const blank=()=>({log:{},marks:[],runs:[],s:null})
 let data=blank(),disk=true,view='',detail=null,idx=0,subset=[],filter={d:0,term:'',s:'',state:'',page:0}
 try{let temp=JSON.parse(localStorage.getItem(key));if(temp?.log)data=temp}catch{}
-function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch{disk=false}}
+function save(){if(linkState){changed();return}try{localStorage.setItem(key,JSON.stringify(data))}catch{disk=false}}
 save()
 function stats(ids=all){
  let seen=0,ok=0,count=0,errors=[]
@@ -22,8 +22,8 @@ function stats(ids=all){
 const mark=i=>data.marks.includes(i)
 function badge(i){return `<span class="square c${i}">${ic(dIcons[i],22)}</span>`}
 function head(active=0){
- $('header').innerHTML=`<div class="wrap top"><button class="brand" onclick="home()"><span class="logo">${ic('graduation-cap',27)}</span>Aula<span>ECEP</span></button><nav>${['Inicio','Banco de preguntas','Mi progreso'].map((x,n)=>btn(ic(['house','library-big','chart-no-axes-column'][n],18)+x,['home()','library()','progress()'][n],n===active?'active':'')).join('')}</nav>${btn(ic('circle-help',19)+'<span>Ayuda</span>','help()','plain help','Ayuda y fuentes')}</div>`
- $('footer').innerHTML=`<div class="wrap foot"><span>${ic(disk?'save':'circle-alert',15)} ${disk?'Tu progreso se guarda en este navegador':'Almacenamiento no disponible. El progreso se perderá al cerrar.'}</span>${btn('Fuentes y notas del banco','help()')}</div>`
+ $('header').innerHTML=`<div class="wrap top"><button class="brand" onclick="home()"><span class="logo">${ic('graduation-cap',27)}</span>Aula<span>ECEP</span></button><nav>${['Inicio','Banco de preguntas','Mi progreso'].map((x,n)=>btn(ic(['house','library-big','chart-no-axes-column'][n],18)+x,['home()','library()','progress()'][n],n===active?'active':'')).join('')}</nav><div class="row navTools">${syncBtn()}${btn(ic('circle-help',19)+'<span>Ayuda</span>','help()','plain help','Ayuda y fuentes')}</div></div>`
+ $('footer').innerHTML=`<div class="wrap foot"><span>${ic(disk?'save':'circle-alert',15)} ${disk?(linkState?'Progreso vinculado a tu cuenta personal':'Avance local · Conecta tus dispositivos para sincronizar'):'Almacenamiento no disponible. El progreso se perderá al cerrar.'}</span>${btn('Fuentes y notas del banco','help()')}</div>`
 }
 function move(){window.scrollTo({top:0,behavior:'instant'});main.focus({preventScroll:true})}
 function page(name,html,a=0){view=name;dlg.close();head(a);main.innerHTML=html;move()}
@@ -35,7 +35,7 @@ function help(){
  modal('Cómo estudiar',`<div class="guide"><b>Práctica con explicaciones</b><p>Elige un dominio o mezcla preguntas. Puedes pedir una pista, descartar alternativas con la × y comprobar tu respuesta. Tus errores pasan a repaso hasta que los aciertes. El marcador te permite guardar cualquier pregunta.</p>
  <b>Simulacro y repaso</b><p>Tienes 150 minutos para responder 60 preguntas. Puedes cambiar tus elecciones antes de entregar. El tiempo sigue corriendo aunque cierres el archivo. Al finalizar, revisa la explicación de cada pregunta y practica tus errores u omisiones.</p>
  <b>Teclado</b><p>Usa A–D o 1–4 para elegir, M para marcar y las flechas ← → para navegar. Esc cierra esta ventana.</p>
- <b>Procedencia y vigencia</b><p>Adaptación del <a href="https://claude.ai/artifact/V5wL1JWe817PuKzjzB6bXb" target="_blank" rel="noopener">simulador compartido</a>. El banco identifica 188 preguntas de 2017 a 2020 con claves del CPEIP, 30 de 2024 con claves propuestas y 38 de práctica. Las explicaciones son didácticas y las claves no se han cotejado una por una con los cuadernillos.</p><p>Las cifras y normas históricas corresponden al contexto de cada pregunta. Los casos con reservas se identifican en la revisión y se excluyen del simulacro. La distribución por dominio es orientativa. El porcentaje de aciertos no predice un nivel oficial.</p>
+ <b>Mi avance en otros dispositivos</b><p>Abre el enlace privado de tu tarjeta personal en cada dispositivo. Espera a ver «Sincronizado» antes de cambiar. El código es privado. Cualquier persona que tenga el enlace podrá ver y cambiar tu avance.</p><a href="/Solucionario-ECEP-2026.pdf" class="link" target="_blank" rel="noopener">Abrir solucionario en PDF</a><br><b>Procedencia y vigencia</b><p>Adaptación del <a href="https://claude.ai/artifact/V5wL1JWe817PuKzjzB6bXb" target="_blank" rel="noopener">simulador compartido</a>. El banco identifica 188 preguntas de 2017 a 2020 con claves del CPEIP, 30 de 2024 con claves propuestas y 38 de práctica. Las explicaciones son didácticas y las claves no se han cotejado una por una con los cuadernillos.</p><p>Las cifras y normas históricas corresponden al contexto de cada pregunta. Los casos con reservas se identifican en la revisión y se excluyen del simulacro. La distribución por dominio es orientativa. El porcentaje de aciertos no predice un nivel oficial.</p>
  <b>Fuentes para contrastar</b>${[
  ['Temario oficial EMTP 2026','https://evaluacionconocimientos.cl/coleccion/eee5b8a3-f463-48ec-b20e-15e8dfbf8d92/emtp_administracion_rrhh'],
  ['Código del Trabajo','https://www.bcn.cl/leychile/navegar?idNorma=207436'],
@@ -169,7 +169,7 @@ function quiz(top=true){
  view='quiz';dlg.close()
  let i=current(),q=bank[i],a=s.a[i],lock=s.done[i],end=s.pos===s.ids.length-1,count=Object.keys(s.a).length
  const at=s.pos+1+' de '+s.ids.length
- $('header').innerHTML=`<div class="wrap top quizhead">${btn(ic('arrow-left')+'Inicio','home()','plain')}<b>${s.title}</b>${s.end?'<b id="clock"></b>':btn(ic('pause',16)+'Salir y guardar','home()','plain pause')}</div>`
+ $('header').innerHTML=`<div class="wrap top quizhead">${btn(ic('arrow-left')+'Inicio','home()','plain')}<b>${s.title}</b>${syncBtn()}${s.end?'<b id="clock"></b>':btn(ic('pause',16)+'Salir y guardar','home()','plain pause')}</div>`
  $('footer').innerHTML=''
  main.innerHTML=`<div class="quizLayout"><article class="card question"><div class="spread"><span class="tag">Pregunta ${at}</span><div class="row">${btn(ic('grid-3x3',18),'mapDialog()','round mapToggle','Navegar preguntas')}${saveButton(i)}</div></div>
  <div class="sub">${bank[i].d} · ${dom[D(i)]} &nbsp; / &nbsp; ${q.id}</div>
@@ -252,14 +252,14 @@ function showReview(){
 }
 function progress(){
  let t=stats()
- page('progress',`<h1>Mi progreso</h1><p>La precisión considera todos tus intentos corregidos. Las omisiones solo afectan el resultado de la sesión.</p>
+ page('progress',`<div class="spread"><h1>Mi progreso</h1>${btn(ic('save',17)+(linkState?'Gestionar sincronización':'Conectar dispositivos'),'account()','primary')}</div><p>La precisión considera todos tus intentos corregidos. Las omisiones solo afectan el resultado de la sesión.</p>
  <div class="layout proglayout"><section class="card domains"><div class="secthead"><h2>Avance por dominio</h2><small>Preguntas vistas</small></div>${domainRows(true)}</section>
  <aside>${progressCard()}<section class="card history"><h2>Sesiones terminadas</h2>${data.runs.map((r,j)=>`<button onclick="summary(${j})" class="resultline"><div><b>${r.title}</b><small>${new Date(r.date).toLocaleDateString('es-CL')} · ${r.ids.length} preguntas</small></div><b>${grade(r).p}%</b>${ic('chevron-right',16)}</button>`).join('')||'<p>Cuando termines tu primera práctica, aquí podrás revisar tus respuestas.</p>'}</section>
  ${btn(ic('trash-2',15)+'Borrar historial','resetData()','plain')}</aside></div>`,2)
  $('.prog .full').outerHTML=btn('Repasar errores ('+t.errors.length+') '+ic('arrow-right',16),"special('errors')",'textlink full')
 }
 function resetData(){
- modal('¿Borrar todo el historial?',`<p>Se eliminarán tus resultados, marcadores y la sesión en curso de este navegador. Esta acción es irreversible.</p><div class="actions">${btn('Cancelar','dlg.close()','outline')}${btn('Borrar todo','erase()','danger')}</div>`)
+ modal('¿Borrar todo el historial?',`<p>Se eliminarán tus resultados, marcadores y la sesión en curso ${linkState?'en todos tus dispositivos sincronizados':'de este navegador'}. Esta acción es irreversible.</p><div class="actions">${btn('Cancelar','dlg.close()','outline')}${btn('Borrar todo','erase()','danger')}</div>`)
 }
 function erase(){data=blank();save();home()}
 function library(state='',back=false){
@@ -316,4 +316,4 @@ document.addEventListener('keydown',e=>{
  else if(k==='M')toggleMark(view==='quiz'?current():detail[idx])
  else if(j>=0&&k.length===1&&view==='quiz')pick(j%4)
 })
-home();tick();setInterval(tick,500)
+bootSync();tick();setInterval(tick,500)

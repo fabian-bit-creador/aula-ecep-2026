@@ -1,1 +1,220 @@
-// Sincronización entre dispositivos
+// The browser keeps the personal code. Only a separate proof and encrypted data go to Vercel.
+const syncStore='aula-ecep-link-v1'
+let linkState=null, syncMessage='Conectar', syncing=false, pendingTimer=0, syncConflict=null
+const encoder=new TextEncoder()
+const digest=async s=>new Uint8Array(await crypto.subtle.digest('SHA-256',encoder.encode(s)))
+const hex=b=>Array.from(b,n=>n.toString(16).padStart(2,'0')).join('')
+const keyFor=async code=>crypto.subtle.importKey('raw',await digest('aula-data-1:'+code),'AES-GCM',false,['encrypt','decrypt'])
+async function seal(value,code){
+ const iv=crypto.getRandomValues(new Uint8Array(12))
+ const blob=await crypto.subtle.encrypt({name:'AES-GCM',iv},await keyFor(code),encoder.encode(JSON.stringify(value)))
+ const bytes=new Uint8Array(12+blob.byteLength)
+ bytes.set(iv);bytes.set(new Uint8Array(blob),12)
+ let out=''
+ for(let k=0;k<bytes.length;k+=8192)out+=String.fromCharCode(...bytes.subarray(k,k+8192))
+ return btoa(out)
+}
+async function unseal(envelope,code){
+ const arr=Uint8Array.from(atob(envelope),x=>x.charCodeAt(0))
+ const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:arr.subarray(0,12)},await keyFor(code),arr.subarray(12))
+ return validateProgress(JSON.parse(new TextDecoder().decode(bytes)))
+}
+function validateProgress(d){
+ const id=v=>Number.isInteger(v)&&v>=0&&v<bank.length
+ const ids=ls=>Array.isArray(ls)&&ls.every(id)&&new Set(ls).size===ls.length
+ const obj=o=>o&&typeof o==='object'&&!Array.isArray(o)
+ const map=(m,valid)=>obj(m)&&Object.entries(m).every(([k,v])=>String(+k)===k&&id(+k)&&valid(v))
+ const choice=a=>Number.isInteger(a)&&a>=0&&a<4
+ const record=r=>obj(r)&&ids(r.ids)&&r.ids.length&&typeof r.title==='string'&&/^[\p{L}\p{N} .-]{1,80}$/u.test(r.title)&&map(r.a,choice)
+ const flag=v=>typeof v==='boolean'
+ const positive=n=>Number.isSafeInteger(n)&&n>=0
+ if(!obj(d)||!ids(d.marks)||!map(d.log,l=>obj(l)&&positive(l.count)&&positive(l.ok)&&l.ok<=l.count&&flag(l.last))||
+ !Array.isArray(d.runs)||!d.runs.every(r=>record(r)&&positive(r.date)&&positive(r.hints||0))||
+ !(d.s===null||record(d.s)&&positive(d.s.pos)&&d.s.pos<d.s.ids.length&&map(d.s.hint,flag)&&map(d.s.cut,v=>Array.isArray(v)&&v.every(choice))&&map(d.s.done,flag)&&(d.s.end===null||positive(d.s.end))))throw Error('invalid')
+ return d
+}
+function hasProgress(d){return d.s||d.runs.length||d.marks.length||Object.keys(d.log).length}
+async function cloudRequest(code,version,payload){
+ const proof=hex(await digest('aula-proof-1:'+code))
+ const headers={Authorization:'Bearer '+proof}
+ if(version||payload)headers['x-progress-version']=version||'new'
+ if(payload)headers['Content-Type']='application/json'
+ const r=await fetch('/api/progress',{method:payload?'PUT':'GET',headers,body:payload?JSON.stringify({payload}):undefined,cache:'no-store',signal:AbortSignal.timeout(18000),keepalive:!!payload&&payload.length<60000})
+ if(r.status===204)return null
+ if(!r.ok)throw Error(String(r.status))
+ return r.json()
+}
+function setSync(msg){
+ syncMessage=msg
+ document.querySelectorAll('[data-online]').forEach(x=>{x.textContent=msg;x.classList.toggle('warning',/Pendiente|Conflicto|Error|Reintentar/.test(msg))})
+}
+function syncBtn(){
+ return '<button class="syncBtn" onclick="account()"><i></i><span data-online>'+syncMessage+'</span></button>'
+}
+function cacheLink(){
+ try{localStorage.setItem(syncStore,JSON.stringify({...linkState,data}))}catch{disk=false}
+}
+function changed(){
+ if(!linkState)return
+ linkState.dirty=true;linkState.change=crypto.randomUUID();cacheLink()
+ setSync(syncConflict?'Conflicto':'Guardando…')
+ clearTimeout(pendingTimer);pendingTimer=setTimeout(syncNow,420)
+}
+function redraw(){
+ if(view==='quiz'&&data.s)quiz()
+ else if(view==='progress')progress()
+ else if(view==='bank')library('',true)
+ else home()
+}
+function syncFailure(e){
+ if(e.message==='401')return 'Código incorrecto. Usa el código completo de tu tarjeta personal.'
+ if(e.message==='503')return 'Vercel no pudo acceder al almacenamiento privado. Inténtalo más tarde.'
+ if(e.message==='invalid'||e.name==='OperationError')return 'Los datos recibidos no se pudieron validar. Tu copia local sigue intacta.'
+ return 'No se pudo conectar con el servidor. Comprueba tu conexión y vuelve a intentarlo.'
+}
+let lastError=''
+async function syncNow(){
+ if(!linkState||syncing||syncConflict)return
+ if(!navigator.onLine){setSync(linkState.dirty?'Pendiente':'Sin conexión');return}
+ syncing=true
+ const currentLink=linkState,change=linkState.change
+ try{
+  if(linkState.dirty){
+   setSync('Guardando…')
+   const payload=await seal(data,linkState.code)
+   const result=await cloudRequest(linkState.code,linkState.version,payload)
+   if(linkState!==currentLink)return
+   linkState.version=result.version
+   if(change===linkState.change)linkState.dirty=false
+   cacheLink()
+  }else{
+   const fresh=await cloudRequest(linkState.code,linkState.version)
+   if(linkState!==currentLink)return
+   if(fresh?.payload&&fresh.version!==linkState.version){
+    const value=await unseal(fresh.payload,linkState.code)
+    if(linkState!==currentLink)return
+    if(linkState.dirty)throw Error('409')
+    if(dlg.open||view==='summary'||view==='detail'){setSync('Nueva versión');return}
+    data=value;linkState.version=fresh.version;cacheLink();redraw();tick()
+   }
+  }
+  lastError='';setSync(linkState.dirty?'Guardando…':'Sincronizado')
+ }catch(e){
+  if(linkState!==currentLink)return
+  lastError=syncFailure(e)
+  if(e.message==='409'){
+   try{
+    const fresh=await cloudRequest(linkState.code)
+    if(!fresh?.payload||currentLink!==linkState)throw Error()
+    const other=await unseal(fresh.payload,currentLink.code)
+    if(JSON.stringify(other)===JSON.stringify(data)){
+     linkState.version=fresh.version;linkState.dirty=false;cacheLink();setSync('Sincronizado');return
+    }
+    syncConflict={data:other,version:fresh.version};setSync('Conflicto')
+    if(!dlg.open)chooseConflict()
+   }catch{setSync('Pendiente')}
+  }else setSync(linkState.dirty?'Pendiente':'Reintentar')
+ }finally{
+  syncing=false
+  if(linkState?.dirty&&change!==linkState.change&&!syncConflict)setTimeout(syncNow,50)
+ }
+}
+const describe=d=>d.runs.length+' sesiones · '+d.marks.length+' guardadas'+(d.s?' · '+d.s.title+', pregunta '+(d.s.pos+1):'')
+function chooseConflict(){
+ modal('Avance en dos dispositivos',`<p>Ambos dispositivos cambiaron desde la última sincronización. Elige qué avance conservar. Puedes descargar una copia antes de decidir.</p>
+ <p><b>En la nube</b><br>${esc(describe(syncConflict.data))}</p>
+ <p><b>En este dispositivo</b><br>${esc(describe(data))}</p>
+ ${btn('Descargar copia local','backup()','textlink')}<br>${btn('Descargar copia de la nube','backup(syncConflict.data)','textlink')}
+ ${btn('Usar avance de la nube','resolveSync(false)','primary wide')}
+ ${btn('Reemplazar la nube con este dispositivo','resolveSync(true)','outline wide')}`)
+}
+function resolveSync(useLocal){
+ linkState.version=syncConflict.version
+ if(!useLocal)data=syncConflict.data
+ linkState.dirty=useLocal;syncConflict=null;cacheLink();redraw();syncNow()
+}
+function account(){
+ if(syncConflict)return chooseConflict()
+ if(!linkState){
+  modal('Conectar mi progreso',`<p>Abre el enlace de tu tarjeta personal en cada dispositivo o escribe tu código. Tu avance se guardará cifrado en Vercel.</p>
+  <form onsubmit="event.preventDefault();pair(document.getElementById('code').value)">
+  <label for="code">Código personal</label><input type="password" id="code" required autocomplete="off" placeholder="Pega tu código aquí" style="width:100%">
+  <small style="margin-top:10px">Este navegador recordará tu código. Úsalo solo en dispositivos de confianza.</small>
+  <p id="syncError" role="alert"></p><button class="primary wide" id="pairButton">Conectar dispositivo</button></form>${backupTools()}`)
+ }else{
+  modal('Mi progreso en la nube',`<p><b data-online>${esc(syncMessage)}</b></p><p>${lastError?esc(lastError):'Tu código personal conecta tus dispositivos. En el siguiente dispositivo abre el mismo enlace privado. Antes de cambiar, espera a ver «Sincronizado».'}</p>
+  ${btn('Actualizar ahora','dlg.close();syncNow()','primary wide')}${backupTools()}
+  ${btn('Desconectar este dispositivo','unlinkDevice()','outline wide')}`)
+ }
+}
+async function pair(input){
+ const code=input.toLowerCase().replace(/[-\s]/g,'')
+ const setError=msg=>{if($('#syncError'))$('#syncError').textContent=msg}
+ if(!/^[a-f0-9]{48}$/.test(code))return setError('Comprueba que el código tenga 48 caracteres.')
+ if(linkState)return syncNow()
+ const submit=$('#pairButton')
+ if(submit){submit.disabled=true;submit.textContent='Conectando…'}
+ try{
+  const fresh=await cloudRequest(code)
+  const remote=fresh.payload?await unseal(fresh.payload,code):null
+  if(!dlg.open||submit!==$('#pairButton'))return
+  const local=hasProgress(data)
+  linkState={code,version:fresh.version,dirty:false,change:crypto.randomUUID()}
+  if(remote){
+   if(local&&JSON.stringify(data)!==JSON.stringify(remote)){
+    linkState.version=null;linkState.dirty=true;cacheLink();syncConflict={data:remote,version:fresh.version}
+    setSync('Conflicto');return chooseConflict()
+   }
+   data=remote
+  }
+  if(!remote)changed()
+  else{cacheLink();setSync('Sincronizado')}
+  home();tick()
+  if(!remote)syncNow()
+ }catch(e){setError(syncFailure(e))}
+ finally{if(submit){submit.disabled=false;submit.textContent='Conectar dispositivo'}}
+}
+function unlinkDevice(){
+ if(linkState.dirty||syncing){dlg.close();syncNow();return}
+ modal('¿Desconectar este navegador?',`<p>Se quitarán la clave y la copia sincronizada de este navegador. El historial sigue en Vercel. Necesitarás tu tarjeta personal para volver a entrar.</p>
+ ${btn('Desconectar','removeLink()','outline wide')}`)
+}
+function removeLink(){
+ if(linkState?.dirty)return
+ localStorage.removeItem(syncStore);location.reload()
+}
+function backupTools(){
+ return `<div class="backup">${btn('Exportar avance','backup()','textlink')}${btn('Importar copia',"$('input[type=file]').click()",'textlink')}<input hidden type="file" accept=".json" onchange="restoreFile(this)"></div>`
+}
+function backup(value=data){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(value)],{type:'application/json'}));a.download='Mi-avance-ECEP.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+}
+let imported=null
+async function restoreFile(input){
+ if(!input.files[0])return
+ try{
+  if(input.files[0].size>1400000)throw Error()
+  imported=validateProgress(JSON.parse(await input.files[0].text()))
+  modal('Importar mi avance',`<p>${esc(describe(imported))}</p><p>Se reemplazará el avance ${linkState?'sincronizado en todos tus dispositivos':'de este navegador'}.</p>${btn('Guardar copia actual','backup()','textlink')}${btn('Importar y reemplazar','applyImport()','primary wide')}`)
+ }catch{modal('Copia no válida','<p>Elige un archivo JSON exportado desde el simulador.</p>')}
+}
+function applyImport(){data=imported;imported=null;save();home();tick()}
+function bootSync(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(syncStore))
+  if(saved?.code){
+   data=validateProgress(saved.data);delete saved.data;linkState=saved;setSync(saved.dirty?'Pendiente':'Actualizando…')
+  }
+ }catch{}
+ const code=new URLSearchParams(location.hash.slice(1)).get('vincular')
+ if(code)history.replaceState({},'',location.pathname)
+ home()
+ if(code&&!linkState){account();pair(code)}
+ if(linkState)syncNow()
+ setInterval(()=>{if(!document.hidden)syncNow()},30000)
+ window.addEventListener('online',syncNow)
+ window.addEventListener('offline',()=>setSync(linkState?'Sin conexión':'Conectar'))
+ window.addEventListener('focus',syncNow)
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden||linkState?.dirty)syncNow()})
+ window.addEventListener('storage',e=>{if(e.key===syncStore&&e.newValue===null)location.reload()})
+}
