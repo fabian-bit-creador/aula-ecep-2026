@@ -64,6 +64,7 @@ function redraw(){
  if(view==='quiz'&&data.s)quiz()
  else if(view==='progress')progress()
  else if(view==='bank')library('',true)
+ else if(view==='taller')head(3)
  else home()
 }
 function syncFailure(e){

@@ -1,6 +1,8 @@
 # Aula ECEP 2026
 
-Simulador personal de Administración, mención Recursos Humanos. Incluye 256 preguntas, práctica por dominio, simulacros de 60 preguntas y un [solucionario en PDF](public/Solucionario-ECEP-2026.pdf).
+Simulador personal de Administración, mención Recursos Humanos. Incluye 256 preguntas, práctica por dominio, simulacros de 60 preguntas, un taller de cálculo con 12 tipos de ejercicios de datos al azar y un [solucionario en PDF](public/Solucionario-ECEP-2026.pdf).
+
+El taller de cálculo (public/taller.js) genera ejercicios de remuneraciones, finiquitos, impuesto único, seguro de cesantía, honorarios, IVA e importaciones, con la solución paso a paso. Sus cifras de UF, UTM, topes y comisiones son datos del ejercicio. Los intentos del taller se guardan solo en el navegador.
 
 ## Cómo estudiar desde varios dispositivos
 
