@@ -1,0 +1,319 @@
+'use strict'
+const $=s=>document.querySelector(s), main=$('main'), dlg=$('dialog'), key='aula-ecep-admin-26-v1'
+const all=bank.map((q,i)=>i), dom=['Todos los dominios','Contabilidad y gestión tributaria','Planificación y atención de clientes','Organización de la empresa','Gestión de Recursos Humanos','Desarrollo y seguridad de las personas','Competencias genéricas','Currículum y enseñanza EMTP']
+const dIcons=['layers','calculator','target','building-2','users-round','shield-check','laptop','graduation-cap']
+const D=i=>+bank[i].d[1], pool=(d,ids=all)=>ids.filter(i=>!+d||D(i)==d)
+const letters='ABCD', correct=(i,a)=>bank[i].key===letters[a], ans=i=>letters.indexOf(bank[i].key)
+const src=q=>q.src==='oficial'?'Clave histórica · CPEIP':q.src==='2024'?'Clave propuesta · no oficial':'Práctica · no oficial'
+const ic=(id,size=19)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" aria-hidden="true"><use href="#${id}"/></svg>`
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const btn=(title,click,cls='plain',label='')=>`<button class="${cls}" onclick="${click}" ${label?'aria-label="'+label+'" title="'+label+'"':''}>${title}</button>`
+const pct=(v,t)=>t?Math.round(100*v/t):0
+const blank=()=>({log:{},marks:[],runs:[],s:null})
+let data=blank(),disk=true,view='',detail=null,idx=0,subset=[],filter={d:0,term:'',s:'',state:'',page:0}
+try{let temp=JSON.parse(localStorage.getItem(key));if(temp?.log)data=temp}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch{disk=false}}
+save()
+function stats(ids=all){
+ let seen=0,ok=0,count=0,errors=[]
+ ids.forEach(i=>{let l=data.log[i];if(l){seen++;ok+=l.ok;count+=l.count;if(!l.last)errors.push(i)}})
+ return {seen,ok,count,errors,rate:count?pct(ok,count)+' %':'—',p:pct(seen,ids.length)}
+}
+const mark=i=>data.marks.includes(i)
+function badge(i){return `<span class="square c${i}">${ic(dIcons[i],22)}</span>`}
+function head(active=0){
+ $('header').innerHTML=`<div class="wrap top"><button class="brand" onclick="home()"><span class="logo">${ic('graduation-cap',27)}</span>Aula<span>ECEP</span></button><nav>${['Inicio','Banco de preguntas','Mi progreso'].map((x,n)=>btn(ic(['house','library-big','chart-no-axes-column'][n],18)+x,['home()','library()','progress()'][n],n===active?'active':'')).join('')}</nav>${btn(ic('circle-help',19)+'<span>Ayuda</span>','help()','plain help','Ayuda y fuentes')}</div>`
+ $('footer').innerHTML=`<div class="wrap foot"><span>${ic(disk?'save':'circle-alert',15)} ${disk?'Tu progreso se guarda en este navegador':'Almacenamiento no disponible. El progreso se perderá al cerrar.'}</span>${btn('Fuentes y notas del banco','help()')}</div>`
+}
+function move(){window.scrollTo({top:0,behavior:'instant'});main.focus({preventScroll:true})}
+function page(name,html,a=0){view=name;dlg.close();head(a);main.innerHTML=html;move()}
+function modal(title,html){
+ dlg.innerHTML=`<div class="spread"><h2 id="modalTitle">${title}</h2>${btn(ic('x'),'dlg.close()','round','Cerrar')}</div>${html}`
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0
+}
+function help(){
+ modal('Cómo estudiar',`<div class="guide"><b>Práctica con explicaciones</b><p>Elige un dominio o mezcla preguntas. Puedes pedir una pista, descartar alternativas con la × y comprobar tu respuesta. Tus errores pasan a repaso hasta que los aciertes. El marcador te permite guardar cualquier pregunta.</p>
+ <b>Simulacro y repaso</b><p>Tienes 150 minutos para responder 60 preguntas. Puedes cambiar tus elecciones antes de entregar. El tiempo sigue corriendo aunque cierres el archivo. Al finalizar, revisa la explicación de cada pregunta y practica tus errores u omisiones.</p>
+ <b>Teclado</b><p>Usa A–D o 1–4 para elegir, M para marcar y las flechas ← → para navegar. Esc cierra esta ventana.</p>
+ <b>Procedencia y vigencia</b><p>Adaptación del <a href="https://claude.ai/artifact/V5wL1JWe817PuKzjzB6bXb" target="_blank" rel="noopener">simulador compartido</a>. El banco identifica 188 preguntas de 2017 a 2020 con claves del CPEIP, 30 de 2024 con claves propuestas y 38 de práctica. Las explicaciones son didácticas y las claves no se han cotejado una por una con los cuadernillos.</p><p>Las cifras y normas históricas corresponden al contexto de cada pregunta. Los casos con reservas se identifican en la revisión y se excluyen del simulacro. La distribución por dominio es orientativa. El porcentaje de aciertos no predice un nivel oficial.</p>
+ <b>Fuentes para contrastar</b>${[
+ ['Temario oficial EMTP 2026','https://evaluacionconocimientos.cl/coleccion/eee5b8a3-f463-48ec-b20e-15e8dfbf8d92/emtp_administracion_rrhh'],
+ ['Código del Trabajo','https://www.bcn.cl/leychile/navegar?idNorma=207436'],
+ ['DT · Jornada ordinaria de 42 horas','https://www.dt.gob.cl/legislacion/1624/w3-article-129189.html'],
+ ['SII · Actualización de actividades','https://www.sii.cl/servicios_online/docs/guia_actualizar_domicilio_actividad_economica_sucursales.pdf'],
+ ['Prevención de riesgos · DS 44','https://www.bcn.cl/leychile/navegar?idNorma=1205298']
+ ].map(([x,u])=>`<a class="link" href="${u}" target="_blank" rel="noopener">${x} ${ic('external-link',15)}</a>`).join('')}</div>`)
+}
+function progressCard(){
+ const t=stats()
+ return `<article class="card prog"><div class="spread"><h2>Mi progreso</h2>${ic('chart-no-axes-column',22)}</div>
+ <div class="stats"><div class="ring" style="--p:${t.p}%"><div><strong>${t.p}%</strong><small>del banco</small></div></div>
+ <div class="numbers">${[['Vistas',t.seen+' <em>/ 256</em>','files'],['Precisión',t.rate,'target'],['Sesiones',data.runs.length,'history']].map(([x,y,z])=>`<div>${ic(z,17)} ${x}<b>${y}</b></div>`).join('')}</div></div>
+ ${btn('Ver estadísticas '+ic('arrow-right',16),'progress()','textlink full')}</article>`
+}
+function domainRows(report=false){
+ return dom.slice(1).map((name,j)=>{let d=j+1,ls=pool(d),t=stats(ls)
+ return `<button class="domain" onclick="configure(${d})">${badge(d)}<div class="domainText"><b>${name}</b><small>${report?t.seen+' de '+ls.length+' vistas · Precisión '+t.rate:ls.length+' preguntas'}</small></div><div class="track" aria-hidden="true"><div style="width:${t.p}%"></div></div><span class="dpct">${t.p}%</span>${ic('chevron-right',18)}</button>`}).join('')
+}
+function home(){
+ let t=stats(),s=data.s
+ page('home',`<div class="spread intro"><div><div class="title"><h1>Administración</h1><span class="tag">ECEP 2026</span></div><p>Mención Recursos Humanos <span>·</span> Educación Media Técnico Profesional</p></div>
+ ${btn(ic('zap',18)+'Práctica rápida','configure(0)','primary')}</div>
+ ${s?`<div class="card resume">${ic('history')}<div><b>${s.title} en curso</b><small>Pregunta ${s.pos+1} de ${s.ids.length} ${s.end?'· El tiempo sigue corriendo':''}</small></div>${btn('Continuar '+ic('arrow-right',16),'quiz()','primary')}</div>`:''}
+ <div class="layout"><section class="hero"><div class="heroCopy"><span class="eyebrow">${ic('timer',16)} MODO EXAMEN</span><h2>Simulacro completo</h2><div class="meta">${ic('files',18)} 60 preguntas <i></i>${ic('clock-3',18)} 2 h 30 min</div>${btn('Iniciar simulacro '+ic('arrow-right',19),'exam()','white')}</div>${$('#illustration').innerHTML}</section>
+ ${progressCard()}
+ <section class="card domains"><div class="secthead"><h2>Práctica por dominio</h2><small>7 dominios</small></div>${domainRows()}</section>
+ <aside><section class="card review"><h2>Repaso inteligente</h2>
+ ${[['Mis errores',t.errors.length,'rotate-ccw','errors'],['Guardadas',data.marks.length,'bookmark','saved']].map(([label,num,icon,k],j)=>`<button class="shortcut" onclick="special('${k}')"><span class="square ${j?'c7':'coral'}">${ic(icon,20)}</span>${label}<span class="num">${num}</span>${ic('chevron-right',17)}</button>`).join('')}</section>
+ <section class="tip"><div class="row">${ic('lightbulb',22)}<b>Consejo de estudio</b></div><p>${t.errors.length?'Antes de reintentar, explica con tus palabras qué dato del enunciado cambia la respuesta.':'Al calcular remuneraciones, separa los haberes imponibles de las asignaciones antes de aplicar los descuentos.'}</p>${btn(t.errors.length?'Repasar errores '+ic('arrow-right',16):'Practicar remuneraciones '+ic('arrow-right',16),t.errors.length?"special('errors')":'salary()','textlink')}</section></aside></div>`)
+}
+function choice(x,v){return `<option value="${v}">${x}</option>`}
+function checkActive(fn){
+ if(!data.s)return fn()
+ modal('Hay una sesión en curso',`<p>Puedes continuarla o iniciar otra. Si la reemplazas, perderás las respuestas sin corregir. Los aciertos y errores ya comprobados se conservan.</p><div class="actions">${btn('Reemplazar sesión','replace()','outline')}${btn('Continuar sesión','quiz()','primary')}</div>`)
+ window.replace=fn
+}
+function exam(){
+ checkActive(()=>modal('Simulacro completo',`<p>60 preguntas de los siete dominios. Tendrás 2 horas y 30 minutos. Podrás marcar preguntas y modificar tus respuestas hasta entregar.</p><div class="notice">${ic('clock-3')}<div>La corrección se muestra al final. El tiempo sigue corriendo si sales y la prueba se entrega al agotarse.</div></div>
+ <label>Origen de las preguntas<select id="origin">${choice('CPEIP 2017–2020 y forma 2024','formas')}${choice('Todo el banco, incluida la práctica','all')}</select></label>
+ <small>Las claves de 2024 son propuestas. Usa los datos y normas de cada año. Se excluyen los casos con reservas. El reparto por dominio es orientativo.</small>${btn('Comenzar ahora '+ic('arrow-right',18),'startExam()','primary wide')}`))
+}
+function shuffle(ids){let a=[...ids];for(let k=a.length-1;k>0;k--){let j=Math.floor(Math.random()*(k+1));[a[j],a[k]]=[a[k],a[j]]}return a}
+function startExam(){
+ let ls=all.filter(i=>!bank[i].caution&&($('#origin').value==='all'||bank[i].src!=='nueva'))
+ let ids=[6,6,5,22,5,6,10].flatMap((n,j)=>shuffle(pool(j+1,ls)).slice(0,n))
+ ids.push(...shuffle(ls.filter(i=>!ids.includes(i))).slice(0,60-ids.length))
+ start(shuffle(ids),'Simulacro',true)
+}
+function configure(d=0){
+ checkActive(()=>{modal(d?'Práctica por dominio':'Práctica rápida',`<p>Recibe una explicación después de cada respuesta. Puedes usar pistas y avanzar a tu ritmo.</p>
+ <label>Dominio<select id="dom" onchange="counts()">${dom.map(choice).join('')}</select></label>
+ <label>Origen<select id="origin" onchange="counts()">${choice('Todas las preguntas','')}${choice('CPEIP 2017–2020','oficial')}${choice('Forma 2024 · clave propuesta','2024')}${choice('Práctica adicional','nueva')}</select></label>
+ <label>Preguntas<select id="n"></select></label>
+ <label class="flexcheck"><input type="checkbox" id="first" checked> Priorizar preguntas que aún no he visto</label>${btn('Comenzar práctica '+ic('arrow-right',18),'train()','primary wide')}`)
+ $('#dom').value=d;counts()})
+}
+function selection(){return pool($('#dom').value).filter(i=>!$('#origin').value||bank[i].src===$('#origin').value)}
+function counts(){
+ let n=selection().length
+ $('#n').innerHTML=[5,10,20,40].filter(v=>v<n).map(v=>choice(v+' preguntas',v)).join('')+choice(n?'Todas ('+n+')':'Sin preguntas',n)
+ $('#n').value=Math.min(10,n);dlg.querySelector('.wide').disabled=!n
+}
+function train(){
+ let ids=shuffle(selection())
+ if($('#first').checked)ids.sort((i,j)=>Number(!!data.log[i])-Number(!!data.log[j]))
+ start(ids.slice(0,+$('#n').value),+$('#dom').value?'Dominio '+$('#dom').value:'Práctica rápida')
+}
+function salary(){checkActive(()=>start(shuffle([17,18,19,20,31,68,70,71,72,76,145,146,147,148,149,150,151,195,240,241]).slice(0,10),'Remuneraciones'))}
+function special(k){
+ const errors=k==='errors',ids=errors?stats().errors:data.marks
+ if(!ids.length)return modal(errors?'Sin errores pendientes':'Sin preguntas guardadas',`<p>${errors?'Aquí aparecerán las preguntas que respondas mal. Saldrán de esta lista cuando las aciertes.':'Usa el marcador de una pregunta para guardarla y volver a estudiarla aquí.'}</p>${btn('Explorar preguntas','library()','primary wide')}`)
+ library(k)
+}
+function start(ids,title,timed=false){
+ if(!ids.length)return
+ data.s={ids,title,pos:0,a:{},cut:{},hint:{},done:{},end:timed?Date.now()+9000000:null,started:Date.now()}
+ save();quiz()
+}
+function stem(q){
+ let out=[],block=[],tab=false
+ function flush(){
+  if(!block.length)return
+  if(tab){let len=Math.min(...block.map(x=>x.search(/\S/))),lines=block.map(x=>x.slice(len))
+   if(lines.length>1&&lines.every(x=>x.trim().split(/\s{2,}/).length===2)){
+    out.push('<div class="gridtable">'+lines.map(x=>x.trim().split(/\s{2,}/).map(v=>'<span>'+esc(v)+'</span>').join('')).join('')+'</div>')
+   }else out.push('<pre tabindex="0">'+esc(lines.join('\n'))+'</pre>')
+  }else out.push('<p>'+esc(block.map(x=>x.trim()).join(' '))+'</p>')
+  block=[]
+ }
+ q.raw.forEach(x=>{if(!x.trim()){if(!tab)flush();return}
+  const istab=/\S {3,}\S/.test(x)||x.search(/\S/)>9
+  if(tab!==istab)flush();tab=istab;block.push(x)
+ });flush()
+ return '<div class="stem">'+out.join('')+'</div>'
+}
+function saveButton(i){
+ return btn(ic(mark(i)?'bookmark-check':'bookmark',21),`toggleMark(${i})`,'round flag '+(mark(i)?'marked':''),mark(i)?'Quitar de guardadas':'Guardar pregunta')
+}
+function toggleMark(i){
+ data.marks=mark(i)?data.marks.filter(x=>x!==i):[...data.marks,i];save()
+ if(view==='quiz')quiz(false);else if(view==='detail')showDetail(false);else paintBank()
+}
+function response(i,a,study=false){
+ const q=bank[i],ok=correct(i,a),empty=a==null,k=ans(i)
+ let distractor=q.why?.[a]||''
+ if(!distractor&&!empty&&!ok&&!q.caution&&q.opts.every(x=>/^\$[\s\d.]+$/.test(x))){
+ let amount=j=>Number(q.opts[j].replace(/[^0-9]/g,'')),delta=amount(a)-amount(k)
+ if(delta)distractor='Tu resultado queda $'+Math.abs(delta).toLocaleString('es-CL')+' por '+(delta>0?'encima':'debajo')+' de la clave. Compara esa diferencia con las partidas del cálculo.'
+ }
+ let title=study?'Solución':empty?'Sin responder':ok?'¡Correcto!':'Revisa tu respuesta'
+ if(q.caution&&!study)title=empty?'Sin responder':ok?'Coincide con la clave':'Difiere de la clave'
+ return `<section class="feedback" id="feedback" aria-live="polite" tabindex="-1">
+ <div class="resTitle ${ok||study?'green':'red'}">${ic(ok||study?'circle-check':'circle-alert',23)} ${title}</div>
+ <h3>${q.caution||q.src==='2024'?'Clave del banco':'Respuesta correcta'} · ${q.key}</h3><p>${esc(q.opts[k])}</p>
+ ${!empty&&!ok?`<div class="wrong"><b>Elegiste ${letters[a]}</b> · ${esc(q.opts[a])}${distractor?`<div style="margin-top:5px">${esc(distractor)}</div>`:''}</div>`:''}
+ <div class="explain"><h3>${ic('book-open',19)}${esc(q.topic)}</h3><p>${esc(q.exp)}</p></div>
+ <div class="remember">${ic('lightbulb',20)}<div><b>Para recordarlo</b><p>${esc(q.hint)}</p></div></div>
+ ${q.caution?'<small class="caution">Caso con reservas. La clave original se conserva para estudiar sus supuestos y se excluye del simulacro.</small>':''}
+ <small>${q.id} · ${src(q)}</small></section>`
+}
+function options(i,a,lock,cut=[],study=false){
+ return '<div class="opts">'+bank[i].opts.map((x,j)=>{
+ const yes=lock&&ans(i)===j,no=lock&&!study&&a===j&&!yes
+ return `<div class="opt ${yes?'yes':no?'no':a===j?'picked':!lock&&cut.includes(j)?'cut':''}"><button class="option" aria-pressed="${a===j}" ${lock?'disabled':''} onclick="pick(${j})"><span class="letter">${letters[j]}</span><span>${esc(x)}</span>${yes||no?ic(yes?'circle-check':'circle-x',20):''}</button>${lock?'':btn(ic(cut.includes(j)?'rotate-ccw':'x',16),'strike('+j+')','strike',(cut.includes(j)?'Restituir ':'Descartar ')+letters[j])}</div>`
+ }).join('')+'</div>'
+}
+function current(){let s=data.s;return s?.ids[s.pos]}
+function quiz(top=true){
+ const s=data.s;if(!s)return home()
+ view='quiz';dlg.close()
+ let i=current(),q=bank[i],a=s.a[i],lock=s.done[i],end=s.pos===s.ids.length-1,count=Object.keys(s.a).length
+ const at=s.pos+1+' de '+s.ids.length
+ $('header').innerHTML=`<div class="wrap top quizhead">${btn(ic('arrow-left')+'Inicio','home()','plain')}<b>${s.title}</b>${s.end?'<b id="clock"></b>':btn(ic('pause',16)+'Salir y guardar','home()','plain pause')}</div>`
+ $('footer').innerHTML=''
+ main.innerHTML=`<div class="quizLayout"><article class="card question"><div class="spread"><span class="tag">Pregunta ${at}</span><div class="row">${btn(ic('grid-3x3',18),'mapDialog()','round mapToggle','Navegar preguntas')}${saveButton(i)}</div></div>
+ <div class="sub">${bank[i].d} · ${dom[D(i)]} &nbsp; / &nbsp; ${q.id}</div>
+ ${q.caution?'<small class="caution">Caso con reservas · Revisa los supuestos de la clave al comprobar.</small>':''}
+ ${stem(q)}
+ ${!s.end&&!lock?btn(ic('lightbulb',17)+(s.hint[i]?'Ocultar pista':'Ver pista'),'hint()','textlink hintbtn')+(s.hint[i]?'<div class="hint">'+esc(q.hint)+'</div>':''):''}
+ ${options(i,a,lock,s.cut[i])}
+ ${lock?response(i,a):''}
+ <div class="spread controls">${btn(ic('arrow-left',17)+'Anterior','go(-1)','plain back')}
+ <div class="row">${!s.end&&!lock?btn(end?'Finalizar':'Saltar',end?'finish()':'go(1)','plain')+btn('Comprobar','check()','primary validate'):btn((end?'Finalizar':'Siguiente')+ic('arrow-right',17),end?'finish()':'go(1)','primary')}</div></div>
+ <button class="mobileFinish textlink" onclick="finish()">Terminar sesión</button></article>
+ <aside class="card map">${mapHTML()}<small>${s.end?'Puedes cambiar tus respuestas hasta entregar.':'Comprueba cada respuesta para ver su explicación.'}</small>${btn(s.end?'Entregar simulacro':'Terminar práctica','finish()','outline wide')}</aside></div>`
+ $('.back').disabled=s.pos===0
+ if($('.validate'))$('.validate').disabled=a==null
+ if(top)move()
+ tick()
+}
+function mapHTML(){
+ let s=data.s,c=Object.keys(s.a).length,n=s.ids.length
+ return `<div class="spread"><h2>Preguntas</h2><b>${c} / ${n}</b></div><div class="track"><div style="width:${pct(c,n)}%"></div></div>
+ <div class="mapgrid">${s.ids.map((i,j)=>btn(j+1,'jump('+j+')',(j===s.pos?'here ':'')+(s.done[i]?correct(i,s.a[i])?'pass':'fail':s.a[i]!=null?'filled':'')+(mark(i)?' flagged':''))).join('')}</div><div class="legend"><i></i>Guardada <span></span>Actual</div>`
+}
+function mapDialog(){modal('Navegación',mapHTML())}
+function jump(j){let s=data.s;if(j<0||j>=s.ids.length)return;s.pos=j;save();quiz()}
+function go(step){jump(data.s.pos+step)}
+function hint(){let s=data.s,i=current();s.hint[i]=!s.hint[i];save();quiz(false);if(s.hint[i])$('.hint').scrollIntoView({block:'nearest'})}
+function pick(j){let s=data.s,i=current();if(s.done[i])return;s.cut[i]=(s.cut[i]||[]).filter(x=>x!==j);s.a[i]=j;save();quiz(false)}
+function strike(j){
+ let s=data.s,i=current(),ls=s.cut[i]||[]
+ s.cut[i]=ls.includes(j)?ls.filter(x=>x!==j):[...ls,j]
+ if(s.a[i]===j)delete s.a[i];save();quiz(false)
+}
+function record(i){
+ let s=data.s,l=data.log[i]||{ok:0,count:0};l.last=correct(i,s.a[i]);l.ok+=Number(l.last);l.count++;data.log[i]=l;s.done[i]=true
+}
+function check(){
+ const s=data.s,i=current();if(s.end||s.done[i]||s.a[i]==null)return
+ record(i);save();quiz(false)
+ if($('#feedback')){ $('#feedback').focus({preventScroll:true});$('#feedback').scrollIntoView({block:'nearest'})}
+}
+function finish(){
+ let s=data.s,left=s.ids.length-Object.keys(s.a).length
+ modal(s.end?'¿Entregar simulacro?':'¿Finalizar práctica?',`<p>${left?'Te quedan '+left+' sin responder. Se contarán como omitidas y podrás repasarlas al terminar.':'Respondiste todas las preguntas.'} Se corregirán todas tus elecciones y se guardará el resultado.</p><div class="actions">${btn('Volver','dlg.close()','outline')}${btn('Ver resultados','submitRun()','primary')}</div>`)
+}
+function tick(){
+ let s=data.s;if(!s?.end)return
+ let t=Math.ceil((s.end-Date.now())/1000)
+ if(t<=0)return submitRun(true)
+ if($('#clock'))$('#clock').textContent=[Math.floor(t/3600),Math.floor(t/60)%60,t%60].map(x=>String(x).padStart(2,'0')).join(':')
+}
+function submitRun(expired=false){
+ let s=data.s;if(!s)return
+ s.ids.forEach(i=>{if(!s.done[i]&&s.a[i]!=null)record(i)})
+ let r={ids:s.ids,a:s.a,title:s.title,date:Date.now(),expired,hints:Object.keys(s.hint).length}
+ data.runs.unshift(r);data.s=null;save();summary(0)
+}
+function grade(r,ls=r.ids){
+ let ok=ls.filter(i=>correct(i,r.a[i])).length,miss=ls.filter(i=>r.a[i]==null).length,n=ls.length
+ return {ok,miss,wrong:n-ok-miss,n,p:pct(ok,n),retry:ls.filter(i=>!correct(i,r.a[i]))}
+}
+let run,chosen='all'
+function summary(n){
+ run=data.runs[n];let r=run,g=grade(r);chosen='all'
+ let areas=dom.slice(1).map((x,j)=>[j+1,grade(r,pool(j+1,r.ids))]).filter(([d,v])=>v.n).sort((a,b)=>a[1].p-b[1].p)
+ let [weak,v]=areas[0]
+ page('summary',`<div class="narrow">${btn(ic('arrow-left',16)+' Mi progreso','progress()','textlink')}<div class="title"><h1>Resultados</h1><span class="tag">${r.title}</span></div>
+ <section class="card report">${r.expired?'<p class="caution">Se agotó el tiempo. Se guardaron las respuestas seleccionadas.</p>':''}
+ <div class="row"><strong>${g.p}%</strong><div><b>${g.ok} de ${g.n} correctas</b><small>${g.wrong} incorrectas · ${g.miss} omitidas · ${r.hints||0} con pista</small></div></div>
+ <p>${g.retry.length?'Conviene reforzar <b>'+dom[weak]+'</b>. Acertaste '+v.ok+' de '+v.n+' en este dominio. Revisa primero «'+esc(bank[v.retry[0]].topic)+'».':'¡Acertaste todas! Sigue con otro dominio para ampliar tu práctica.'}</p>
+ ${g.retry.length?btn(ic('rotate-ccw',17)+'Reintentar errores y omisiones ('+g.retry.length+')','retry()','primary'):btn('Nueva práctica','configure()','primary')}
+ <details><summary>Desglose por dominio</summary>${areas.map(([d,v])=>`<p class="spread">${dom[d]} <b>${v.ok}/${v.n}</b></p>`).join('')}</details></section>
+ <div class="spread"><h2>Revisar respuestas</h2><select id="rf" onchange="showReview()">${choice('Todas','all')}${choice('Errores y omisiones','retry')}${choice('Guardadas','saved')}</select></div><div id="reviewList"></div></div>`,2)
+ showReview()
+}
+function retry(){let ids=grade(run).retry;checkActive(()=>start(shuffle(ids),'Repaso de sesión'))}
+function showReview(){
+ chosen=$('#rf').value
+ subset=run.ids.filter(i=>chosen==='all'||(chosen==='saved'?mark(i):!correct(i,run.a[i])))
+ $('#reviewList').innerHTML=subset.map((i,j)=>`<button class="resultline" onclick="readQuestion(${j},true)">${ic(run.a[i]==null?'circle-help':correct(i,run.a[i])?'circle-check':'circle-x')}<div><b>${run.ids.indexOf(i)+1}. ${esc(bank[i].topic)}</b><small>Tu respuesta · ${letters[run.a[i]]||'Omitida'} &nbsp; Clave · ${bank[i].key}</small></div>${ic('chevron-right')}</button>`).join('')||'<p>No hay preguntas para este filtro.</p>'
+}
+function progress(){
+ let t=stats()
+ page('progress',`<h1>Mi progreso</h1><p>La precisión considera todos tus intentos corregidos. Las omisiones solo afectan el resultado de la sesión.</p>
+ <div class="layout proglayout"><section class="card domains"><div class="secthead"><h2>Avance por dominio</h2><small>Preguntas vistas</small></div>${domainRows(true)}</section>
+ <aside>${progressCard()}<section class="card history"><h2>Sesiones terminadas</h2>${data.runs.map((r,j)=>`<button onclick="summary(${j})" class="resultline"><div><b>${r.title}</b><small>${new Date(r.date).toLocaleDateString('es-CL')} · ${r.ids.length} preguntas</small></div><b>${grade(r).p}%</b>${ic('chevron-right',16)}</button>`).join('')||'<p>Cuando termines tu primera práctica, aquí podrás revisar tus respuestas.</p>'}</section>
+ ${btn(ic('trash-2',15)+'Borrar historial','resetData()','plain')}</aside></div>`,2)
+ $('.prog .full').outerHTML=btn('Repasar errores ('+t.errors.length+') '+ic('arrow-right',16),"special('errors')",'textlink full')
+}
+function resetData(){
+ modal('¿Borrar todo el historial?',`<p>Se eliminarán tus resultados, marcadores y la sesión en curso de este navegador. Esta acción es irreversible.</p><div class="actions">${btn('Cancelar','dlg.close()','outline')}${btn('Borrar todo','erase()','danger')}</div>`)
+}
+function erase(){data=blank();save();home()}
+function library(state='',back=false){
+ if(!back)filter={d:0,term:'',s:'',state,page:0}
+ page('bank',`<div class="spread"><h1>Banco de preguntas</h1>${btn(ic('zap',18)+'Practicar selección','practiceFound()','primary fromBank')}</div>
+ <p>Explora las soluciones sin afectar tus estadísticas o practica hasta 20 preguntas de tu selección.</p>
+ <div class="filters"><div class="search">${ic('search',18)}<input type="search" placeholder="Buscar tema o pregunta" aria-label="Buscar" id="term" oninput="changeFilter()"></div>
+ <select aria-label="Dominio" id="area" onchange="changeFilter()">${dom.map(choice).join('')}</select>
+ <select aria-label="Origen" id="source" onchange="changeFilter()">${choice('Todos los orígenes','')}${choice('CPEIP 2017–2020','oficial')}${choice('Forma 2024','2024')}${choice('Práctica','nueva')}</select>
+ <select id="state" aria-label="Estado" onchange="changeFilter()">${choice('Todas','')}${choice('Guardadas','saved')}${choice('Mis errores','errors')}${choice('Sin ver','new')}${choice('Con reservas','caution')}</select></div><div id="results"></div>`,1)
+ $('#area').value=filter.d;$('#term').value=filter.term;$('#source').value=filter.s;$('#state').value=filter.state;paintBank()
+}
+function changeFilter(){filter={d:$('#area').value,s:$('#source').value,state:$('#state').value,term:$('#term').value,page:0};paintBank()}
+const norm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ')
+function paintBank(){
+ let f=filter,term=norm(f.term).trim()
+ subset=pool(f.d).filter(i=>{
+  let q=bank[i]
+  return (!f.s||q.src===f.s)&&(!f.state||({saved:mark(i),errors:data.log[i]?.last===false,new:!data.log[i],caution:q.caution})[f.state])&&(!term||norm([q.id,q.topic,...q.raw].join(' ')).includes(term))
+ })
+ $('.fromBank').disabled=!subset.length
+ let n=subset.length,total=Math.ceil(n/12)
+ f.page=Math.max(0,Math.min(total-1,f.page))
+ $('#results').innerHTML=`<div class="spread"><small>${n} preguntas</small>${btn('Limpiar filtros','library()','textlink')}</div><section class="card banklist">${subset.slice(f.page*12,f.page*12+12).map((i,j)=>{
+ let q=bank[i]
+ return `<div class="item"><button class="itembtn" onclick="readQuestion(${f.page*12+j})">${badge(D(i))}<div><small>${q.id} · D${D(i)} ${q.caution?'· Con reservas':''}</small><b>${esc(q.topic)}</b><span>${esc(q.raw.join(' ').replace(/\s+/g,' ').slice(0,175))}</span></div></button>${saveButton(i)}</div>`
+ }).join('')||'<p class="empty">No se encontraron preguntas. Prueba con otro filtro.</p>'}</section>${total>1?`<div class="pager">${btn(ic('chevron-left'),'paginate(-1)','round prev','Anterior')}${f.page+1} de ${total}${btn(ic('chevron-right'),'paginate(1)','round next','Siguiente')}</div>`:''}`
+ if(total>1){$('.prev').disabled=!f.page;$('.next').disabled=f.page===total-1}
+}
+function paginate(j){filter.page+=j;paintBank();move()}
+function practiceFound(){let ids=shuffle(subset).slice(0,20);checkActive(()=>start(ids,'Práctica del banco'))}
+let backY=0,rev=false
+function readQuestion(j,r=false){
+ backY=window.scrollY;idx=j;rev=r;detail=subset.slice();showDetail()
+}
+function showDetail(top=true){
+ let i=detail[idx],q=bank[i],a=rev?run.a[i]:null
+ let html=`<div class="narrow">${btn(ic('arrow-left',17)+(rev?'Resultados':'Banco de preguntas'),'returnDetail()','textlink')}
+ <article class="card question"><div class="spread"><span class="tag">${q.id}</span>${saveButton(i)}</div><div class="sub">D${D(i)} · ${dom[D(i)]}</div>${stem(q)}${options(i,a,true,[],!rev)}${response(i,a,!rev)}
+ <div class="spread controls">${btn(ic('arrow-left',16)+'Anterior','detailStep(-1)','plain aback')} <small>${idx+1} de ${detail.length}</small>${btn('Siguiente'+ic('arrow-right',16),'detailStep(1)','primary anext')}</div></article></div>`
+ if(top)page('detail',html,rev?2:1);else main.innerHTML=html
+ $('.aback').disabled=!idx;$('.anext').disabled=idx===detail.length-1
+}
+function detailStep(step){if(idx+step>=0&&idx+step<detail.length){idx+=step;showDetail()}}
+function returnDetail(){
+ if(rev){let n=data.runs.indexOf(run),old=chosen;summary(n);$('#rf').value=old;showReview()}
+ else{filter.page=Math.floor(idx/12);library('',true)}
+ window.scrollTo(0,backY)
+}
+document.addEventListener('keydown',e=>{
+ if(dlg.open||e.ctrlKey||e.metaKey||e.altKey||!['quiz','detail'].includes(view))return
+ let k=e.key.toUpperCase(),j='ABCD1234'.indexOf(k),dev=k==='ARROWRIGHT'?1:k==='ARROWLEFT'?-1:0
+ if(dev){e.preventDefault();view==='quiz'?go(dev):detailStep(dev)}
+ else if(k==='M')toggleMark(view==='quiz'?current():detail[idx])
+ else if(j>=0&&k.length===1&&view==='quiz')pick(j%4)
+})
+home();tick();setInterval(tick,500)
