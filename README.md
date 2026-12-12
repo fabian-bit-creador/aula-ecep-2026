@@ -17,7 +17,7 @@ El código y el enlace personal dan acceso de lectura y escritura. No los publiq
 - Importa el repositorio en Vercel como proyecto de tipo Other, con Node 22 o 24. El archivo vercel.json publica la carpeta public y la función api/progress.js.
 - Crea una tienda privada de Vercel Blob y conéctala al proyecto para que Vercel configure BLOB_READ_WRITE_TOKEN. Vuelve a desplegar después de conectarla.
 - Para una instalación independiente, genera una clave nueva con el siguiente comando en un entorno privado. Coloca solo el valor del hash en ECEP_ACCESS_HASH en Vercel y vuelve a desplegar. No uses el verificador predeterminado de esta instalación para otras personas.
-  
+
 ```sh
 node --input-type=module -e "import {randomBytes,createHash} from 'node:crypto';const code=randomBytes(24).toString('hex'),h=x=>createHash('sha256').update(x).digest('hex');console.log('Código personal',code,'\\nECEP_ACCESS_HASH',h(h('aula-proof-1:'+code)))"
 ```

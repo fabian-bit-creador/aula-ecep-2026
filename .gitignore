@@ -1,7 +1,7 @@
 node_modules/
-.vercel/
 .env*
 !.env.example
 *.log
 *.local
 *.zip
+.vercel
