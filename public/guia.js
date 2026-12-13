@@ -1,0 +1,203 @@
+'use strict'
+// Guía visual de estudio: gráficos y esquemas para repasar los 7 dominios del temario 2026.
+// Conteos: clasificación de las formas liberadas 2017, 2018, 2019, 2020, 2022, 2023 y 2024 (la 2021 es igual a la 2020).
+const GUIA=(()=>{
+ const years=[2017,2018,2019,2020,2022,2023,2024]
+ const released=[60,60,60,60,56,42,60]
+ const domains=[
+  {d:1,n:'Contabilidad y tributación',proj:8,c:[7,0,0,0,9,4,11]},
+  {d:2,n:'Planificación y clientes',proj:6,c:[8,2,5,3,7,4,7]},
+  {d:3,n:'Organización de la empresa',proj:4,c:[7,7,5,6,3,3,4]},
+  {d:4,n:'Gestión de RRHH',proj:21,c:[12,27,29,30,16,15,18]},
+  {d:5,n:'Desarrollo y seguridad',proj:4,c:[5,9,7,7,4,2,2]},
+  {d:6,n:'Competencias genéricas',proj:5,c:[6,8,6,6,3,1,6]},
+  {d:7,n:'Currículum y enseñanza',proj:12,c:[7,7,8,8,14,13,12]}]
+ const topics=[["Tipos de contrato y cláusulas",3,7,4,8,3,3,6],["Liquidación: imponible y cotizaciones",2,8,5,6,4,3,4],["Planificación y clientes",4,2,3,3,7,6,5],["Estrategias de enseñanza y errores",1,1,1,0,8,7,9],["Currículum EMTP: bases y módulos",4,5,6,7,1,1,1],["Causales y aviso de despido",4,6,5,3,3,1,0],["Estados financieros e indicadores",6,0,0,0,6,3,6],["Formas jurídicas y constitución",3,4,3,1,3,1,2],["Residuos y reciclaje",1,3,1,2,3,1,2],["Seguro de cesantía",0,1,3,3,3,1,2],["Estructura organizacional",2,2,1,3,1,2,1],["TIC y fuentes de información",2,1,1,1,2,2,2],["Feriado y vacaciones",1,1,3,2,0,2,1],["Capacitación SENCE",1,2,2,2,1,1,1],["Instrumentos de evaluación",2,1,1,1,1,2,2],["Impuesto único",0,0,3,4,1,1,1],["Trámites SII",2,1,2,2,1,0,1],["Seguridad y señalética",2,3,2,2,0,0,0],["Ley 16.744",2,3,2,1,1,0,0],["Subcontratación",0,1,2,1,2,1,2],["Finiquito e indemnizaciones",1,1,2,2,0,1,1],["Reclutamiento y selección",1,2,2,3,0,0,0],["Asientos contables de RRHH",0,1,2,1,2,1,1],["Eficiencia energética",1,1,2,1,0,1,1],["Comercio exterior",0,0,0,0,2,1,4],["Comité paritario",1,1,1,1,1,0,1]]
+ const sections=[
+  ['peso','Qué pesa más','chart-no-axes-column'],['repetidos','Temas que se repiten','grid-3x3'],['liquidacion','Liquidación de sueldo','wallet'],
+  ['cesantia','Seguro de cesantía','users-round'],['termino','Término del contrato','briefcase-business'],['plazos','Plazos legales','calendar-days'],
+  ['contabilidad','Contabilidad','calculator'],['comex','Importaciones','network'],['planificacion','Planificación','target'],
+  ['empresa','Sociedades y estructuras','building-2'],['seguridad','Seguridad y desarrollo','shield-check'],['genericas','Genéricas','leaf'],['didactica','Enseñanza y evaluación','graduation-cap']]
+ return {years,released,domains,topics,sections}
+})()
+if(typeof module!=='undefined')module.exports=GUIA
+
+if(typeof window!=='undefined'){
+ const G=GUIA,E=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+ const pal=['','#416aec','#049887','#8053dd','#e7832a','#248ec4','#d95984','#6a4fc9']
+ const txt=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.size||13}" ${o.anchor?`text-anchor="${o.anchor}"`:''} font-weight="${o.w||450}" fill="${o.fill||'#162340'}">${E(s)}</text>`
+ const box=(x,y,w,h,fill,stroke='none',r=10)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}"/>`
+ const key=(items)=>`<ul class="gKey">${items.map(x=>`<li>${x}</li>`).join('')}</ul>`
+ const practice=(d,label)=>`<div class="gActs">${btn(ic('zap',16)+(label||'Practicar este dominio'),`configure(${d})`,'outline')}</div>`
+ const tallerBtn=k=>btn(ic('calculator',16)+'Ejercitar en el taller',`tallerGo('${k}')`,'outline')
+ const card=(id,title,d,body,foot='')=>`<section class="card gCard" id="g-${id}"><div class="gHead">${d?badge(d):`<span class="square c1">${ic('chart-pie',22)}</span>`}<div><h2>${title}</h2>${d?`<small>Dominio ${d}</small>`:''}</div></div>${body}${foot}</section>`
+
+ // 1. Peso de los dominios: barra = preguntas esperadas en 2026; línea gris = mínimo y máximo de las formas liberadas
+ function peso(){
+  const ds=[...G.domains].sort((a,b)=>b.proj-a.proj),left=230,sc=470/30,rowH=40,H=ds.length*rowH+30
+  const rows=ds.map((r,i)=>{const y=12+i*rowH,mn=Math.min(...r.c),mx=Math.max(...r.c)
+   return txt(left-12,y+18,r.d+'. '+r.n,{anchor:'end'})+box(left,y+4,r.proj*sc,20,r.d===4?pal[1]:'#c9d3e8',undefined,5)+
+    `<line x1="${left+mn*sc}" x2="${left+mx*sc}" y1="${y+31}" y2="${y+31}" stroke="#8a96ad" stroke-width="2"/>`+
+    txt(left+r.proj*sc+8,y+19,r.proj,{w:680})+txt(left+r.proj*sc+30,y+19,`(${mn} a ${mx})`,{fill:'#63718a',size:12})}).join('')
+  const share=G.domains.filter(r=>[1,4,7].includes(r.d)),W=720,h2=210,x0=60,xs=(W-x0-30)/(G.years.length-1),ys=v=>h2-30-v*3.2
+  const lines=share.map(r=>{const pts=r.c.map((v,i)=>[x0+i*xs,ys(100*v/G.released[i])])
+   return `<polyline fill="none" stroke="${pal[r.d===4?1:r.d===7?7:2]}" stroke-width="3" points="${pts.map(p=>p.join(',')).join(' ')}"/>`+pts.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="4" fill="${pal[r.d===4?1:r.d===7?7:2]}"><title>${r.n} ${G.years[i]}: ${Math.round(100*r.c[i]/G.released[i])} %</title></circle>`).join('')+
+    txt(x0+(G.years.length-1)*xs+8,pts.at(-1)[1]+4,'D'+r.d,{w:700,size:12,fill:pal[r.d===4?1:r.d===7?7:2]})}).join('')
+  const grid=[0,10,20,30,40,50].map(v=>`<line x1="${x0}" x2="${W-30}" y1="${ys(v)}" y2="${ys(v)}" stroke="#eef1f7"/>`+txt(x0-8,ys(v)+4,v+' %',{anchor:'end',size:11,fill:'#63718a'})).join('')+G.years.map((y,i)=>txt(x0+i*xs,h2-8,y,{anchor:'middle',size:11,fill:'#63718a'})).join('')
+  return card('peso','Remuneraciones y contratos serían unas 21 de las 60 preguntas',0,
+   `<p>Barras: preguntas esperadas por dominio en 2026. Línea gris: el mínimo y el máximo que tuvo cada dominio en las formas liberadas de 2017 a 2024. Es una estimación: el CPEIP no publica el reparto.</p>
+   <svg class="gSvg" viewBox="0 0 760 ${H}" role="img" aria-label="Preguntas esperadas por dominio en 2026">${rows}</svg>
+   <h3 class="gSub">Desde 2022 cambió el equilibrio</h3><p>Porcentaje de cada forma liberada. RRHH bajó de la mitad a un tercio; la parte pedagógica y la contabilidad subieron.</p>
+   <svg class="gSvg" viewBox="0 0 ${W} ${h2}" role="img" aria-label="Evolución del peso de los dominios 1, 4 y 7">${grid}${lines}</svg>`+
+   key([`<i style="background:${pal[1]}"></i>D4 Gestión de RRHH`,`<i style="background:${pal[7]}"></i>D7 Currículum y enseñanza`,`<i style="background:${pal[2]}"></i>D1 Contabilidad y tributación`]))
+ }
+ // 2. Mapa de calor de temas por año
+ function repetidos(){
+  const head=`<div class="gHeat" style="grid-template-columns:minmax(150px,1.6fr) repeat(${G.years.length},1fr) .8fr"><b></b>${G.years.map(y=>`<b>${y}</b>`).join('')}<b>Total</b>`
+  const body=G.topics.map(([t,...v])=>`<span class="gT">${E(t)}</span>${v.map((n,i)=>`<span class="gC${n>=5?' gDark':''}" style="--a:${Math.min(1,n/8)}" title="${E(t)} · ${G.years[i]}: ${n}">${n||''}</span>`).join('')}<span class="gTot">${v.reduce((a,b)=>a+b,0)}</span>`).join('')
+  return card('repetidos','Los temas que aparecen todos los años',0,
+   `<p>Cada celda cuenta las preguntas de ese tema en la forma liberada. Más oscuro, más preguntas. 2022 y 2023 se publicaron incompletas (56 y 42 preguntas).</p>${head}${body}</div>
+   ${key(['<b>Siempre salen:</b> contratos, liquidación, planificación, formas jurídicas, residuos y TIC.','<b>Subieron desde 2022:</b> estrategias de enseñanza, estados financieros y comercio exterior.','<b>Bajaron:</b> señalética, Ley 16.744 y reclutamiento, que no aparecieron en 2023 ni 2024.','<b>Repetidas exactas:</b> 2023 repitió 15 preguntas de 2022. La de contrato a plazo frente a faena salió en 2022, 2023 y 2024.'])}`)
+ }
+ // 3. Flujo de la liquidación de sueldo
+ function liquidacion(){
+  const col=(x,y,w,h,title,items,fill,stroke)=>box(x,y,w,h,fill,stroke,12)+txt(x+14,y+24,title,{w:700})+items.map((s,i)=>txt(x+14,y+48+i*21,'• '+s,{size:12.5,fill:'#374967'})).join('')
+  const arrow=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#8a96ad" stroke-width="2" marker-end="url(#gArr)"/>`
+  const svg=`<svg class="gSvg" viewBox="0 0 760 470" role="img" aria-label="Esquema de una liquidación de sueldo"><defs><marker id="gArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a96ad"/></marker></defs>
+   ${col(10,10,360,170,'Haberes imponibles',['Sueldo base','Gratificación (25 %, tope 4,75 IMM al año)','Horas extra (recargo 50 %)','Bonos, comisiones y semana corrida','Aguinaldos y participaciones'],'#eaf0ff','#c9d7ff')}
+   ${col(390,10,360,170,'Haberes no imponibles',['Colación y movilización','Pérdida de caja y desgaste de herramientas','Viáticos y reembolsos de gastos','Asignación familiar','Indemnizaciones legales'],'#f3f6fb','#e3e8f2')}
+   ${arrow(190,180,190,212)}
+   ${box(10,214,360,108,'#fff1e2','#ffd9b0',12)}${txt(24,238,'Cotizaciones (sobre el imponible, con tope)',{w:700})}${txt(24,262,'• AFP: 10 % + comisión de la AFP',{size:12.5,fill:'#374967'})}${txt(24,283,'• Salud: 7 % o plan pactado en UF',{size:12.5,fill:'#374967'})}${txt(24,304,'• Seguro de cesantía: 0,6 % (solo indefinidos)',{size:12.5,fill:'#374967'})}
+   ${arrow(190,322,190,352)}
+   ${box(10,354,360,104,'#f1eaff','#dccdfb',12)}${txt(24,378,'Impuesto único (2ª categoría)',{w:700})}${txt(24,402,'• Tributable = imponible − cotizaciones − APV B',{size:12.5,fill:'#374967'})}${txt(24,423,'• Tabla mensual en UTM: exento hasta 13,5 UTM',{size:12.5,fill:'#374967'})}${txt(24,444,'• Impuesto = tributable × factor − rebaja',{size:12.5,fill:'#374967'})}
+   ${arrow(370,406,520,406)}${arrow(570,180,570,370)}
+   ${box(522,372,228,86,'#e0f8f2','#a8e8d8',12)}${txt(636,400,'Líquido a pagar',{anchor:'middle',w:700})}${txt(636,424,'total haberes − descuentos',{anchor:'middle',size:12,fill:'#374967'})}${txt(636,444,'legales − otros descuentos',{anchor:'middle',size:12,fill:'#374967'})}
+   ${box(390,214,360,108,'#ffffff','#e3e8f2',12)}${txt(404,238,'Otros descuentos (no legales)',{w:700})}${txt(404,262,'• Anticipos y préstamos de la empresa',{size:12.5,fill:'#374967'})}${txt(404,283,'• Cuota sindical, seguros voluntarios',{size:12.5,fill:'#374967'})}${txt(404,304,'• No rebajan la base del impuesto',{size:12.5,fill:'#374967'})}</svg>`
+  return card('liquidacion','Liquidación de sueldo de arriba abajo',4,`<p>El error más frecuente es imponer lo que no impone. Primero separa los haberes, luego cotiza sobre el imponible y recién después calcula el impuesto.</p>${svg}
+   ${key(['<b>Trampa habitual:</b> colación, movilización, pérdida de caja y viáticos nunca suman al imponible.','<b>Salud en UF:</b> multiplica las UF del plan por el valor de la UF del mes; el adicional es lo que excede el 7 %.','<b>Tope:</b> si el imponible supera el tope en UF, AFP, salud y cesantía se calculan sobre el tope.','<b>Cargo del empleador:</b> SIS, mutual y las cotizaciones de la reforma de pensiones no se descuentan al trabajador.'])}`,
+   `<div class="gActs">${tallerBtn('imponible')}${btn(ic('zap',16)+'Preguntas de remuneraciones','salary()','outline')}</div>`)
+ }
+ // 4. Seguro de cesantía: barras apiladas por tipo de contrato
+ function cesantia(){
+  const sc=180,bar=(y,label,parts)=>{let x=200;return txt(190,y+22,label,{anchor:'end',w:600})+parts.map(([v,c,t])=>{const w=v*sc,s=box(x,y,w-2,34,c,undefined,6)+(w>60?txt(x+w/2,y+22,t,{anchor:'middle',size:12,w:650,fill:'#fff'}):'');x+=w;return s}).join('')+txt(x+8,y+22,parts.reduce((a,p)=>a+p[0],0).toLocaleString('es-CL')+' %',{w:700})}
+  const svg=`<svg class="gSvg" viewBox="0 0 760 170" role="img" aria-label="Cotización del seguro de cesantía por tipo de contrato">
+   ${bar(14,'Indefinido',[[0.6,'#e7832a','Trab. 0,6'],[1.6,'#416aec','Empl. 1,6 cuenta'],[0.8,'#8053dd','Empl. 0,8 fondo']])}
+   ${bar(66,'Plazo fijo u obra',[[2.8,'#416aec','Empleador 2,8 cuenta individual'],[0.2,'#8053dd','']])}
+   ${bar(118,'Indefinido +11 años',[[0.8,'#8053dd','Empl. 0,8']])}</svg>`
+  return card('cesantia','Quién paga el seguro de cesantía',4,`<p>Porcentajes sobre el imponible, con su propio tope en UF (más alto que el de AFP y salud).</p>${svg}
+   ${key([`<i style="background:#e7832a"></i>Trabajador`,`<i style="background:#416aec"></i>Empleador a la cuenta individual`,`<i style="background:#8053dd"></i>Empleador al Fondo Solidario`,'<b>Al pasar de plazo fijo a indefinido</b> aparece el 0,6 % del trabajador y el empleador baja de 3 % a 2,4 %.','<b>En el finiquito del art. 161</b> se descuenta de la indemnización lo que el empleador aportó a la cuenta individual (1,6 %).'])}`,
+   `<div class="gActs">${tallerBtn('cesantia')}</div>`)
+ }
+ // 5. Término del contrato: matriz de causales
+ function termino(){
+  const Y='<span class="gYes">Sí</span>',N='<span class="gNo">No</span>'
+  const rows=[['Art. 159','Mutuo acuerdo, renuncia (30 días de aviso), muerte, vencimiento del plazo, conclusión de la obra, caso fortuito',N,N,Y],
+   ['Art. 160','Conductas graves: falta de probidad, acoso, vías de hecho, injurias, abandono, incumplimiento grave',N,N,Y],
+   ['Art. 161','Necesidades de la empresa o desahucio (gerentes, confianza, casa particular)','30 días de aviso o 1 mes de sueldo','30 días por año (fracción > 6 meses), tope 11 años y 90 UF',Y],
+   ['Art. 171','Autodespido: el empleador incurrió en causal del 160 n.º 1, 5 o 7',Y,'Sí, con recargo',Y]]
+  const t=`<div class="gScroll"><div class="gTable gT5"><b>Causal</b><b>Cuándo</b><b>Aviso o sustitutiva</b><b>Años de servicio</b><b>Feriado proporcional</b>${rows.map(r=>r.map((c,i)=>`<span class="${i?'':'gStrong'}">${c}</span>`).join('')).join('')}</div></div>`
+  return card('termino','Qué se paga según la causal',4,`<p>Remuneraciones pendientes y feriado proporcional se pagan siempre. Las indemnizaciones dependen de la causal.</p>${t}
+   ${key(['<b>Fuero:</b> embarazada, dirigente sindical o miembro titular del comité paritario. Para despedir se necesita desafuero judicial.','<b>Si el juez declara el despido injustificado</b>, la indemnización por años de servicio sube con recargos de 30 % a 100 %.','<b>Renuncia:</b> no da indemnizaciones; solo días trabajados y feriado pendiente o proporcional.'])}`,
+   `<div class="gActs">${tallerBtn('finiquito')}</div>`)
+ }
+ // 6. Línea de tiempo de plazos
+ function plazos(){
+  const items=[['15 días','Escriturar el contrato (5 días si es por obra o dura menos de 30 días)','#416aec'],
+   ['3 días hábiles','Enviar la carta de despido (159 y 160) con copia a la Inspección; 6 días si es caso fortuito','#e7832a'],
+   ['30 días','Aviso previo del art. 161, o pagar la indemnización sustitutiva','#e7832a'],
+   ['10 días hábiles','Pagar el finiquito desde la separación','#049887'],
+   ['60 días hábiles','Demandar por despido injustificado (hasta 90 si reclamó en la Inspección)','#d95984'],
+   ['1 año','Duración máxima del plazo fijo (2 años para profesionales y técnicos titulados)','#8053dd'],
+   ['2ª renovación','El plazo fijo pasa a ser indefinido','#8053dd'],
+   ['15 días hábiles','Feriado anual con más de 1 año; +1 día cada 3 años nuevos sobre 10 años','#248ec4'],
+   ['2 meses','Inicio de actividades y aviso de término de giro ante el SII','#6a4fc9']]
+  const svg=`<div class="gTime">${items.map(([p,s,c])=>`<div class="gStep"><span class="gDot" style="background:${c}"></span><b style="color:${c}">${p}</b><p>${s}</p></div>`).join('')}</div>`
+  return card('plazos','Plazos que más se preguntan',4,svg+key(['<b>Jornada:</b> 42 horas semanales desde el 26 de abril de 2026; 40 horas desde abril de 2028.','<b>Maternidad:</b> prenatal 6 semanas, postnatal 12 semanas y postnatal parental 12 semanas. Fuero desde el embarazo hasta 1 año después del postnatal.','<b>Sala cuna:</b> desde 20 trabajadoras en la empresa, contando las de servicios transitorios.']),`<div class="gActs">${tallerBtn('feriado')}${btn(ic('zap',16)+'Practicar este dominio','configure(4)','outline')}</div>`)
+ }
+ // 7. Contabilidad
+ function contabilidad(){
+  const eq=`<svg class="gSvg" viewBox="0 0 760 150" role="img" aria-label="Ecuación contable">${box(10,20,300,110,'#eaf0ff','#c9d7ff',12)}${txt(160,56,'ACTIVO',{anchor:'middle',w:750,size:17})}${txt(160,82,'Lo que la empresa tiene',{anchor:'middle',size:12.5,fill:'#374967'})}${txt(160,104,'Corriente: caja, clientes, existencias',{anchor:'middle',size:12,fill:'#374967'})}
+   ${txt(335,82,'=',{anchor:'middle',w:750,size:26})}${box(360,20,180,110,'#fff1e2','#ffd9b0',12)}${txt(450,56,'PASIVO',{anchor:'middle',w:750,size:17})}${txt(450,82,'Lo que debe',{anchor:'middle',size:12.5,fill:'#374967'})}${txt(450,104,'Corriente: menos de 1 año',{anchor:'middle',size:12,fill:'#374967'})}
+   ${txt(565,82,'+',{anchor:'middle',w:750,size:26})}${box(590,20,160,110,'#e0f8f2','#a8e8d8',12)}${txt(670,56,'PATRIMONIO',{anchor:'middle',w:750,size:17})}${txt(670,82,'Aportes de los dueños',{anchor:'middle',size:12.5,fill:'#374967'})}${txt(670,104,'más resultados',{anchor:'middle',size:12,fill:'#374967'})}</svg>`
+  const ef=[['Situación financiera','Una foto a una fecha: activos, pasivos y patrimonio'],['Resultados','Ingresos, costos y gastos de un periodo: utilidad o pérdida'],['Flujos de efectivo (NIC 7)','Capacidad de generar efectivo: operación, inversión, financiamiento'],['Cambios en el patrimonio','Movimientos del patrimonio: aportes, retiros, reservas, resultados']]
+  const ind=[['Razón corriente','Activo corriente ÷ Pasivo corriente','Cuántas veces cubre sus deudas de corto plazo'],['Prueba ácida','(Activo corriente − Existencias) ÷ Pasivo corriente','Lo mismo, sin tener que vender inventario'],['Capital de trabajo','Activo corriente − Pasivo corriente','Holgura para operar'],['Endeudamiento','Pasivo total ÷ Patrimonio','Cuánto depende de terceros'],['Rentabilidad (ROE)','Utilidad neta ÷ Patrimonio','Ganancia sobre lo aportado'],['EBITDA','Utilidad antes de intereses, impuestos, depreciaciones y amortizaciones','Resultado de la operación pura']]
+  const er=['Ventas netas (− devoluciones y rebajas)','− Costo de ventas = Margen bruto','− Gastos de administración y ventas = Resultado operacional','± No operacional (financieros, otros) = Antes de impuesto','− Impuesto = Utilidad neta']
+  return card('contabilidad','Contabilidad en tres esquemas',1,`${eq}<h3 class="gSub">Qué responde cada estado financiero</h3><div class="gGrid4">${ef.map(([a,b])=>`<div class="gMini"><b>${a}</b><small>${b}</small></div>`).join('')}</div>
+   <h3 class="gSub">Estado de resultados en escalera</h3><ol class="gStairs">${er.map((s,i)=>`<li style="--i:${i}">${s}</li>`).join('')}</ol>
+   <h3 class="gSub">Indicadores</h3><div class="gScroll"><div class="gTable gT3"><b>Indicador</b><b>Fórmula</b><b>Qué dice</b>${ind.map(r=>r.map((c,i)=>`<span class="${i?'':'gStrong'}">${c}</span>`).join('')).join('')}</div></div>
+   ${key(['<b>Libros:</b> el diario registra en orden cronológico; el mayor agrupa por cuenta; el balance de 8 columnas cierra el periodo.','<b>F29</b> es mensual (IVA, PPM, retenciones); <b>F22</b> es la renta anual.','<b>IVA:</b> débito fiscal 19 % de las ventas − crédito fiscal 19 % de las compras; si queda negativo, es remanente para el mes siguiente.'])}`,
+   `<div class="gActs">${tallerBtn('iva')}${btn(ic('zap',16)+'Practicar este dominio','configure(1)','outline')}</div>`)
+ }
+ // 8. Comercio exterior
+ function comex(){
+  const step=(x,t,s,c)=>box(x,20,170,96,c,undefined,12)+txt(x+85,52,t,{anchor:'middle',w:720})+s.map((l,i)=>txt(x+85,76+i*18,l,{anchor:'middle',size:12,fill:'#374967'})).join('')
+  const ar=x=>`<path d="M${x} 68 l14 0 m-6 -6 l6 6 l-6 6" stroke="#8a96ad" stroke-width="2" fill="none"/>`
+  const svg=`<svg class="gSvg" viewBox="0 0 760 140" role="img" aria-label="Cálculo de tributos de importación">${step(4,'FOB',['valor en el puerto','de origen'],'#eaf0ff')}${ar(178)}${step(196,'CIF',['FOB + flete','+ seguro'],'#e7f7ff')}${ar(370)}${step(388,'Ad valorem 6 %',['sobre el CIF','0 % con TLC'],'#fff1e2')}${ar(562)}${step(580,'IVA 19 %',['sobre CIF','+ ad valorem'],'#f1eaff')}</svg>`
+  const docs=[['Factura proforma','Condiciones provisionales antes de la venta'],['Factura comercial','Venta concretada'],['Packing list','Detalle del contenido de cada bulto'],['Conocimiento de embarque (BL)','Transporte marítimo (AWB si es aéreo)'],['Certificado de origen','Permite usar la rebaja del tratado'],['Declaración de ingreso (DIN)','Documento de aduana para importar']]
+  return card('comex','Tributos de importación paso a paso',1,`<p>El cálculo siempre parte del CIF. El IVA se calcula sobre el CIF más el derecho ad valorem, no solo sobre el CIF.</p>${svg}
+   <div class="gGrid3">${docs.map(([a,b])=>`<div class="gMini"><b>${a}</b><small>${b}</small></div>`).join('')}</div>
+   ${key(['<b>Si la importación cuesta más de lo presupuestado</b> y la documentación está bien, revisa si faltó el certificado de origen.','<b>Incoterms</b> definen qué costos y riesgos asume cada parte; son el conocimiento previo para calcular tributos.','<b>Impuestos adicionales:</b> ILA para bebidas, con tasas distintas según el tipo de bebida.'])}`,
+   `<div class="gActs">${tallerBtn('importacion')}</div>`)
+ }
+ // 9. Planificación
+ function planificacion(){
+  const lv=[['Misión','Para qué existe hoy, qué ofrece y a quién'],['Visión','Dónde quiere llegar en el futuro'],['Valores','Principios compartidos'],['Objetivos','Resultados medibles con plazo'],['Estrategias y planes','Cómo y con qué recursos'],['Indicadores','Cómo se mide el logro']]
+  const svg=`<svg class="gSvg" viewBox="0 0 760 270" role="img" aria-label="Componentes de la planificación estratégica">${lv.map(([a,b],i)=>{const w=220+i*62,x=(470-w)/2+10,y=10+i*42
+   return box(x,y,w,36,`rgba(65,106,236,${0.9-i*0.12})`,undefined,8)+txt(x+w/2,y+23,a,{anchor:'middle',w:700,fill:i<4?'#fff':'#162340'})+txt(500,y+23,b,{size:12.5,fill:'#374967'})}).join('')}</svg>`
+  const tools=[['Carta Gantt','Calendario de actividades y su duración'],['PERT','Tareas dependientes con tiempos inciertos'],['CPM (ruta crítica)','Tareas críticas cuando el plazo no se mueve'],['Diagrama de hitos','Mostrar avances hacia una meta'],['Pareto 80/20','Priorizar las pocas causas que explican más'],['Ishikawa','Ordenar las causas de un problema'],['FODA','Diagnóstico interno y externo'],['Tablero Scrum','Organizar tareas del equipo por objetivos']]
+  return card('planificacion','Planificación de arriba abajo',2,svg+`<h3 class="gSub">Qué herramienta usar</h3><div class="gGrid4">${tools.map(([a,b])=>`<div class="gMini"><b>${a}</b><small>${b}</small></div>`).join('')}</div>
+   ${key(['<b>Clientes por frecuencia:</b> habitual, ocasional y esporádico. Por motivo de compra: leal, enfocado en el producto, que busca información.','<b>Calidad del servicio:</b> confiabilidad es cumplir lo prometido sin errores; respuesta es rapidez; tangibilidad es lo que se ve.','<b>Ley 19.496:</b> si informó antes de la venta que un producto usado era sin cambio, la tienda puede sostener esa condición.'])}`,practice(2))
+ }
+ // 10. Sociedades y estructuras
+ function empresa(){
+  const soc=[['SpA','1 o más accionistas','Hasta su aporte','Flexible; control según acciones'],['Responsabilidad limitada','2 a 50 socios','Hasta su aporte','Los socios o quien designen'],['EIRL','1 persona natural','Hasta su aporte','El titular'],['Colectiva','2 o más','Ilimitada y solidaria','Todos los socios'],['En comandita','Gestores y comanditarios','Gestores ilimitada; comanditarios hasta su aporte','Solo los gestores'],['Anónima','Accionistas','Hasta su aporte','Directorio']]
+  const org=(x,t,s,draw)=>`<g transform="translate(${x},0)">${draw}${txt(85,142,t,{anchor:'middle',w:700})}${txt(85,160,s,{anchor:'middle',size:11.5,fill:'#63718a'})}</g>`
+  const n=(x,y,c='#416aec')=>box(x,y,34,20,c,undefined,5),l=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#8a96ad" stroke-width="1.5"/>`
+  const svg=`<svg class="gSvg" viewBox="0 0 760 172" role="img" aria-label="Tipos de estructura organizacional">
+   ${org(0,'Lineal','autoridad directa',n(68,10)+l(85,30,85,50)+n(68,50,'#7f9cf3')+l(85,70,85,90)+n(68,90,'#c9d3e8'))}
+   ${org(190,'Funcional','por especialidad',n(68,10)+l(85,30,85,40)+l(25,40,145,40)+[8,68,128].map(x=>l(x+17,40,x+17,55)+n(x,55,'#7f9cf3')).join(''))}
+   ${org(380,'Matricial','proyectos × áreas',[30,80,130].map(x=>n(x-17,10,'#7f9cf3')).join('')+[50,85].map(y=>`<rect x="0" y="${y}" width="160" height="22" rx="5" fill="#e7832a" opacity=".25"/>`).join('')+[30,80,130].map(x=>l(x,30,x,110)).join(''))}
+   ${org(570,'Divisional','por producto o zona',n(68,10)+l(85,30,85,40)+l(35,40,135,40)+[18,118].map(x=>l(x+17,40,x+17,55)+n(x,55,'#7f9cf3')+l(x+17,75,x+17,90)+n(x,90,'#c9d3e8')).join(''))}</svg>`
+  return card('empresa','Sociedades y estructuras',3,`<div class="gScroll"><div class="gTable gT4"><b>Figura</b><b>Socios</b><b>Responsabilidad</b><b>Administra</b>${soc.map(r=>r.map((c,i)=>`<span class="${i?'':'gStrong'}">${c}</span>`).join('')).join('')}</div></div>
+   <h3 class="gSub">Estructuras organizacionales</h3>${svg}
+   ${key(['<b>Para sumar capital sin perder el control</b> y proteger el patrimonio familiar, la respuesta suele ser la SpA.','<b>Constitución tradicional:</b> extracto inscrito en el Registro de Comercio y publicado en el Diario Oficial dentro de 60 días. También existe el Registro de Empresas y Sociedades.','<b>Ante el SII:</b> inicio de actividades y término de giro dentro de 2 meses.'])}`,practice(3))
+ }
+ // 11. Seguridad y desarrollo de personas
+ function seguridad(){
+  const seg=[[15,40,'Indemnización global','#c9d3e8'],[40,70,'Pensión 35 %','#7f9cf3'],[70,100,'Pensión 70 %','#416aec']],sc=6.6,x0=30
+  const svg=`<svg class="gSvg" viewBox="0 0 760 120" role="img" aria-label="Prestaciones de la Ley 16.744 según pérdida de capacidad">${seg.map(([a,b,t,c])=>box(x0+a*sc,20,(b-a)*sc-3,40,c,undefined,6)+txt(x0+(a+b)/2*sc,45,t,{anchor:'middle',size:12.5,w:650,fill:a>=40?'#fff':'#162340'})).join('')}${[15,40,70,100].map(v=>txt(x0+v*sc,80,v+' %',{anchor:'middle',size:12,fill:'#63718a'})).join('')}${txt(x0,108,'Pérdida de capacidad de ganancia. Gran invalidez (necesita ayuda de terceros): pensión 100 %.',{size:12,fill:'#63718a'})}</svg>`
+  const sence=[['Hasta 25 UTM','100 %'],['Entre 25 y 50 UTM','50 %'],['Más de 50 UTM','15 %']]
+  const umb=[['10 trabajadores','Reglamento interno de orden, higiene y seguridad'],['20 trabajadoras','Sala cuna'],['25 trabajadores','Comité paritario: 3 del empleador y 3 de los trabajadores'],['Más de 100','Departamento de prevención de riesgos']]
+  return card('seguridad','Seguridad laboral y desarrollo de personas',5,`<h3 class="gSub">Ley 16.744: qué recibe según la invalidez</h3>${svg}
+   <h3 class="gSub">Desde cuántos trabajadores</h3><div class="gGrid4">${umb.map(([a,b])=>`<div class="gMini"><b>${a}</b><small>${b}</small></div>`).join('')}</div>
+   <h3 class="gSub">Franquicia SENCE según renta del participante</h3><div class="gBars">${sence.map(([a,b])=>`<div><span>${a}</span><i style="width:${parseInt(b)}%"></i><b>${b}</b></div>`).join('')}</div>
+   ${key(['<b>Accidente de trayecto:</b> entre la casa y el trabajo, también lo cubre la Ley 16.744.','<b>Comité paritario:</b> investiga las causas de accidentes y enfermedades, vigila el uso de protección e instruye. Desde 2025 rige el DS 44, que reemplazó al DS 40 y al DS 54; las preguntas antiguas los citan por su número.','<b>Enfermedad profesional:</b> causada por exposición repetida a un agente de riesgo en el trabajo. Una lesión súbita es accidente.','<b>Franquicia SENCE:</b> tope anual de 1 % de la planilla de remuneraciones; el valor hora SENCE limita lo que se descuenta.'])}`,
+   practice(5))
+ }
+ // 12. Competencias genéricas
+ function genericas(){
+  const col=[['#2f6fd8','Azul','Papel y cartón'],['#f2c230','Amarillo','Plásticos'],['#3a9b4a','Verde','Vidrio'],['#c3c7cc','Gris claro','Metales'],['#d9c3a0','Beige','Madera'],['#8a5a3b','Café','Orgánicos'],['#d93a3a','Rojo','Peligrosos'],['#7d1f3a','Burdeo','Aparatos eléctricos y electrónicos'],['#5b6068','Gris oscuro','Resto']]
+  const sw=`<div class="gSwatch">${col.map(([c,n,u])=>`<div><i style="background:${c}"></i><b>${n}</b><small>${u}</small></div>`).join('')}</div>`
+  const jer=['Rechazar','Reducir','Reutilizar','Reciclar','Valorizar','Eliminar']
+  return card('genericas','Residuos, energía y TIC',6,`<h3 class="gSub">Colores de contenedores (NCh 3322)</h3>${sw}
+   <h3 class="gSub">Jerarquía de residuos: de lo mejor a lo último</h3><div class="gChain">${jer.map((s,i)=>`<span style="--i:${i}">${s}</span>`).join('')}</div>
+   ${key(['<b>Reutilizar está sobre reciclar:</b> una taza propia evita el residuo; reciclar lo procesa después.','<b>Eficiencia energética:</b> calefacción estable entre 20 y 25 °C, iluminación LED, equipos apagados al final del día. Las halógenas gastan más.','<b>Huella de carbono digital:</b> evitar correos y archivos innecesarios también reduce consumo de energía.','<b>TIC:</b> tiempo real = videollamada; edición compartida y tareas = Drive o similares; ideas y mapas = Stormboard; referencia absoluta = signo $ en la planilla.'])}`,practice(6))
+ }
+ // 13. Didáctica y evaluación
+ function didactica(){
+  const ins=[['Pauta de cotejo','Sí o no por criterio','Verificar rápido durante un proceso o un procedimiento'],['Escala de apreciación','Grados de frecuencia o calidad','Observar desempeños que admiten intensidad'],['Rúbrica','Niveles de logro descritos','Productos complejos y retroalimentación detallada'],['Portafolio','Evidencias en el tiempo','Mostrar progreso y reflexión'],['Registro anecdótico','Notas de hechos puntuales','Conductas no planificadas']]
+  const flow=[['Lee el objetivo','Subraya el verbo: identificar, registrar, calcular, analizar'],['Busca la coherencia','La actividad o el instrumento debe pedir exactamente ese verbo'],['Si hay un error del estudiante','Elige la pregunta que lo lleve a ver su propio error, no la que da la respuesta'],['Si pide conocimiento previo','Elige lo que se necesita antes, no lo que viene después']]
+  return card('didactica','Cómo leer una pregunta pedagógica',7,`<div class="gFlow">${flow.map(([a,b],i)=>`<div><span>${i+1}</span><b>${a}</b><small>${b}</small></div>`).join('')}</div>
+   <h3 class="gSub">Instrumentos de evaluación</h3><div class="gScroll"><div class="gTable gT3"><b>Instrumento</b><b>Cómo registra</b><b>Cuándo usarlo</b>${ins.map(r=>r.map((c,i)=>`<span class="${i?'':'gStrong'}">${c}</span>`).join('')).join('')}</div></div>
+   ${key(['<b>Estrategias:</b> simulación para manejar documentos como en una empresa; caso real para acercar al contexto laboral; trabajo en equipo cuando hay que debatir criterios.','<b>Módulos EMTP:</b> se pueden desarrollar en distintas combinaciones y secuencias según el liceo.','<b>Contexto de la especialidad</b> en el Programa de Estudio: describe el sector productivo y las funciones del egresado.'])}`,practice(7))
+ }
+ const render={peso,repetidos,liquidacion,cesantia,termino,plazos,contabilidad,comex,planificacion,empresa,seguridad,genericas,didactica}
+ window.guia=function(id){
+  const chips=G.sections.map(([k,t,i])=>`<button class="gChip" onclick="guiaIr('${k}')">${ic(i,15)}${t}</button>`).join('')
+  page('guia',`<div class="spread intro"><div><div class="title"><h1>Guía de estudio</h1><span class="tag">Visual</span></div><p>Gráficos y esquemas para repasar lo que más sale en la prueba. Toca un tema para ir directo.</p></div>${btn(ic('zap',18)+'Práctica rápida','configure(0)','primary')}</div>
+   <div class="gChips" role="navigation" aria-label="Temas de la guía">${chips}</div>${G.sections.map(([k])=>render[k]()).join('')}
+   <p class="tallerNote">${ic('info',16)} Las cifras legales corresponden a diciembre de 2026 y son referencias de estudio. En la prueba manda siempre el dato del enunciado.</p>`,4)
+  if(id)guiaIr(id)
+ }
+ window.guiaIr=function(k){const el=document.getElementById('g-'+k);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+}
