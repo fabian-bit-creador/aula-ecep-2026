@@ -79,7 +79,7 @@ if(typeof window!=='undefined'){
  }
  // 4. Seguro de cesantía: barras apiladas por tipo de contrato
  function cesantia(){
-  const sc=180,bar=(y,label,parts)=>{let x=200;return txt(190,y+22,label,{anchor:'end',w:600})+parts.map(([v,c,t])=>{const w=v*sc,s=box(x,y,w-2,34,c,undefined,6)+(w>60?txt(x+w/2,y+22,t,{anchor:'middle',size:12,w:650,fill:'#fff'}):'');x+=w;return s}).join('')+txt(x+8,y+22,parts.reduce((a,p)=>a+p[0],0).toLocaleString('es-CL')+' %',{w:700})}
+  const sc=150,bar=(y,label,parts)=>{let x=200;return txt(190,y+22,label,{anchor:'end',w:600})+parts.map(([v,c,t])=>{const w=v*sc,s=box(x,y,w-2,34,c,undefined,6)+(w>60?txt(x+w/2,y+22,t,{anchor:'middle',size:12,w:650,fill:'#fff'}):'');x+=w;return s}).join('')+txt(x+8,y+22,parts.reduce((a,p)=>a+p[0],0).toLocaleString('es-CL')+' %',{w:700})}
   const svg=`<svg class="gSvg" viewBox="0 0 760 170" role="img" aria-label="Cotización del seguro de cesantía por tipo de contrato">
    ${bar(14,'Indefinido',[[0.6,'#e7832a','Trab. 0,6'],[1.6,'#416aec','Empl. 1,6 cuenta'],[0.8,'#8053dd','Empl. 0,8 fondo']])}
    ${bar(66,'Plazo fijo u obra',[[2.8,'#416aec','Empleador 2,8 cuenta individual'],[0.2,'#8053dd','']])}
@@ -142,7 +142,7 @@ if(typeof window!=='undefined'){
  // 9. Planificación
  function planificacion(){
   const lv=[['Misión','Para qué existe hoy, qué ofrece y a quién'],['Visión','Dónde quiere llegar en el futuro'],['Valores','Principios compartidos'],['Objetivos','Resultados medibles con plazo'],['Estrategias y planes','Cómo y con qué recursos'],['Indicadores','Cómo se mide el logro']]
-  const svg=`<svg class="gSvg" viewBox="0 0 760 270" role="img" aria-label="Componentes de la planificación estratégica">${lv.map(([a,b],i)=>{const w=220+i*62,x=(470-w)/2+10,y=10+i*42
+  const svg=`<svg class="gSvg" viewBox="0 0 760 270" role="img" aria-label="Componentes de la planificación estratégica">${lv.map(([a,b],i)=>{const w=200+i*50,x=(470-w)/2+10,y=10+i*42
    return box(x,y,w,36,`rgba(65,106,236,${0.9-i*0.12})`,undefined,8)+txt(x+w/2,y+23,a,{anchor:'middle',w:700,fill:i<4?'#fff':'#162340'})+txt(500,y+23,b,{size:12.5,fill:'#374967'})}).join('')}</svg>`
   const tools=[['Carta Gantt','Calendario de actividades y su duración'],['PERT','Tareas dependientes con tiempos inciertos'],['CPM (ruta crítica)','Tareas críticas cuando el plazo no se mueve'],['Diagrama de hitos','Mostrar avances hacia una meta'],['Pareto 80/20','Priorizar las pocas causas que explican más'],['Ishikawa','Ordenar las causas de un problema'],['FODA','Diagnóstico interno y externo'],['Tablero Scrum','Organizar tareas del equipo por objetivos']]
   return card('planificacion','Planificación de arriba abajo',2,svg+`<h3 class="gSub">Qué herramienta usar</h3><div class="gGrid4">${tools.map(([a,b])=>`<div class="gMini"><b>${a}</b><small>${b}</small></div>`).join('')}</div>
