@@ -4,7 +4,7 @@ const all=bank.map((q,i)=>i), dom=['Todos los dominios','Contabilidad y gestión
 const dIcons=['layers','calculator','target','building-2','users-round','shield-check','laptop','graduation-cap']
 const D=i=>+bank[i].d[1], pool=(d,ids=all)=>ids.filter(i=>!+d||D(i)==d)
 const letters='ABCD', correct=(i,a)=>bank[i].key===letters[a], ans=i=>letters.indexOf(bank[i].key)
-const src=q=>q.src==='oficial'?'Clave histórica · CPEIP':q.src==='2024'?'Clave propuesta · no oficial':'Práctica · no oficial'
+const src=q=>q.src==='oficial'?'Clave oficial · CPEIP':q.src==='2024'?'Clave oficial · CPEIP 2024':'Práctica · no oficial'
 const ic=(id,size=19)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" aria-hidden="true"><use href="#${id}"/></svg>`
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const btn=(title,click,cls='plain',label='')=>`<button class="${cls}" onclick="${click}" ${label?'aria-label="'+label+'" title="'+label+'"':''}>${title}</button>`
@@ -35,7 +35,7 @@ function help(){
  modal('Cómo estudiar',`<div class="guide"><b>Práctica con explicaciones</b><p>Elige un dominio o mezcla preguntas. Puedes pedir una pista, descartar alternativas con la × y comprobar tu respuesta. Tus errores pasan a repaso hasta que los aciertes. El marcador te permite guardar cualquier pregunta.</p>
  <b>Simulacro y repaso</b><p>Tienes 150 minutos para responder 60 preguntas. Puedes cambiar tus elecciones antes de entregar. El tiempo sigue corriendo aunque cierres el archivo. Al finalizar, revisa la explicación de cada pregunta y practica tus errores u omisiones.</p>
  <b>Teclado</b><p>Usa A–D o 1–4 para elegir, M para marcar y las flechas ← → para navegar. Esc cierra esta ventana.</p>
- <b>Mi avance en otros dispositivos</b><p>Abre el enlace privado de tu tarjeta personal en cada dispositivo. Espera a ver «Sincronizado» antes de cambiar. El código es privado. Cualquier persona que tenga el enlace podrá ver y cambiar tu avance.</p><a href="/Solucionario-ECEP-2026.pdf" class="link" target="_blank" rel="noopener">Abrir solucionario en PDF</a><br><b>Procedencia y vigencia</b><p>Adaptación del <a href="https://claude.ai/artifact/V5wL1JWe817PuKzjzB6bXb" target="_blank" rel="noopener">simulador compartido</a>. El banco identifica 188 preguntas de 2017 a 2020 con claves del CPEIP, 30 de 2024 con claves propuestas y 38 de práctica. Las explicaciones son didácticas y las claves no se han cotejado una por una con los cuadernillos.</p><p>Las cifras y normas históricas corresponden al contexto de cada pregunta. Los casos con reservas se identifican en la revisión y se excluyen del simulacro. La distribución por dominio es orientativa. El porcentaje de aciertos no predice un nivel oficial.</p>
+ <b>Mi avance en otros dispositivos</b><p>Abre el enlace privado de tu tarjeta personal en cada dispositivo. Espera a ver «Sincronizado» antes de cambiar. El código es privado. Cualquier persona que tenga el enlace podrá ver y cambiar tu avance.</p><a href="/Solucionario-ECEP-2026.pdf" class="link" target="_blank" rel="noopener">Abrir solucionario en PDF</a><br><b>Procedencia y vigencia</b><p>Adaptación del <a href="https://claude.ai/artifact/V5wL1JWe817PuKzjzB6bXb" target="_blank" rel="noopener">simulador compartido</a>. El banco reúne 322 preguntas de las formas liberadas 2017, 2018, 2019, 2020, 2022, 2023 y 2024, todas con la clave oficial del CPEIP, y 38 de práctica. La forma 2021 es igual a la 2020 y la 2025 no está publicada. Las de 2022 y 2023 vienen de un escaneo, así que alguna tabla puede verse desordenada. Las explicaciones son didácticas.</p><p>Las cifras y normas históricas corresponden al contexto de cada pregunta. Los casos con reservas se identifican en la revisión y se excluyen del simulacro. La distribución por dominio es orientativa. El porcentaje de aciertos no predice un nivel oficial.</p>
  <b>Fuentes para contrastar</b>${[
  ['Temario oficial EMTP 2026','https://evaluacionconocimientos.cl/coleccion/eee5b8a3-f463-48ec-b20e-15e8dfbf8d92/emtp_administracion_rrhh'],
  ['Código del Trabajo','https://www.bcn.cl/leychile/navegar?idNorma=207436'],
@@ -48,7 +48,7 @@ function progressCard(){
  const t=stats()
  return `<article class="card prog"><div class="spread"><h2>Mi progreso</h2>${ic('chart-no-axes-column',22)}</div>
  <div class="stats"><div class="ring" style="--p:${t.p}%"><div><strong>${t.p}%</strong><small>del banco</small></div></div>
- <div class="numbers">${[['Vistas',t.seen+' <em>/ 256</em>','files'],['Precisión',t.rate,'target'],['Sesiones',data.runs.length,'history']].map(([x,y,z])=>`<div>${ic(z,17)} ${x}<b>${y}</b></div>`).join('')}</div></div>
+ <div class="numbers">${[['Vistas',t.seen+' <em>/ '+bank.length+'</em>','files'],['Precisión',t.rate,'target'],['Sesiones',data.runs.length,'history']].map(([x,y,z])=>`<div>${ic(z,17)} ${x}<b>${y}</b></div>`).join('')}</div></div>
  ${btn('Ver estadísticas '+ic('arrow-right',16),'progress()','textlink full')}</article>`
 }
 function domainRows(report=false){
@@ -76,20 +76,20 @@ function checkActive(fn){
 }
 function exam(){
  checkActive(()=>modal('Simulacro completo',`<p>60 preguntas de los siete dominios. Tendrás 2 horas y 30 minutos. Podrás marcar preguntas y modificar tus respuestas hasta entregar.</p><div class="notice">${ic('clock-3')}<div>La corrección se muestra al final. El tiempo sigue corriendo si sales y la prueba se entrega al agotarse.</div></div>
- <label>Origen de las preguntas<select id="origin">${choice('CPEIP 2017–2020 y forma 2024','formas')}${choice('Todo el banco, incluida la práctica','all')}</select></label>
- <small>Las claves de 2024 son propuestas. Usa los datos y normas de cada año. Se excluyen los casos con reservas. El reparto por dominio es orientativo.</small>${btn('Comenzar ahora '+ic('arrow-right',18),'startExam()','primary wide')}`))
+ <label>Origen de las preguntas<select id="origin">${choice('Formas oficiales CPEIP 2017–2024','formas')}${choice('Todo el banco, incluida la práctica','all')}</select></label>
+ <small>Todas las formas usan la clave oficial del CPEIP. Usa los datos y normas de cada año. Se excluyen los casos con reservas. El reparto por dominio es orientativo.</small>${btn('Comenzar ahora '+ic('arrow-right',18),'startExam()','primary wide')}`))
 }
 function shuffle(ids){let a=[...ids];for(let k=a.length-1;k>0;k--){let j=Math.floor(Math.random()*(k+1));[a[j],a[k]]=[a[k],a[j]]}return a}
 function startExam(){
  let ls=all.filter(i=>!bank[i].caution&&($('#origin').value==='all'||bank[i].src!=='nueva'))
- let ids=[6,6,5,22,5,6,10].flatMap((n,j)=>shuffle(pool(j+1,ls)).slice(0,n))
+ let ids=[8,6,4,21,4,5,12].flatMap((n,j)=>shuffle(pool(j+1,ls)).slice(0,n))
  ids.push(...shuffle(ls.filter(i=>!ids.includes(i))).slice(0,60-ids.length))
  start(shuffle(ids),'Simulacro',true)
 }
 function configure(d=0){
  checkActive(()=>{modal(d?'Práctica por dominio':'Práctica rápida',`<p>Recibe una explicación después de cada respuesta. Puedes usar pistas y avanzar a tu ritmo.</p>
  <label>Dominio<select id="dom" onchange="counts()">${dom.map(choice).join('')}</select></label>
- <label>Origen<select id="origin" onchange="counts()">${choice('Todas las preguntas','')}${choice('CPEIP 2017–2020','oficial')}${choice('Forma 2024 · clave propuesta','2024')}${choice('Práctica adicional','nueva')}</select></label>
+ <label>Origen<select id="origin" onchange="counts()">${choice('Todas las preguntas','')}${choice('CPEIP 2017–2023','oficial')}${choice('Forma 2024','2024')}${choice('Práctica adicional','nueva')}</select></label>
  <label>Preguntas<select id="n"></select></label>
  <label class="flexcheck"><input type="checkbox" id="first" checked> Priorizar preguntas que aún no he visto</label>${btn('Comenzar práctica '+ic('arrow-right',18),'train()','primary wide')}`)
  $('#dom').value=d;counts()})
@@ -151,7 +151,7 @@ function response(i,a,study=false){
  if(q.caution&&!study)title=empty?'Sin responder':ok?'Coincide con la clave':'Difiere de la clave'
  return `<section class="feedback" id="feedback" aria-live="polite" tabindex="-1">
  <div class="resTitle ${ok||study?'green':'red'}">${ic(ok||study?'circle-check':'circle-alert',23)} ${title}</div>
- <h3>${q.caution||q.src==='2024'?'Clave del banco':'Respuesta correcta'} · ${q.key}</h3><p>${esc(q.opts[k])}</p>
+ <h3>${q.caution?'Clave del banco':'Respuesta correcta'} · ${q.key}</h3><p>${esc(q.opts[k])}</p>
  ${!empty&&!ok?`<div class="wrong"><b>Elegiste ${letters[a]}</b> · ${esc(q.opts[a])}${distractor?`<div style="margin-top:5px">${esc(distractor)}</div>`:''}</div>`:''}
  <div class="explain"><h3>${ic('book-open',19)}${esc(q.topic)}</h3><p>${esc(q.exp)}</p></div>
  <div class="remember">${ic('lightbulb',20)}<div><b>Para recordarlo</b><p>${esc(q.hint)}</p></div></div>
@@ -269,7 +269,7 @@ function library(state='',back=false){
  <p>Explora las soluciones sin afectar tus estadísticas o practica hasta 20 preguntas de tu selección.</p>
  <div class="filters"><div class="search">${ic('search',18)}<input type="search" placeholder="Buscar tema o pregunta" aria-label="Buscar" id="term" oninput="changeFilter()"></div>
  <select aria-label="Dominio" id="area" onchange="changeFilter()">${dom.map(choice).join('')}</select>
- <select aria-label="Origen" id="source" onchange="changeFilter()">${choice('Todos los orígenes','')}${choice('CPEIP 2017–2020','oficial')}${choice('Forma 2024','2024')}${choice('Práctica','nueva')}</select>
+ <select aria-label="Origen" id="source" onchange="changeFilter()">${choice('Todos los orígenes','')}${choice('CPEIP 2017–2023','oficial')}${choice('Forma 2024','2024')}${choice('Práctica','nueva')}</select>
  <select id="state" aria-label="Estado" onchange="changeFilter()">${choice('Todas','')}${choice('Guardadas','saved')}${choice('Mis errores','errors')}${choice('Sin ver','new')}${choice('Con reservas','caution')}</select></div><div id="results"></div>`,1)
  $('#area').value=filter.d;$('#term').value=filter.term;$('#source').value=filter.s;$('#state').value=filter.state;paintBank()
 }

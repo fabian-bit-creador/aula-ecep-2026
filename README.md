@@ -1,6 +1,6 @@
 # Aula ECEP 2026
 
-Simulador personal de Administración, mención Recursos Humanos. Incluye 256 preguntas, práctica por dominio, simulacros de 60 preguntas, un taller de cálculo con 12 tipos de ejercicios de datos al azar y un [solucionario en PDF](public/Solucionario-ECEP-2026.pdf).
+Simulador personal de Administración, mención Recursos Humanos. Incluye 360 preguntas (322 de las formas oficiales 2017 a 2024), práctica por dominio, simulacros de 60 preguntas, un taller de cálculo con 12 tipos de ejercicios de datos al azar y un [solucionario en PDF](public/Solucionario-ECEP-2026.pdf).
 
 El taller de cálculo (public/taller.js) genera ejercicios de remuneraciones, finiquitos, impuesto único, seguro de cesantía, honorarios, IVA e importaciones, con la solución paso a paso. Sus cifras de UF, UTM, topes y comisiones son datos del ejercicio. Los intentos del taller se guardan solo en el navegador.
 
@@ -30,4 +30,4 @@ La aplicación es de un solo perfil. Cambiar la clave no descifra el progreso an
 
 Usa **npm ci** y **npm test** para instalar y probar el servidor. Usa **vercel dev** para probar la aplicación completa con almacenamiento independiente de la versión de producción. La carpeta public también funciona desde un servidor estático para practicar en modo local.
 
-El contenido adapta el [banco compartido en Claude](https://claude.ai/artifact/V5wL1JWe817PuKzjzB6bXb). Las claves de 2024 y las preguntas de práctica son propuestas. Las preguntas históricas conservan criterios y cifras de su época. Las explicaciones son una ayuda de estudio. Consulta el [temario oficial](https://evaluacionconocimientos.cl/coleccion/eee5b8a3-f463-48ec-b20e-15e8dfbf8d92/emtp_administracion_rrhh). Los avisos de licencia de Inter y Lucide se incluyen en public/index.html.
+El contenido adapta el [banco compartido en Claude](https://claude.ai/artifact/V5wL1JWe817PuKzjzB6bXb). Las formas 2017 a 2024 usan la clave oficial del CPEIP; las preguntas de práctica son propuestas. Las preguntas históricas conservan criterios y cifras de su época. Las explicaciones son una ayuda de estudio. Consulta el [temario oficial](https://evaluacionconocimientos.cl/coleccion/eee5b8a3-f463-48ec-b20e-15e8dfbf8d92/emtp_administracion_rrhh). Los avisos de licencia de Inter y Lucide se incluyen en public/index.html.
