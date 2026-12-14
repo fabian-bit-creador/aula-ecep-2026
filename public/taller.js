@@ -22,7 +22,7 @@ const TALLER=(()=>{
  // Cada generador devuelve: datos, pregunta, respuesta, pasos.
  const gens={
   imponible:{t:'Imponible y no imponible',d:4,icon:'wallet',make(){
-   const base=R(520000,1350000,5000),he=pickOne([0,R(18000,95000,100)]),bono=pickOne([0,R(30000,150000,1000)]),com=pickOne([0,0,R(40000,220000,1000)])
+   const base=R(IMM,1350000,5000),he=pickOne([0,R(18000,95000,100)]),bono=pickOne([0,R(30000,150000,1000)]),com=pickOne([0,0,R(40000,220000,1000)])
    const gr=gratif(base+he+bono+com).g
    const col=R(30000,90000,1000),mov=R(25000,70000,1000),caja=pickOne([0,R(8000,30000,500)]),fam=pickOne([0,0,R(4000,22000,1)])
    const imp=[['Sueldo base',base],['Horas extra',he],['Bono de producción',bono],['Comisiones',com],['Gratificación (art. 50)',gr]].filter(x=>x[1])
@@ -34,7 +34,7 @@ const TALLER=(()=>{
      `No imponibles (no son remuneración): ${no.map(x=>x[0].toLowerCase()+' '+$f(x[1])).join(' + ')} = <b>${$f(tn)}</b>.`,
      'Regla: colación, movilización, pérdida de caja, viático y asignación familiar no son imponibles. Todo lo que paga el trabajo sí lo es.']}}},
   gratificacion:{t:'Gratificación art. 50',d:4,icon:'scroll-text',make(){
-   const base=R(480000,1600000,5000),he=pickOne([0,R(15000,80000,100)]),com=pickOne([0,R(30000,200000,1000)])
+   const base=R(IMM,1600000,5000),he=pickOne([0,R(15000,80000,100)]),com=pickOne([0,R(30000,200000,1000)])
    const tot=base+he+com,g=gratif(tot)
    return {intro:'La empresa paga la gratificación mensual del artículo 50 del Código del Trabajo (25 % con tope de 4,75 ingresos mínimos al año).',
     data:[['Sueldo base',base],['Horas extra',he],['Comisiones',com],['Ingreso mínimo mensual',IMM]].filter(x=>x[1]),
@@ -42,7 +42,7 @@ const TALLER=(()=>{
     steps:[`Base: ${$f(tot)} (sueldo base${he?', horas extra':''}${com?', comisiones':''}).`,`25 % de la base: ${$f(tot)} × 0,25 = ${$f(g.bruta)}.`,
      `Tope mensual: 4,75 × ${$f(IMM)} ÷ 12 = ${$f(g.tope)}.`,`Se paga el menor: <b>${$f(g.g)}</b>${g.topada?' (manda el tope)':''}.`]}}},
   horasExtra:{t:'Horas extra',d:4,icon:'timer',make(){
-   const base=R(529000,1400000,1000),n=R(3,16),jor=42
+   const base=R(IMM,1400000,1000),n=R(3,16),jor=42
    const vh=base/30*28/jor,ve=vh*1.5,tot=r0(ve*n)
    return {intro:`Un trabajador con jornada de ${jor} horas semanales hizo ${n} horas extraordinarias en el mes, pactadas por escrito.`,data:[['Sueldo base mensual',base],['Horas extra trabajadas',n+' h'],['Recargo legal','50 %']],
     ask:'¿Cuánto debe recibir por horas extra?',ans:tot,tol:Math.max(3,n),
