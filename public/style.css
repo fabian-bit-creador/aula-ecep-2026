@@ -381,9 +381,11 @@ nav button svg{display:none}
 .gHead small{margin-top:2px}
 .gSub{font-size:15px;margin:22px 0 4px;letter-spacing:-.2px}
 .gSvg{width:100%;height:auto;display:block;margin:10px 0 6px}
+.gSvgWrap .gSvg{margin:0}
+@media(max-width:680px){.gSvgWrap .gSvg{min-width:640px}}
 .gKey{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
-.gKey li{font-size:14px;line-height:1.6;color:#374967;display:flex;gap:8px;align-items:baseline}
-.gKey li i{width:11px;height:11px;border-radius:3px;flex:none;transform:translateY(1px)}
+.gKey li{font-size:14px;line-height:1.6;color:#374967}
+.gKey li i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:8px;vertical-align:-1px}
 .gKey li b{color:var(--ink)}
 .gActs{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .gActs button{padding:10px 14px;border-radius:10px;gap:8px}

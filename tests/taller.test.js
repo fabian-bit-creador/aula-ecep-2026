@@ -25,3 +25,12 @@ test('el lector de números acepta formato chileno', () => {
   assert.equal(T.parse(''), null)
   assert.equal(T.parse('abc'), null)
 })
+
+test('el sueldo base no baja del ingreso mínimo', () => {
+  for (const k of ['imponible', 'gratificacion', 'horasExtra', 'liquido']) {
+    for (let i = 0; i < 2000; i++) {
+      const base = T.gens[k].make().data.find(([label]) => /^Sueldo base/.test(label))
+      assert.ok(base && base[1] >= 539000, `${k}: sueldo base ${base?.[1]} bajo el mínimo`)
+    }
+  }
+})

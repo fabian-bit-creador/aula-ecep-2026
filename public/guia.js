@@ -197,6 +197,8 @@ if(typeof window!=='undefined'){
   page('guia',`<div class="spread intro"><div><div class="title"><h1>Guía de estudio</h1><span class="tag">Visual</span></div><p>Gráficos y esquemas para repasar lo que más sale en la prueba. Toca un tema para ir directo.</p></div>${btn(ic('zap',18)+'Práctica rápida','configure(0)','primary')}</div>
    <div class="gChips" role="navigation" aria-label="Temas de la guía">${chips}</div>${G.sections.map(([k])=>render[k]()).join('')}
    <p class="tallerNote">${ic('info',16)} Las cifras legales corresponden a diciembre de 2026 y son referencias de estudio. En la prueba manda siempre el dato del enunciado.</p>`,4)
+  // En pantallas angostas los esquemas conservan un ancho legible y se desplazan horizontalmente.
+  main.querySelectorAll('.gSvg').forEach(s=>{const w=document.createElement('div');w.className='gScroll gSvgWrap';s.before(w);w.append(s)})
   if(id)guiaIr(id)
  }
  window.guiaIr=function(k){const el=document.getElementById('g-'+k);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
