@@ -9,7 +9,7 @@ El taller de cálculo (public/taller.js) genera ejercicios de remuneraciones, fi
 1. Abre el enlace privado de la tarjeta personal o entra al sitio, pulsa **Conectar** y escribe el código.
 2. Antes de cambiar de dispositivo, espera a ver **Sincronizado**. En el otro equipo vuelve a abrir el enlace privado. Pulsa **Continuar** para retomar la pregunta actual.
 3. El simulacro tiene un plazo absoluto de 150 minutos. Cambiar de dispositivo no reinicia el reloj.
-4. Si dos copias tienen cambios incompatibles, el simulador permite descargar ambas y elegir cuál conservar. En un navegador compartido, desconecta tu cuenta al terminar.
+4. Si usas dos dispositivos a la vez, el simulador combina el avance de ambos: conserva todas las sesiones terminadas, suma los intentos y junta las respuestas de una misma práctica. Si había dos prácticas distintas abiertas, sigue la más reciente y la otra pasa al historial. En un navegador compartido, desconecta tu cuenta al terminar.
 5. En **Conectar** o **Sincronizado** puedes exportar o importar el avance. Los archivos JSON contienen el historial sin cifrar. Guárdalos en privado.
 
 El código y el enlace personal dan acceso de lectura y escritura. No los publiques. Si entras sin vincular tu dispositivo, puedes practicar en modo local. El registro queda en el navegador. La versión web no puede leer el almacenamiento de un HTML descargado anteriormente.

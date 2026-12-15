@@ -1,6 +1,6 @@
 // The browser keeps the personal code. Only a separate proof and encrypted data go to Vercel.
 const syncStore='aula-ecep-link-v1'
-let linkState=null, syncMessage='Conectar', syncing=false, pendingTimer=0, syncConflict=null
+let linkState=null, syncMessage='Conectar', syncing=false, pendingTimer=0
 const encoder=new TextEncoder()
 const digest=async s=>new Uint8Array(await crypto.subtle.digest('SHA-256',encoder.encode(s)))
 const hex=b=>Array.from(b,n=>n.toString(16).padStart(2,'0')).join('')
@@ -46,7 +46,7 @@ async function cloudRequest(code,version,payload){
 }
 function setSync(msg){
  syncMessage=msg
- document.querySelectorAll('[data-online]').forEach(x=>{x.textContent=msg;x.classList.toggle('warning',/Pendiente|Conflicto|Error|Reintentar/.test(msg))})
+ document.querySelectorAll('[data-online]').forEach(x=>{x.textContent=msg;x.classList.toggle('warning',/Pendiente|Error|Reintentar/.test(msg))})
 }
 function syncBtn(){
  return '<button class="syncBtn" onclick="account()"><i></i><span data-online>'+syncMessage+'</span></button>'
@@ -57,7 +57,7 @@ function cacheLink(){
 function changed(){
  if(!linkState)return
  linkState.dirty=true;linkState.change=crypto.randomUUID();cacheLink()
- setSync(syncConflict?'Conflicto':'Guardando…')
+ setSync('Guardando…')
  clearTimeout(pendingTimer);pendingTimer=setTimeout(syncNow,420)
 }
 function redraw(){
@@ -74,18 +74,28 @@ function syncFailure(e){
  return 'No se pudo conectar con el servidor. Comprueba tu conexión y vuelve a intentarlo.'
 }
 let lastError=''
+const busyView=()=>dlg.open||view==='summary'||view==='detail'
+// Both devices changed since the last shared copy: keep the work of both and upload the result.
+function combine(other,version){
+ data=mergeProgress(data,other,linkState.base)
+ linkState.version=version;linkState.base=other
+ linkState.dirty=true;linkState.change=crypto.randomUUID();cacheLink()
+ if(!busyView())redraw()
+ tick();setSync('Guardando…')
+}
 async function syncNow(){
- if(!linkState||syncing||syncConflict)return
+ if(!linkState||syncing)return
  if(!navigator.onLine){setSync(linkState.dirty?'Pendiente':'Sin conexión');return}
  syncing=true
  const currentLink=linkState,change=linkState.change
  try{
   if(linkState.dirty){
    setSync('Guardando…')
-   const payload=await seal(data,linkState.code)
+   const sent=JSON.parse(JSON.stringify(data))
+   const payload=await seal(sent,linkState.code)
    const result=await cloudRequest(linkState.code,linkState.version,payload)
    if(linkState!==currentLink)return
-   linkState.version=result.version
+   linkState.version=result.version;linkState.base=sent
    if(change===linkState.change)linkState.dirty=false
    cacheLink()
   }else{
@@ -94,9 +104,9 @@ async function syncNow(){
    if(fresh?.payload&&fresh.version!==linkState.version){
     const value=await unseal(fresh.payload,linkState.code)
     if(linkState!==currentLink)return
-    if(linkState.dirty)throw Error('409')
-    if(dlg.open||view==='summary'||view==='detail'){setSync('Nueva versión');return}
-    data=value;linkState.version=fresh.version;cacheLink();redraw();tick()
+    if(linkState.dirty)combine(value,fresh.version)
+    else if(busyView()){setSync('Nueva versión');return}
+    else{linkState.base=value;data=structuredClone(value);linkState.version=fresh.version;cacheLink();redraw();tick()}
    }
   }
   lastError='';setSync(linkState.dirty?'Guardando…':'Sincronizado')
@@ -109,33 +119,18 @@ async function syncNow(){
     if(!fresh?.payload||currentLink!==linkState)throw Error()
     const other=await unseal(fresh.payload,currentLink.code)
     if(JSON.stringify(other)===JSON.stringify(data)){
-     linkState.version=fresh.version;linkState.dirty=false;cacheLink();setSync('Sincronizado');return
+     linkState.version=fresh.version;linkState.base=other;linkState.dirty=false;cacheLink();setSync('Sincronizado');return
     }
-    syncConflict={data:other,version:fresh.version};setSync('Conflicto')
-    if(!dlg.open)chooseConflict()
+    combine(other,fresh.version)
    }catch{setSync('Pendiente')}
   }else setSync(linkState.dirty?'Pendiente':'Reintentar')
  }finally{
   syncing=false
-  if(linkState?.dirty&&change!==linkState.change&&!syncConflict)setTimeout(syncNow,50)
+  if(linkState?.dirty&&change!==linkState.change)setTimeout(syncNow,50)
  }
 }
 const describe=d=>d.runs.length+' sesiones · '+d.marks.length+' guardadas'+(d.s?' · '+d.s.title+', pregunta '+(d.s.pos+1):'')
-function chooseConflict(){
- modal('Avance en dos dispositivos',`<p>Ambos dispositivos cambiaron desde la última sincronización. Elige qué avance conservar. Puedes descargar una copia antes de decidir.</p>
- <p><b>En la nube</b><br>${esc(describe(syncConflict.data))}</p>
- <p><b>En este dispositivo</b><br>${esc(describe(data))}</p>
- ${btn('Descargar copia local','backup()','textlink')}<br>${btn('Descargar copia de la nube','backup(syncConflict.data)','textlink')}
- ${btn('Usar avance de la nube','resolveSync(false)','primary wide')}
- ${btn('Reemplazar la nube con este dispositivo','resolveSync(true)','outline wide')}`)
-}
-function resolveSync(useLocal){
- linkState.version=syncConflict.version
- if(!useLocal)data=syncConflict.data
- linkState.dirty=useLocal;syncConflict=null;cacheLink();redraw();syncNow()
-}
 function account(){
- if(syncConflict)return chooseConflict()
  if(!linkState){
   modal('Conectar mi progreso',`<p>Abre el enlace de tu tarjeta personal en cada dispositivo o escribe tu código. Tu avance se guardará cifrado en Vercel.</p>
   <form onsubmit="event.preventDefault();pair(document.getElementById('code').value)">
@@ -160,13 +155,12 @@ async function pair(input){
   const remote=fresh.payload?await unseal(fresh.payload,code):null
   if(!dlg.open||submit!==$('#pairButton'))return
   const local=hasProgress(data)
-  linkState={code,version:fresh.version,dirty:false,change:crypto.randomUUID()}
+  linkState={code,version:fresh.version,dirty:false,change:crypto.randomUUID(),base:remote}
   if(remote){
    if(local&&JSON.stringify(data)!==JSON.stringify(remote)){
-    linkState.version=null;linkState.dirty=true;cacheLink();syncConflict={data:remote,version:fresh.version}
-    setSync('Conflicto');return chooseConflict()
+    data=mergeProgress(data,remote,null);changed();home();tick();return
    }
-   data=remote
+   data=structuredClone(remote)
   }
   if(!remote)changed()
   else{cacheLink();setSync('Sincronizado')}
@@ -204,7 +198,9 @@ function bootSync(){
  try{
   const saved=JSON.parse(localStorage.getItem(syncStore))
   if(saved?.code){
-   data=validateProgress(saved.data);delete saved.data;linkState=saved;setSync(saved.dirty?'Pendiente':'Actualizando…')
+   data=validateProgress(saved.data);delete saved.data
+   try{saved.base=saved.base&&validateProgress(saved.base)}catch{saved.base=null}
+   linkState=saved;setSync(saved.dirty?'Pendiente':'Actualizando…')
   }
  }catch{}
  const code=new URLSearchParams(location.hash.slice(1)).get('vincular')
