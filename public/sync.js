@@ -60,12 +60,15 @@ function changed(){
  setSync('Guardando…')
  clearTimeout(pendingTimer);pendingTimer=setTimeout(syncNow,420)
 }
+// Repaint with the new progress without moving the reader: same screen, same scroll.
 function redraw(){
- if(view==='quiz'&&data.s)quiz()
+ const y=window.scrollY
+ if(view==='quiz')data.s?quiz(false):home()
+ else if(view==='home')home()
  else if(view==='progress')progress()
  else if(view==='bank')library('',true)
- else if(view==='taller')head(3)
- else home()
+ else return
+ window.scrollTo(0,y)
 }
 function syncFailure(e){
  if(e.message==='401')return 'Código incorrecto. Usa el código completo de tu tarjeta personal.'
@@ -73,7 +76,9 @@ function syncFailure(e){
  if(e.message==='invalid'||e.name==='OperationError')return 'Los datos recibidos no se pudieron validar. Tu copia local sigue intacta.'
  return 'No se pudo conectar con el servidor. Comprueba tu conexión y vuelve a intentarlo.'
 }
-let lastError=''
+let lastError='',conflicts=0,retryAt=0,retryTimer=0
+// Wait longer after each consecutive conflict so a failing server never causes a tight loop.
+function retryLater(ms){clearTimeout(retryTimer);retryAt=Date.now()+ms;retryTimer=setTimeout(syncNow,ms)}
 const busyView=()=>dlg.open||view==='summary'||view==='detail'
 // Both devices changed since the last shared copy: keep the work of both and upload the result.
 function combine(other,version){
@@ -85,6 +90,7 @@ function combine(other,version){
 }
 async function syncNow(){
  if(!linkState||syncing)return
+ if(Date.now()<retryAt){clearTimeout(retryTimer);retryTimer=setTimeout(syncNow,retryAt-Date.now());return}
  if(!navigator.onLine){setSync(linkState.dirty?'Pendiente':'Sin conexión');return}
  syncing=true
  const currentLink=linkState,change=linkState.change
@@ -95,7 +101,7 @@ async function syncNow(){
    const payload=await seal(sent,linkState.code)
    const result=await cloudRequest(linkState.code,linkState.version,payload)
    if(linkState!==currentLink)return
-   linkState.version=result.version;linkState.base=sent
+   linkState.version=result.version;linkState.base=sent;conflicts=0
    if(change===linkState.change)linkState.dirty=false
    cacheLink()
   }else{
@@ -114,19 +120,22 @@ async function syncNow(){
   if(linkState!==currentLink)return
   lastError=syncFailure(e)
   if(e.message==='409'){
+   conflicts++
    try{
     const fresh=await cloudRequest(linkState.code)
     if(!fresh?.payload||currentLink!==linkState)throw Error()
     const other=await unseal(fresh.payload,currentLink.code)
     if(JSON.stringify(other)===JSON.stringify(data)){
-     linkState.version=fresh.version;linkState.base=other;linkState.dirty=false;cacheLink();setSync('Sincronizado');return
+     linkState.version=fresh.version;linkState.base=other;linkState.dirty=false;conflicts=0;cacheLink();setSync('Sincronizado');return
     }
     combine(other,fresh.version)
+    lastError=''
+    if(conflicts>1){retryLater(Math.min(60000,2000*2**conflicts));lastError='La nube no aceptó el último guardado. Se volverá a intentar en unos segundos; tu avance sigue guardado en este dispositivo.';setSync('Pendiente')}
    }catch{setSync('Pendiente')}
   }else setSync(linkState.dirty?'Pendiente':'Reintentar')
  }finally{
   syncing=false
-  if(linkState?.dirty&&change!==linkState.change)setTimeout(syncNow,50)
+  if(linkState?.dirty&&change!==linkState.change&&Date.now()>=retryAt)setTimeout(syncNow,50)
  }
 }
 const describe=d=>d.runs.length+' sesiones · '+d.marks.length+' guardadas'+(d.s?' · '+d.s.title+', pregunta '+(d.s.pos+1):'')
@@ -139,7 +148,7 @@ function account(){
   <p id="syncError" role="alert"></p><button class="primary wide" id="pairButton">Conectar dispositivo</button></form>${backupTools()}`)
  }else{
   modal('Mi progreso en la nube',`<p><b data-online>${esc(syncMessage)}</b></p><p>${lastError?esc(lastError):'Tu código personal conecta tus dispositivos. En el siguiente dispositivo abre el mismo enlace privado. Antes de cambiar, espera a ver «Sincronizado».'}</p>
-  ${btn('Actualizar ahora','dlg.close();syncNow()','primary wide')}${backupTools()}
+  ${btn('Actualizar ahora','dlg.close();retryAt=0;syncNow()','primary wide')}${backupTools()}
   ${btn('Desconectar este dispositivo','unlinkDevice()','outline wide')}`)
  }
 }

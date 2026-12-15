@@ -1,13 +1,20 @@
 import { createHash, timingSafeEqual } from 'node:crypto'
-import { put, get, BlobPreconditionFailedError } from '@vercel/blob'
+import { put, get, head, BlobPreconditionFailedError, BlobNotFoundError } from '@vercel/blob'
 
 // This value verifies a random 192-bit proof; the access code and decryption key never leave the browser.
 const savedDigest = 'ba751e4533b827dbc6ae73a99bbda0f718bd1bcfa7fb070560ef2242d954237e'
 const path = 'ecep/v1/progress.enc'
 const access = 'private'
 const validEnvelope = body => typeof body==='string' && body.length>=48 && body.length<=2000000 && /^[a-zA-Z0-9+/]+=*$/.test(body)
+// The CDN can return the same ETag as weak (W/"…") while the API returns it strong ("…"): compare only the hash.
+export const tag = v => String(v||'').replace(/^W\//,'').replace(/"/g,'')
 
 export function makeHandler(store, digest) {
+  // Versions always come from the Blob API (head/put), never from the CDN response headers.
+  const current = async () => {
+    try{ return await store.head(path) }
+    catch(err){ if(err instanceof BlobNotFoundError||/not found|does not exist/i.test(err.message))return null; throw err }
+  }
   return async (req,res) => {
     res.setHeader('Cache-Control','private, no-store')
     const auth=req.headers.authorization||''
@@ -18,18 +25,24 @@ export function makeHandler(store, digest) {
     const version=req.headers['x-progress-version']
     try{
       if(req.method==='GET'){
-        const result=await store.get(path,{access,useCache:false,...(version?{ifNoneMatch:version}:{})})
+        const info=await current()
+        if(!info)return res.status(200).json({version:null,payload:null})
+        if(version&&tag(version)===tag(info.etag))return res.status(204).end()
+        const result=await store.get(path,{access,useCache:false})
         if(!result)return res.status(200).json({version:null,payload:null})
-        if(result.statusCode===304)return res.status(204).end()
-        return res.status(200).json({version:result.blob.etag,payload:await new Response(result.stream).text()})
+        return res.status(200).json({version:tag(info.etag),payload:await new Response(result.stream).text()})
       }
       const body=req.body
       if(typeof version!=='string'||!version||version.length>180||!validEnvelope(body?.payload))
         return res.status(400).json({error:'invalid'})
       const options={access,addRandomSuffix:false,contentType:'application/octet-stream',cacheControlMaxAge:60}
-      if(version!=='new') Object.assign(options,{allowOverwrite:true,ifMatch:version})
+      if(version!=='new'){
+        const info=await current()
+        if(!info||tag(info.etag)!==tag(version))return res.status(409).json({error:'conflict'})
+        Object.assign(options,{allowOverwrite:true,ifMatch:info.etag})
+      }
       const result=await store.put(path,body.payload,options)
-      return res.status(200).json({version:result.etag})
+      return res.status(200).json({version:tag(result.etag)})
     }catch(err){
       if(err instanceof BlobPreconditionFailedError||/already exists|precondition failed/i.test(err.message))
         return res.status(409).json({error:'conflict'})
@@ -37,4 +50,4 @@ export function makeHandler(store, digest) {
     }
   }
 }
-export default makeHandler({put,get},process.env.ECEP_ACCESS_HASH||savedDigest)
+export default makeHandler({put,get,head},process.env.ECEP_ACCESS_HASH||savedDigest)
