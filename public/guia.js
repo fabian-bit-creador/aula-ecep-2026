@@ -21,6 +21,8 @@ const GUIA=(()=>{
  return {years,released,domains,topics,sections}
 })()
 if(typeof module!=='undefined')module.exports=GUIA
+// Guías por área. Cada una entrega sus secciones, las funciones que las dibujan y sus textos.
+const GUIAS={89:GUIA}
 
 if(typeof window!=='undefined'){
  const G=GUIA,E=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
@@ -30,7 +32,7 @@ if(typeof window!=='undefined'){
  const key=(items)=>`<ul class="gKey">${items.map(x=>`<li>${x}</li>`).join('')}</ul>`
  const practice=(d,label)=>`<div class="gActs">${btn(ic('zap',16)+(label||'Practicar este dominio'),`configure(${d})`,'outline')}</div>`
  const tallerBtn=k=>btn(ic('calculator',16)+'Ejercitar en el taller',`tallerGo('${k}')`,'outline')
- const card=(id,title,d,body,foot='')=>`<section class="card gCard" id="g-${id}"><div class="gHead">${d?badge(d):`<span class="square c1">${ic('chart-pie',22)}</span>`}<div><h2>${title}</h2>${d?`<small>Dominio ${d}</small>`:''}</div></div>${body}${foot}</section>`
+ const card=(id,title,d,body,foot='')=>`<section class="card gCard" id="g-${id}"><div class="gHead">${d?domBadge(d):`<span class="square c1">${ic('chart-pie',22)}</span>`}<div><h2>${title}</h2>${d?`<small>${/^\d/.test(id)?'Subdominio '+id:'Dominio '+d}</small>`:''}</div></div>${body}${foot}</section>`
 
  // 1. Peso de los dominios: barra = preguntas esperadas en 2026; línea gris = mínimo y máximo de las formas liberadas
  function peso(){
@@ -192,11 +194,16 @@ if(typeof window!=='undefined'){
    ${key(['<b>Estrategias:</b> simulación para manejar documentos como en una empresa; caso real para acercar al contexto laboral; trabajo en equipo cuando hay que debatir criterios.','<b>Módulos EMTP:</b> se pueden desarrollar en distintas combinaciones y secuencias según el liceo.','<b>Contexto de la especialidad</b> en el Programa de Estudio: describe el sector productivo y las funciones del egresado.'])}`,practice(7))
  }
  const render={peso,repetidos,liquidacion,cesantia,termino,plazos,contabilidad,comex,planificacion,empresa,seguridad,genericas,didactica}
+ GUIA.render=render
+ GUIA.intro='Gráficos y esquemas para repasar lo que más sale en la prueba. Toca un tema para ir directo.'
+ GUIA.note='Las cifras legales corresponden a diciembre de 2026 y son referencias de estudio. En la prueba manda siempre el dato del enunciado.'
+ window.guiaPartes={card,key,tallerBtn}
  window.guia=function(id){
+  const G=GUIAS[area]
   const chips=G.sections.map(([k,t,i])=>`<button class="gChip" onclick="guiaIr('${k}')">${ic(i,15)}${t}</button>`).join('')
-  page('guia',`<div class="spread intro"><div><div class="title"><h1>Guía de estudio</h1><span class="tag">Visual</span></div><p>Gráficos y esquemas para repasar lo que más sale en la prueba. Toca un tema para ir directo.</p></div>${btn(ic('zap',18)+'Práctica rápida','configure(0)','primary')}</div>
-   <div class="gChips" role="navigation" aria-label="Temas de la guía">${chips}</div>${G.sections.map(([k])=>render[k]()).join('')}
-   <p class="tallerNote">${ic('info',16)} Las cifras legales corresponden a diciembre de 2026 y son referencias de estudio. En la prueba manda siempre el dato del enunciado.</p>`,4)
+  page('guia',`<div class="spread intro"><div><div class="title"><h1>Guía de estudio</h1><span class="tag">Visual</span></div><p>${G.intro}</p></div>${data.s?btn(ic('arrow-left',18)+'Volver a mi práctica','quiz()','primary'):btn(ic('zap',18)+'Práctica rápida','configure(0)','primary')}</div>
+   <div class="gChips" role="navigation" aria-label="Temas de la guía">${chips}</div>${G.sections.map(([k])=>G.render[k]()).join('')}
+   <p class="tallerNote">${ic('info',16)} ${G.note}</p>`,4)
   // En pantallas angostas los esquemas conservan un ancho legible y se desplazan horizontalmente.
   main.querySelectorAll('.gSvg').forEach(s=>{const w=document.createElement('div');w.className='gScroll gSvgWrap';s.before(w);w.append(s)})
   if(id)guiaIr(id)
