@@ -1,7 +1,7 @@
 {
   "name": "aula-ecep-2026",
   "version": "1.0.0",
-  "description": "Práctica ECEP 2026 · Asignaturas y especialidades",
+  "description": "Preparación ECEP · Plan semanal, temarios y pruebas anteriores",
   "scripts": {
     "test": "node --test"
   },

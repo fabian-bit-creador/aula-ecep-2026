@@ -15,8 +15,10 @@ function mergeProgress(local,remote,base){
   const count=Math.max(0,z.count+((x?.count??0)-z.count)+((y?.count??0)-z.count))
   if(!count)continue
   const ok=Math.min(count,Math.max(0,z.ok+((x?.ok??0)-z.ok)+((y?.ok??0)-z.ok)))
-  const last=changedA?x.last:changedB?y.last:(x||y).last
-  log[i]={count,ok,last}
+  // El calendario de repaso viene del intento más reciente.
+  const recent=x?.at||y?.at?((x?.at||0)>=(y?.at||0)?x:y):null
+  const last=recent?recent.last:changedA?x.last:changedB?y.last:(x||y).last
+  log[i]=recent?{count,ok,last,box:recent.box,at:recent.at}:{count,ok,last}
  }
 
  // Finished sessions: keep every one, once, newest first.
@@ -69,6 +71,28 @@ function mergeProgress(local,remote,base){
     }
    }
    merged.sheets[id]={...winner,cells,history}
+  }
+ }
+ // Plan: vale el último que se guardó, salvo que el otro dispositivo haya borrado el mismo.
+ const plan=a.plan&&b.plan?(a.plan.set>=b.plan.set?a.plan:b.plan):a.plan||b.plan
+ if(plan&&(a.plan&&b.plan||plan.set!==o.plan?.set))merged.plan=plan
+ else delete merged.plan
+
+ // Mapa: cada indicador conserva la marca más reciente.
+ if(a.map||b.map){
+  merged.map={}
+  for(const id of [...new Set([...Object.keys(a.map||{}),...Object.keys(b.map||{})])].sort()){
+   const x=a.map?.[id],y=b.map?.[id],z=o.map?.[id]
+   if(!x||!y){
+    if(!z||JSON.stringify(x||y)!==JSON.stringify(z))merged.map[id]=x||y
+    continue
+   }
+   const cells={}
+   for(const k of [...new Set([...Object.keys(x),...Object.keys(y)])].sort()){
+    const m=x[k],n=y[k]
+    cells[k]=!n||m&&(m[1]>n[1]||m[1]===n[1]&&m[0]>n[0])?m:n
+   }
+   merged.map[id]=cells
   }
  }
  return merged
