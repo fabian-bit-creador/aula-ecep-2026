@@ -43,14 +43,14 @@ function nationalCard(id){
   const rows=[...x.filas].sort((a,b)=>a[1]-b[1]),cells=mapas[id]?indicators(id):[]
   return `<section class="card nacional"><h2>Lo que más costó en 2025</h2><p>Porcentaje promedio de logro del país en cada subdominio de ${esc(completo(id))}, desde el más difícil.</p>
   <ul>${rows.map(([name,v,n])=>{const mine=n?cells.filter(c=>c.n===n):[]
-   return `<li><span>${esc(name)}${mine.length&&mine.some(c=>c.level)?`<small>${subCount(mine)}</small>`:''}</span><div class="barra" aria-hidden="true"><i style="width:${v}%"></i></div><b>${decimal(v)} %</b></li>`}).join('')}</ul>
+   return `<li><span>${esc(name)}${mine.length&&mine.some(c=>c.level)?`<small>${subCount(mine)}</small>`:''}</span><div class="barra" aria-hidden="true"><i style="width:${v}%"></i></div><b>${decimal(v)} %</b></li>`}).join('')}</ul>
   <small>${fuente(String(x.pag))} Un porcentaje bajo indica contenidos que conviene estudiar antes.${x.nota?' '+x.nota:''}</small></section>`
  }
  if(p){
   const same=Object.entries(informe.pedagogico).filter(([k,v])=>curso(k)[2]===curso(id)[2]).map(([,v])=>v[1])
   const what=curso(id)[2]==='Especial'?'Respuestas educativas a las necesidades de tus estudiantes':'Enseñanza y aprendizaje de la '+(curso(id)[2]==='Técnico-profesional'?'especialidad':'asignatura')
-  return `<section class="card nacional"><h2>Cómo le fue al país en tu prueba</h2><p>Para ${esc(nombre(id))} el informe publica solo el dominio pedagógico. En pruebas del mismo nivel va de ${decimal(Math.min(...same))} % a ${decimal(Math.max(...same))} %.</p>
-  <ul><li><span>${what}</span><div class="barra" aria-hidden="true"><i style="width:${p[1]}%"></i></div><b>${decimal(p[1])} %</b></li></ul><small>${fuente(String(p[0]))}</small></section>`
+  return `<section class="card nacional"><h2>Cómo le fue al país en tu prueba</h2><p>Para ${esc(nombre(id))} el informe publica solo el dominio pedagógico. En pruebas del mismo nivel va de ${decimal(Math.min(...same))} % a ${decimal(Math.max(...same))} %.</p>
+  <ul><li><span>${what}</span><div class="barra" aria-hidden="true"><i style="width:${p[1]}%"></i></div><b>${decimal(p[1])} %</b></li></ul><small>${fuente(String(p[0]))}</small></section>`
  }
  return `<section class="card nacional"><h2>Resultados nacionales</h2><p>El informe de 2025 no publica porcentajes de logro para ${esc(nombre(id))}. Tu plan se ordena solo con las marcas de tu mapa.</p></section>`
 }

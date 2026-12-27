@@ -153,7 +153,7 @@ async function mapScreen(id=openMap||planId()){
  ${mapas[id].map(([dominio,subs],d)=>{
   const groups=subs.map(([n,name])=>{
    const all=list.filter(x=>x.n===n),shown=all.filter(x=>mapFilter===''||x.level===+mapFilter)
-   return shown.length?`<section class="card subdom"><div class="subHead"><div><h3>${n} ${esc(name)}</h3><small><span id="c${n.replace('.','_')}">${subCount(all)}</span>${nat[n]?`<span class="nat">Logro promedio del país en 2025: ${decimal(nat[n])} %</span>`:''}</small></div>${btn(all.every(x=>x.level===3)?'Desmarcar todo':'Domino todo',"setSub('"+id+"','"+n+"')",'textlink')}</div>
+   return shown.length?`<section class="card subdom"><div class="subHead"><div><h3>${n} ${esc(name)}</h3><small><span id="c${n.replace('.','_')}">${subCount(all)}</span>${nat[n]?`<span class="nat">Logro promedio del país en 2025: ${decimal(nat[n])} %</span>`:''}</small></div>${btn(all.every(x=>x.level===3)?'Desmarcar todo':'Domino todo',"setSub('"+id+"','"+n+"')",'textlink')}</div>
    <ul>${shown.map(x=>`<li><p>${esc(x.text)}</p>${levelButtons(id,x)}</li>`).join('')}</ul></section>`:`<span hidden id="c${n.replace('.','_')}"></span>`
   }).join('')
   return `<div class="dominio" ${groups.includes('card subdom')?'':'hidden'}><div class="spread"><h2>${esc(sentence(dominio))}</h2>${subjects[code]?btn('Practicar',`practiceDomain(${code},${d+1})`,'textlink'):''}</div></div>${groups}`
@@ -209,7 +209,7 @@ async function planScreen(){
  page('plan',`<div class="spread intro"><div><h1>Mi plan</h1><p>${esc(nombre(id))}, ${esc(etapa(id))}. Prueba estimada para el ${longDay(dayTime(p.date))} de ${p.date.slice(0,4)}.</p></div>${btn('Cambiar prueba o fecha','editPlan()','outline')}</div>
  ${past?`<div class="notice aviso">${ic('info')}<div>La fecha de tu plan ya pasó. Cámbiala para preparar el siguiente proceso.</div></div>`:''}
  <div class="layout planGrid"><div class="stack">
- <section class="card semana"><div class="spread"><h2>Semana del ${longDay(r.start)}</h2><small>${r.done.length} de ${Math.min(r.quota,r.done.length+r.pending.length)} listos</small></div>
+ <section class="card semana"><div class="spread"><h2>Semana del ${longDay(r.start)}</h2><small>${r.done.length} de ${Math.min(r.quota,r.done.length+r.pending.length)} ${r.done.length===1&&r.quota===1?'listo':'listos'}</small></div>
  ${marked?'':`<div class="notice aviso">${ic('list-checks')}<div><b>Marca primero tu mapa.</b> Con eso el plan deja fuera lo que ya dominas y parte por lo que más te falta.<br>${btn('Marcar mis '+r.list.length+' indicadores','mapScreen()','primary')}</div></div>`}
  ${r.week.length?`<ol>${r.week.map(x=>weekItem(id,x)).join('')}</ol>`:`<p>${r.pending.length?'Completaste la meta de esta semana. Puedes adelantar la siguiente o repasar.':'Dominas todos los indicadores. Dedica el tiempo a responder cuadernillos completos.'}</p>`}
  ${r.done.length?`<div class="listos"><b>Listos esta semana</b>${r.done.map(x=>`<p>${ic('circle-check',17)}<span>${esc(x.text)}</span></p>`).join('')}</div>`:''}
