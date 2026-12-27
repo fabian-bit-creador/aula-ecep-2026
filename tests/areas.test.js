@@ -35,7 +35,7 @@ test("Prácticas, tablas, catálogo, historial, corrección y combinación de ho
  const context=vm.createContext({URLSearchParams,TextEncoder,assert,index})
  vm.runInContext("const glob={}\nconst nodes={}\nclass El {\n constructor(){this.value='';this.scrollTop=0;this.innerHTML='';this.open=false;this.classList={toggle(){}}}\n querySelector(s){return node(s)}\n querySelectorAll(){return Array(60).fill(this)}\n scrollIntoView(){}\n close(){this.open=false}\n showModal(){this.open=true}\n focus(){}\n addEventListener(){}\n}\nconst node=s=>nodes[s]??=new El()\nconst document={querySelector:node,querySelectorAll:()=>Array(60).fill(node('*')),addEventListener(){}}\nconst window={scrollTo(){},addEventListener(){}}\nconst localStorage={getItem:k=>glob[k]||null,setItem:(k,v)=>{glob[k]=v}}\nconst setInterval=()=>{}, setTimeout=()=>{}\nconst location={hash:'',pathname:'/'}\nconst structuredClone=o=>JSON.parse(JSON.stringify(o))\nconst fetch=async url=>({ok:true,json:async()=>index,text:async()=>'DOMINIO 1'})\n",context)
  for(const name of scriptNames)vm.runInContext(read("public/"+name),context,{filename:name})
- await vm.runInContext(`(async()=>{
+ await vm.runInContext(String.raw`(async()=>{
 
 assert(bank.length>=408,'preguntas')
 assert(index.length===91,'temarios')
