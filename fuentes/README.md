@@ -49,3 +49,12 @@ node scripts/descargar.mjs --todo
 ```
 
 La opción completa puede consumir varios GB y depende de los límites de los servidores externos. El programa comprueba la firma PDF o ZIP de los originales y omite los que ya existen en `originales/`, carpeta excluida de Git. Si una descarga falla, se informa su URL y se puede repetir el comando. En redes con proxy configurado por variables de entorno se probó `node --use-env-proxy scripts/descargar.mjs emtp_administracion_rrhh 2022` con Node 24. No se ha validado individualmente la descarga de todos los PDF, planillas y audios.
+
+## Resultados nacionales de 2025
+
+`public/informe.js` usa el [Informe Nacional de Resultados ECEP 2025](https://www.docentemas.cl/?wpdmdl=22862), enlazado desde la [página de la ECEP en Docentemás](https://www.docentemas.cl/instrumentos-de-evaluacion/evaluacion-de-conocimientos-especificos-y-pedagogicos-ecep/). Las cantidades por categoría salen de los cuadros de las páginas 6, 7 y 11 a 19. Los porcentajes por subdominio se leyeron de los valores impresos en los gráficos de las páginas 33 a 72.
+
+- La suma de los niveles (30.373 en 2025) es mayor que el total nacional publicado (28.348). No sumes ni mezcles ambas series.
+- En Educación Parvularia, el gráfico muestra 7,5 % en Desarrollo socioemocional y 6,8 % en Desarrollo psicomotriz. Están fuera de la lista porque difieren mucho del resto y falta confirmarlos. La página lo advierte.
+- En las pruebas técnico-profesionales, EPJA, lengua indígena y algunas de Educación Especial y Media, el informe publica solo el dominio pedagógico.
+- No hay datos para Francés, Asistencia en Geología, Muebles y Terminaciones en Madera, Pesquería, Quechua ni Rapa Nui.

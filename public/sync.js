@@ -28,12 +28,12 @@ function validateProgress(d){
  const record=r=>obj(r)&&ids(r.ids)&&r.ids.length&&typeof r.title==='string'&&/^[\p{L}\p{N} .-]{1,80}$/u.test(r.title)&&map(r.a,choice)
  const flag=v=>typeof v==='boolean'
  const positive=n=>Number.isSafeInteger(n)&&n>=0
- if(!obj(d)||(d.sheets!==undefined&&!validSheets(d.sheets))||!ids(d.marks)||!map(d.log,l=>obj(l)&&positive(l.count)&&positive(l.ok)&&l.ok<=l.count&&flag(l.last))||
+ if(!obj(d)||(d.sheets!==undefined&&!validSheets(d.sheets))||(d.plan!==undefined&&!validPlan(d.plan))||(d.map!==undefined&&!validMap(d.map))||!ids(d.marks)||!map(d.log,l=>obj(l)&&positive(l.count)&&positive(l.ok)&&l.ok<=l.count&&flag(l.last)&&(l.at===undefined||positive(l.at)&&Number.isInteger(l.box)&&l.box>=0&&l.box<5))||
  !Array.isArray(d.runs)||!d.runs.every(r=>record(r)&&positive(r.date)&&positive(r.hints||0))||
  !(d.s===null||record(d.s)&&positive(d.s.pos)&&d.s.pos<d.s.ids.length&&map(d.s.hint,flag)&&map(d.s.cut,v=>Array.isArray(v)&&v.every(choice))&&map(d.s.done,flag)&&(d.s.end===null||positive(d.s.end))))throw Error('invalid')
  return d
 }
-function hasProgress(d){return Object.keys(d.sheets||{}).length||d.s||d.runs.length||d.marks.length||Object.keys(d.log).length}
+function hasProgress(d){return !!d.plan||Object.keys(d.map||{}).length||Object.keys(d.sheets||{}).length||d.s||d.runs.length||d.marks.length||Object.keys(d.log).length}
 async function cloudRequest(code,version,payload){
  const proof=hex(await digest('aula-proof-1:'+code))
  const headers={Authorization:'Bearer '+proof}
@@ -69,6 +69,8 @@ function redraw(){
  else if(view==='bank')library('',true)
  else if(view==='sheet')paintSheet()
  else if(view==='resources')resourceScreen(activeResource)
+ else if(view==='plan')planScreen()
+ else if(view==='map')mapScreen()
  else return
  window.scrollTo(0,y)
 }
@@ -140,7 +142,7 @@ async function syncNow(){
   if(linkState?.dirty&&change!==linkState.change&&Date.now()>=retryAt)setTimeout(syncNow,50)
  }
 }
-const describe=d=>d.runs.length+' sesiones · '+d.marks.length+' guardadas'+(d.s?' · '+d.s.title+', pregunta '+(d.s.pos+1):'')
+const describe=d=>d.runs.length+' sesiones · '+d.marks.length+' guardadas'+(d.plan||d.map?' · plan y mapa':'')+(d.s?' · '+d.s.title+', pregunta '+(d.s.pos+1):'')
 function account(){
  if(!linkState){
   modal('Conectar mi progreso',`<p>Abre el enlace de tu tarjeta personal en cada dispositivo o escribe tu código. Tu avance se guardará cifrado en Vercel.</p>
@@ -214,9 +216,9 @@ function bootSync(){
    linkState=saved;setSync(saved.dirty?'Pendiente':'Actualizando…')
   }
  }catch{}
- const code=new URLSearchParams(location.hash.slice(1)).get('vincular')
- if(code)history.replaceState({},'',location.pathname)
- home()
+ const params=new URLSearchParams(location.hash.slice(1)),code=params.get('vincular'),wanted=params.get('asignatura')
+ if(code||wanted)history.replaceState({},'',location.pathname)
+ code?home():arrive(wanted)
  if(code&&!linkState){account();pair(code)}
  if(linkState)syncNow()
  setInterval(()=>{if(!document.hidden)syncNow()},30000)

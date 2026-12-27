@@ -74,3 +74,23 @@ test('no modifica las copias que recibe', () => {
   assert.deepEqual(phone.marks, [1])
   assert.deepEqual(laptop.marks, [2])
 })
+
+test('plan, mapa y repaso combinan ambos dispositivos',()=>{
+ const empty={log:{},marks:[],runs:[],s:null},id='2026-educacion_media_ingles'
+ const plan=(set,date='2027-12-17')=>({id:'educacion_media_ingles',date,set})
+ const base={...empty,plan:plan(1),map:{[id]:{'1.1-1':[1,1],'1.1-2':[1,1]}}}
+ const phone={...empty,plan:plan(1),map:{[id]:{'1.1-1':[3,9,1],'1.1-2':[1,1]}},log:{4:{count:2,ok:1,last:false,box:0,at:20}}}
+ const pc={...empty,plan:plan(5,'2027-12-10'),map:{[id]:{'1.1-1':[2,5],'1.1-2':[2,6],'1.2-1':[3,7]}},log:{4:{count:1,ok:1,last:true,box:1,at:10}}}
+ for(const [a,b] of [[phone,pc],[pc,phone]]){
+  const m=merge(a,b,base)
+  assert.deepEqual(m.plan,plan(5,'2027-12-10'))
+  assert.deepEqual(m.map[id],{'1.1-1':[3,9,1],'1.1-2':[2,6],'1.2-1':[3,7]})
+  assert.deepEqual(m.log[4],{count:3,ok:2,last:false,box:0,at:20})
+ }
+ // Borrar todo en un dispositivo no revive el plan ni el mapa sin cambios del otro.
+ const erased=merge(empty,base,base)
+ assert.equal(erased.plan,undefined)
+ assert.deepEqual(erased.map,{})
+ // Un dispositivo sin plan recibe el del otro.
+ assert.deepEqual(merge(empty,pc,null).plan,pc.plan)
+})

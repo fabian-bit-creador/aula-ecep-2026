@@ -10,6 +10,9 @@ Lee el [recorrido de estudio](README.md) y el [inventario por año](fuentes/READ
 - `public/archivo.js` y `public/recientes.js` contienen los documentos y secuencias A–D. `fuentes/` guarda índices y extracciones. Para descargar los PDF de un caso ejecuta `node scripts/descargar.mjs emtp_administracion_rrhh 2022`.
 - `public/bank.js` conserva 360 posiciones originales de Recursos Humanos. `public/formatos.js` aplica mejoras por identificador a 74 casos. `public/seleccion.js` añade 48 adaptaciones de 2020 en Contabilidad, Logística, Matemática y Física.
 - `public/areas.js` controla el catálogo, los dominios, la práctica de tablas y el material de referencia. `public/app.js` maneja el banco, las sesiones y la retroalimentación. `public/hojas.js` gestiona respuestas, entrega e historial. La presentación móvil está en `public/areas.css`.
+- `public/plan.js` contiene el mapa de indicadores, el plan semanal y el repaso espaciado. `public/bienvenida.js` tiene la primera visita, el buscador de pruebas y las tarjetas de resultados nacionales. Sus estilos están en `public/plan.css`.
+- `scripts/generar-mapas.mjs` crea `public/temarios/mapas/*.json` y `public/cursos.js` desde los textos de los temarios. No edites esos archivos a mano. Vuelve a ejecutar el script si cambia un temario.
+- `public/informe.js` transcribe el Informe Nacional de Resultados ECEP 2025. Cada fila de `subdominios` lleva el nombre del informe, el porcentaje y el número del subdominio en el temario 2026. Si no hay equivalencia clara, el número se omite.
 - `public/guia.js`, el solucionario PDF y `public/taller.js` corresponden a Recursos Humanos. El taller guarda su avance en el dispositivo.
 
 ## Cómo preparar una pregunta
@@ -26,6 +29,8 @@ Usa Node 22 o 24. Desde la raíz, instala dependencias con `npm ci` y ejecuta `n
 
 - Comprueba RR. HH. 2022 P25, 2023 P11 y P35, y Matemática 2020 P19 y P20. Ensaya una respuesta incorrecta, una correcta y una omitida. En el teléfono verifica que se distinga el encabezado de cada valor. Contrasta directamente con los PDF, ya que el navegador de pruebas no descarga los documentos externos.
 - No reordenes ni reutilices índices de `bank`. Las prácticas, los marcadores y los registros los referencian. Conserva el identificador de cada hoja y su longitud. Si debes retirar una pauta ya publicada, prevé una migración de las respuestas previas antes de cambiar la validación.
+- El estado incluye `data.plan` y `data.map`. Cada marca se guarda por temario, subdominio y posición, por ejemplo `data.map['2026-educacion_media_ingles']['1.1-3']`. Cuando lleguen los temarios de 2027 usa la clave `2027-` y no reutilices las marcas de 2026 sin revisar la equivalencia.
+- El informe no mide cuánto se preparó cada docente. No escribas que prepararse antes aumenta el resultado como si fuera un dato del informe. El argumento es la cantidad de indicadores frente a las semanas disponibles.
 - Revisa `public/sync.js` y `public/merge.js` al modificar el estado. Las hojas se guardan por año y código. Cada celda conserva la alternativa y el instante de edición. Una entrega congela el intento. Los datos se cifran en el navegador y se guardan en Vercel Blob privado. Usa almacenamiento de prueba independiente para verificar dispositivos reales.
 - El repositorio es público. Mantén fuera de Git las credenciales, el enlace personal, el código del perfil, los respaldos y los originales descargados.
 

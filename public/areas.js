@@ -21,17 +21,17 @@ function setCourse(code){
  try{localStorage.setItem('aula-area',String(area))}catch{}
  document.title='Aula ECEP · '+shortName(area)
 }
-function useCourse(code){setCourse(code);home()}
+function useCourse(code){own=false;setCourse(code);home()}
 function originOptions(){
  return area===89?choice('CPEIP 2017–2023','oficial')+choice('Forma 2024','2024')+choice('Práctica adicional','nueva'):choice('Adaptaciones 2020','adaptada')
 }
 function switcher(){
- return `<div class="courses" aria-label="Áreas con preguntas explicadas">${priority.map(code=>`<button aria-pressed="${area===code}" onclick="useCourse(${code})">${shortName(code)}</button>`).join('')}
+ return `<div class="courses" aria-label="Áreas con preguntas explicadas">${planId()&&!subjects[curso(planId())[3]]?`<button aria-pressed="${isOwn()}" onclick="own=null;home()">${esc(nombre(planId())+(curso(planId())[2]==='Básica'?' Básica':''))}</button>`:''}${priority.map(code=>`<button aria-pressed="${area===code&&!isOwn()}" onclick="useCourse(${code})">${shortName(code)}</button>`).join('')}
  <button class="catalogLink" onclick="catalogScreen()">${ic('library-big',17)}Todas las áreas</button></div>`
 }
 function courseIntro(){
  const s=subjects[area]
- return `${switcher()}<div class="spread intro"><div><div class="title"><h1>${s.name}</h1><span class="tag">ECEP 2026</span></div><p>${s.label?'Mención '+s.label+' · ':''}Educación ${area===89||area===88||area===26?'Media Técnico Profesional':s.level}</p></div>`
+ return `${switcher()}<div class="spread intro"><div><div class="title"><h1>${s.name}</h1><span class="tag">Temario 2026</span></div><p>${s.label?'Mención '+s.label+' · ':''}Educación ${area===89||area===88||area===26?'Media Técnico Profesional':s.level}</p></div>`
 }
 function paperCard(){
  const ref='2020-'+area, count=archive[ref].answers.length
@@ -125,9 +125,10 @@ async function resourceScreen(i){
  activeResource=i
  page('resources',`<div class="narrow resources">${btn(ic('arrow-left',16)+'Áreas','catalogScreen()','textlink')}
  <div class="intro"><small>${esc(c.level)}</small><h1>${esc(c.name)}</h1></div>
- ${subjects[code]?btn('Ir a las preguntas explicadas','useCourse('+code+')','primary'):''}
+ <div class="acciones">${subjects[code]?btn('Ir a las preguntas explicadas','useCourse('+code+')','primary'):''}${planId()===c.id?btn('Abrir mi plan','planScreen()','outline'):btn('Crear mi plan',"createPlan('"+c.id+"')",subjects[code]?'outline':'primary')}${btn('Mapa de indicadores',"mapScreen('"+c.id+"')",'outline')}</div>
  <section class="card reading"><h2>Temario 2026</h2><div class="docs"><a href="${esc(c.url)}" class="textlink" rel="noopener noreferrer" target="_blank">PDF oficial ${ic('external-link',14)}</a><a class="textlink" download href="/temarios/${c.id}.txt">Descargar texto</a></div>
  <details><summary>Leer dominios e indicadores</summary><div id="programText">Cargando…</div></details></section>
+ ${nationalCard(c.id)}
  <h2>Pruebas anteriores</h2><p>${refs.length?'Se conserva el formato del PDF original. Las menciones y los contenidos pueden variar entre años.':'Este temario no tiene cuadernillos asociados en la colección 2017–2024.'}</p>
  ${refs.map(paperRow).join('')}<details><summary>Carpetas y audios de 2017 a 2020</summary>${audioFolders()}</details></div>`,3)
  try{

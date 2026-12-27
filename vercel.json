@@ -35,5 +35,5 @@
   "regions": [
     "gru1"
   ],
-  "buildCommand": "node --test tests/areas.test.js"
+  "buildCommand": "node --test tests/areas.test.js tests/plan.test.js"
 }

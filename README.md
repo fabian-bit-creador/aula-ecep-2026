@@ -1,13 +1,23 @@
-# Aula ECEP 2026
+# Aula ECEP
+
+Preparación para la Evaluación de Conocimientos Específicos y Pedagógicos de Chile. Usa los temarios de 2026 y arma un plan hasta la siguiente prueba.
 
 [Estudiar en la aplicación](https://aula-ecep-2026.vercel.app/) · [Fuentes y descargas](fuentes/README.md) · [Guía para Claude y colaboradores](CLAUDE.md)
+
+## Mapa y plan semanal
+
+- La primera visita muestra los resultados nacionales y pide elegir una prueba. Un enlace como `/#asignatura=educacion_media_ingles` abre la presentación con esa prueba elegida.
+- En el **mapa** se marca cada indicador del temario como Por estudiar, A medias o Lo domino. Están los 91 temarios, con 5.059 indicadores.
+- **Mi plan** reparte lo pendiente por semana. Primero termina el subdominio empezado y después sigue por la brecha propia y por el logro nacional de 2025. Reserva las últimas semanas para cuadernillos completos. El recordatorio se descarga como archivo de calendario.
+- La fecha de la prueba es una estimación, el tercer viernes de diciembre como en 2026, hasta que exista calendario oficial. Se puede cambiar en **Cambiar prueba o fecha**.
+- **Repaso de hoy** trae las preguntas falladas al día siguiente y las acertadas a los 3, 7, 16 y 35 días.
 
 ## Cómo elegir una práctica
 
 - En **Áreas**, busca por nombre o nivel entre 91 temarios de 2026. Puedes leer los dominios, descargar el texto o consultar el PDF oficial. Hay cuadernillos relacionados para 89 áreas.
-- En **Pruebas anteriores**, pulsa **Responder** para ver el PDF original y marcar A, B, C o D. Al entregar, compara tus respuestas con la pauta y revisa las explicaciones disponibles. Si el visor falla, pulsa **Abrir PDF aparte**. En **Mi progreso** puedes reanudar una hoja.
+- En **Pruebas anteriores**, pulsa **Responder** para ver el PDF original y marcar A, B, C o D. Al entregar, compara tus respuestas con la pauta y revisa las explicaciones disponibles. Si el visor falla, pulsa **Abrir PDF aparte**. En **Progreso** puedes reanudar una hoja.
 - En **Inicio**, elige Recursos Humanos, Logística, Contabilidad, Matemática o Física para hacer una práctica guiada. **Tablas y operaciones** reúne hasta diez ejercicios con datos o alternativas organizadas en tablas. En cada ejercicio puedes pedir una pista antes de contestar.
-- Para repasar importaciones, elige Recursos Humanos y busca `2022 · P25` en **Banco de preguntas**. Compara en cada alternativa el valor afecto y el impuesto. La explicación muestra cómo se obtiene la base del IVA.
+- Para repasar importaciones, elige Recursos Humanos y busca `2022 · P25` en **Preguntas**. Compara en cada alternativa el valor afecto y el impuesto. La explicación muestra cómo se obtiene la base del IVA.
 
 ## Cobertura
 
