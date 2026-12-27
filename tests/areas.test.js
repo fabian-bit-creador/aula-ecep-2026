@@ -7,6 +7,13 @@ const read=path=>readFileSync(new URL("../"+path,import.meta.url),"utf8")
 const index=JSON.parse(read("public/temarios/index.json"))
 const scriptNames=[...read("public/index.html").matchAll(/<script src="\/(.+?)"><\/script>/g)].map(m=>m[1])
 
+function answers(body){
+ const rows=/^\d+,\d+,/m.test(body)?[...body.matchAll(/^\d+,(\d+),(?:Cerrada,)?[ \t\u00a0]*([A-D])(?=[,\s]|$)/gm)]:[...body.trim().replace(/,+$/,'').matchAll(/(?<!\d)(\d{1,2})\s*([ABCD])(?=\s|\d|$)/g)]
+ rows.sort((a,b)=>+a[1]-b[1])
+ if(rows.length<35||rows.length>60||!rows.every((m,i)=>+m[1]===i+1))return null
+ return rows.map(r=>r[2]).join('')
+}
+
 test("Temarios y cuadernillos de estudio",()=>{
  for(const c of index){
   assert.match(read("public/temarios/"+c.id+".txt"),/2026/)
@@ -14,6 +21,7 @@ test("Temarios y cuadernillos de estudio",()=>{
  }
  const context=vm.createContext({})
  vm.runInContext(read("public/archivo.js"),context)
+ vm.runInContext(read("public/recientes.js"),context)
  const forms=vm.runInContext("archive",context)
  const rejected=[]
  for(const year of [2017,2018,2019,2020]){
@@ -28,6 +36,14 @@ test("Temarios y cuadernillos de estudio",()=>{
    }
   }
  }
+ for(const year of [2021,2022,2023,2024]){
+  const raw=JSON.parse(read("fuentes/claves/"+year+".json"))
+  for(const [ref,body] of Object.entries(raw)){
+   const seq=answers(body)
+   const hold=['2022-22','2022-66'].includes(ref)
+   assert.equal(forms[ref].answers,hold?null:seq,ref)
+  }
+ }
  assert.deepEqual(rejected.sort(),["2019-2","2019-3","2020-37"])
 })
 
@@ -39,17 +55,17 @@ test("Prácticas, tablas, catálogo, historial, corrección y combinación de ho
 
 assert(bank.length>=408,'preguntas')
 assert(index.length===91,'temarios')
-assert(Object.keys(archive).length===333,'archivo')
+assert(Object.keys(archive).length===602,'archivo')
 let total=0
 for(const [ref,f] of Object.entries(archive)){
- if(f.answers){assert(/^[ABCD]{58,60}$/.test(f.answers),ref);total+=f.answers.length}
- assert(f.paper&&f.key,ref)
+ if(f.answers){assert(/^[ABCD]{42,60}$/.test(f.answers),ref);total+=f.answers.length}
+ assert(f.paper&&(f.key||ref==="2023-2"),ref)
 }
 for(const [i,q] of bank.entries()){
  assert(q.opts.length===4&&'ABCD'.includes(q.key),q.id)
  assert(q.topic&&q.exp&&q.hint&&q.raw.every(x=>typeof x==='string'),q.id)
  if(q.subject)assert(archive['2020-'+q.subject].answers[q.ref-1]===q.key,q.id)
- const orig=q.id.match(/^ECEP (201[789]|2020) · P([0-9]+)$/)
+ const orig=q.id.match(/^(?:Forma|ECEP) (201[789]|202[0-4]) · P(\d+)$/)
  if(orig)assert(archive[orig[1]+'-'+(orig[1]==='2017'?27:89)].answers[+orig[2]-1]===q.key,q.id)
  for(const table of [...(q.blocks||[]),...(q.choices||[])].filter(Array.isArray)){
   assert(table.length>=2&&table.every(r=>r.length===table[0].length&&r.every(x=>typeof x==='string')),q.id)
@@ -99,5 +115,5 @@ assert(data.sheets[currentForm].history.length===1&&!data.sheets[currentForm].cl
 assert(!validSheets({x:{}}),'rechazar')
 validateProgress(blank())
 return [total,area,currentForm]
- })()`,context)
+})()`,context)
 })

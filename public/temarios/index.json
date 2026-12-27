@@ -31,7 +31,9 @@
     "name": "Francés",
     "level": "Básica",
     "url": "https://www.evaluacionconocimientos.cl/coleccion/5cdfe9bf-e433-4f7f-b023-58aea7b526c9/educacion_basica_frances",
-    "codes": []
+    "codes": [
+      103
+    ]
   },
   {
     "id": "educacion_basica_historia_y_geografia",
@@ -137,14 +139,18 @@
     "name": "Ciencias para la Ciudadanía",
     "level": "Media",
     "url": "https://www.evaluacionconocimientos.cl/coleccion/abd593e9-2e55-43dc-9b6d-88dcdb9cc9ec/educacion_media_ciencias_para_la_ciudadania",
-    "codes": []
+    "codes": [
+      115
+    ]
   },
   {
     "id": "educacion_media_educacion_ciudadana",
     "name": "Educación Ciudadana",
     "level": "Media",
     "url": "https://www.evaluacionconocimientos.cl/coleccion/f4ad108d-0f93-49d6-b0e1-c0f34cd8a1e3/educacion_media_educacion_ciudadana",
-    "codes": []
+    "codes": [
+      116
+    ]
   },
   {
     "id": "educacion_media_educacion_fisica",
@@ -178,7 +184,9 @@
     "name": "Francés",
     "level": "Media",
     "url": "https://www.evaluacionconocimientos.cl/coleccion/b58d5582-cb85-415a-8c6a-0366f7ee2320/educacion_media_frances",
-    "codes": []
+    "codes": [
+      120
+    ]
   },
   {
     "id": "educacion_media_historia_y_geografia",
@@ -536,7 +544,9 @@
     "name": "Pesquería",
     "level": "Técnico-profesional",
     "url": "https://www.evaluacionconocimientos.cl/coleccion/7db4d924-0a31-45f7-a82d-9b36f31cfa6e/emtp_pesqueria",
-    "codes": []
+    "codes": [
+      159
+    ]
   },
   {
     "id": "emtp_programacion",
@@ -642,7 +652,9 @@
     "name": "Discapacidad múltiple",
     "level": "Especial",
     "url": "https://www.evaluacionconocimientos.cl/coleccion/574a284e-1bc9-4296-9efc-8add864732fa/educacion_especial_discapacidad_multiple",
-    "codes": []
+    "codes": [
+      171
+    ]
   },
   {
     "id": "educacion_especial_discapacidad_visual",
@@ -786,14 +798,18 @@
     "name": "Lengua indígena · Aymara",
     "level": "Básica",
     "url": "https://www.evaluacionconocimientos.cl/coleccion/b9d476cf-d4c0-4129-863c-3f4eb8d1b70d/educacion_basica_lengua_indigena_aymara",
-    "codes": []
+    "codes": [
+      187
+    ]
   },
   {
     "id": "educacion_basica_lengua_indigena_mapuzungun",
     "name": "Lengua indígena · Mapuzungun",
     "level": "Básica",
     "url": "https://www.evaluacionconocimientos.cl/coleccion/64d95094-c622-4609-8766-78961f25b765/educacion_basica_lengua_indigena_mapuzungun",
-    "codes": []
+    "codes": [
+      188
+    ]
   },
   {
     "id": "educacion_basica_lengua_indigena_quechua",

@@ -6,7 +6,7 @@ import vm from 'node:vm'
 const root=fileURLToPath(new URL('../',import.meta.url))
 const read=name=>readFile(resolve(root,name),'utf8')
 const catalogue=JSON.parse(await read('public/temarios/index.json'))
-const archive=vm.runInNewContext((await read('public/archivo.js'))+'\narchive',{}, {timeout:2000})
+const archive=vm.runInNewContext((await read('public/archivo.js'))+'\n'+await read('public/recientes.js')+'\narchive',{}, {timeout:2000})
 const [subject,year]=process.argv.slice(2)
 if(!subject){
  console.log('Uso: node scripts/descargar.mjs emtp_administracion_rrhh 2020')

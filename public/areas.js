@@ -62,11 +62,14 @@ function optionBody(q,j){
 function officialLink(id,label){
  return `<a class="textlink" href="https://drive.google.com/file/d/${id}/view" rel="noopener noreferrer" target="_blank">${esc(label)} ${ic('external-link',15)}</a>`
 }
+function paperFor(q){
+ if(q.subject)return '2020-'+q.subject
+ const m=q.id.match(/^(?:Forma|ECEP) (20\d\d) · P(\d+)$/)
+ return m?m[1]+'-'+(m[1]==='2017'?27:89):''
+}
 function sourceNote(q){
- const match=q.id.match(/^ECEP (201[789]|2020) · P(\d+)$/)
- const ref=q.subject?'2020-'+q.subject:match?match[1]+'-'+(match[1]==='2017'?27:89):''
- const f=archive[ref]
- return `<small>${esc(q.id)} · ${src(q)}</small>${f?`<div class="docs">${officialLink(f.paper,'Cuadernillo '+ref.slice(0,4))}${officialLink(f.key,'Pauta de corrección')}</div>`:''}`
+ const ref=paperFor(q),f=archive[ref]
+ return `<small>${esc(q.id)} · ${src(q)}</small>${f?`<div class="docs">${officialLink(f.paper,'Cuadernillo '+ref.slice(0,4))}${officialLink(f.key,f.xlsx?'Pauta Excel':'Pauta de corrección')}</div>`:''}`
 }
 let catalogue,catSearch='',catLevel='',activeResource
 async function loadCatalogue(){
@@ -84,7 +87,7 @@ async function catalogScreen(){
  page('catalog','<p>Cargando temarios…</p>',3)
  try{await loadCatalogue()}catch{return catalogError()}
  if(view!=='catalog')return
- main.innerHTML=`<div class="spread intro"><div><h1>Asignaturas y especialidades</h1><p>Busca un temario de 2026 o practica con un cuadernillo anterior.</p></div>${btn('Volver al inicio','home()','outline')}</div>
+ main.innerHTML=`<div class="spread intro"><div><h1>Asignaturas y especialidades</h1><p>Busca un temario de 2026 o practica con un cuadernillo de 2017 a 2024.</p></div>${btn('Volver al inicio','home()','outline')}</div>
  <div class="shelfTools"><div class="search">${ic('search',18)}<input type="search" id="catQ" placeholder="Buscar por nombre" aria-label="Buscar área" oninput="drawCatalog()"></div><select id="catL" aria-label="Nivel" onchange="drawCatalog()">${choice('Todos los niveles','')}${[...new Set(catalogue.map(x=>x.level))].map(x=>choice(x,x)).join('')}</select></div><div id="catResults"></div>`
  $('#catQ').value=catSearch;$('#catL').value=catLevel;drawCatalog()
 }
@@ -113,8 +116,8 @@ async function courseResources(code){
 }
 function paperRow(ref){
  const f=archive[ref],s=data.sheets?.[ref]
- return `<article class="card paperRow"><div><b>${ref.slice(0,4)} · ${esc(f.name.replace(/\.pdf$/i,''))}</b><div class="docs">${officialLink(f.paper,'Cuadernillo')}${officialLink(f.key,'Pauta')}</div>
- <small>${s?sheetStatus(ref):f.answers?f.answers.length+' preguntas':'Numeración por verificar. Revisa la pauta original.'}</small></div>
+ return `<article class="card paperRow"><div><b>${ref.slice(0,4)} · ${esc(f.name.replace(/\.pdf$/i,''))}</b><div class="docs">${officialLink(f.paper,'Cuadernillo')}${f.key?officialLink(f.key,f.xlsx?'Pauta Excel':'Pauta'):''}</div>
+ <small>${s?sheetStatus(ref):f.answers?f.answers.length+' preguntas':f.key?'Revisa la pauta original. Corrección automática pendiente de verificación.':'Solo cuadernillo. Pauta pendiente de verificación.'}</small></div>
  ${f.answers?btn(s?.closed?'Resultados':s?'Continuar':'Responder',"openSheet('"+ref+"')",'outline'):''}</article>`
 }
 async function resourceScreen(i){
@@ -125,8 +128,8 @@ async function resourceScreen(i){
  ${subjects[code]?btn('Ir a las preguntas explicadas','useCourse('+code+')','primary'):''}
  <section class="card reading"><h2>Temario 2026</h2><div class="docs"><a href="${esc(c.url)}" class="textlink" rel="noopener noreferrer" target="_blank">PDF oficial ${ic('external-link',14)}</a><a class="textlink" download href="/temarios/${c.id}.txt">Descargar texto</a></div>
  <details><summary>Leer dominios e indicadores</summary><div id="programText">Cargando…</div></details></section>
- <h2>Pruebas anteriores</h2><p>${refs.length?'Se conserva el formato del PDF original. Las menciones y los contenidos pueden variar entre años.':'Este temario no tiene cuadernillos asociados en la colección 2017–2020.'}</p>
- ${refs.map(paperRow).join('')}<details><summary>Carpetas oficiales y audios</summary>${audioFolders()}</details></div>`,3)
+ <h2>Pruebas anteriores</h2><p>${refs.length?'Se conserva el formato del PDF original. Las menciones y los contenidos pueden variar entre años.':'Este temario no tiene cuadernillos asociados en la colección 2017–2024.'}</p>
+ ${refs.map(paperRow).join('')}<details><summary>Carpetas y audios de 2017 a 2020</summary>${audioFolders()}</details></div>`,3)
  try{
   const r=await fetch('/temarios/'+c.id+'.txt')
   if(!r.ok)throw Error()
