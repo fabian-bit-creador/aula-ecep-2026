@@ -1,10 +1,10 @@
 'use strict'
 const $=s=>document.querySelector(s), main=$('main'), dlg=$('dialog'), key='aula-ecep-admin-26-v1'
-const all=bank.map((q,i)=>i), dom=['Todos los dominios','Contabilidad y gestión tributaria','Planificación y atención de clientes','Organización de la empresa','Gestión de Recursos Humanos','Desarrollo y seguridad de las personas','Competencias genéricas','Currículum y enseñanza EMTP']
-const dIcons=['layers','calculator','target','building-2','users-round','shield-check','laptop','graduation-cap']
+const originalDomains=['Todos los dominios','Contabilidad y gestión tributaria','Planificación y atención de clientes','Organización de la empresa','Gestión de Recursos Humanos','Desarrollo y seguridad de las personas','Competencias genéricas','Currículum y enseñanza EMTP']
+const dIcons=['layers','calculator','target','building-2','users-round','shield-check','laptop','graduation-cap','book-open']
 const D=i=>+bank[i].d[1], pool=(d,ids=all)=>ids.filter(i=>!+d||D(i)==d)
 const letters='ABCD', correct=(i,a)=>bank[i].key===letters[a], ans=i=>letters.indexOf(bank[i].key)
-const src=q=>q.src==='oficial'?'Clave oficial · CPEIP':q.src==='2024'?'Clave oficial · CPEIP 2024':'Práctica · no oficial'
+const src=q=>q.subject?'Adaptación de la forma CPEIP 2020 · explicación propia':q.src==='oficial'?'Clave oficial · CPEIP':q.src==='2024'?'Clave oficial · CPEIP 2024':'Práctica · no oficial'
 const ic=(id,size=19)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" aria-hidden="true"><use href="#${id}"/></svg>`
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const btn=(title,click,cls='plain',label='')=>`<button class="${cls}" onclick="${click}" ${label?'aria-label="'+label+'" title="'+label+'"':''}>${title}</button>`
@@ -22,7 +22,7 @@ function stats(ids=all){
 const mark=i=>data.marks.includes(i)
 function badge(i){return `<span class="square c${i}">${ic(dIcons[i],22)}</span>`}
 function head(active=0){
- $('header').innerHTML=`<div class="wrap top"><button class="brand" onclick="home()"><span class="logo">${ic('graduation-cap',27)}</span>Aula<span>ECEP</span></button><nav>${['Inicio','Banco de preguntas','Mi progreso','Taller','Guía'].map((x,n)=>btn(ic(['house','library-big','chart-no-axes-column','calculator','book-open'][n],18)+x,['home()','library()','progress()','taller()','guia()'][n],n===active?'active':'')).join('')}</nav><div class="row navTools">${syncBtn()}${btn(ic('circle-help',19)+'<span>Ayuda</span>','help()','plain help','Ayuda y fuentes')}</div></div>`
+ $('header').innerHTML=`<div class="wrap top"><button class="brand" onclick="home()"><span class="logo">${ic('graduation-cap',27)}</span>Aula<span>ECEP</span></button><nav>${['Inicio','Banco de preguntas','Mi progreso','Áreas',area===89?'Guía':'Temario'].map((x,n)=>btn(ic(['house','library-big','chart-no-axes-column','layers','book-open'][n],18)+x,['home()','library()','progress()','catalogScreen()',area===89?'guia()':'courseResources('+area+')'][n],n===active?'active':'')).join('')}</nav><div class="row navTools">${syncBtn()}${btn(ic('circle-help',19)+'<span>Ayuda</span>','help()','plain help','Ayuda y fuentes')}</div></div>`
  $('footer').innerHTML=`<div class="wrap foot"><span>${ic(disk?'save':'circle-alert',15)} ${disk?(linkState?'Progreso vinculado a tu cuenta personal':'Avance local · Conecta tus dispositivos para sincronizar'):'Almacenamiento no disponible. El progreso se perderá al cerrar.'}</span>${btn('Fuentes y notas del banco','help()')}</div>`
 }
 function move(){window.scrollTo({top:0,behavior:'instant'});main.focus({preventScroll:true})}
@@ -33,11 +33,12 @@ function modal(title,html){
 }
 function help(){
  modal('Cómo estudiar',`<div class="guide"><b>Práctica con explicaciones</b><p>Elige un dominio o mezcla preguntas. Puedes pedir una pista, descartar alternativas con la × y comprobar tu respuesta. Tus errores pasan a repaso hasta que los aciertes. El marcador te permite guardar cualquier pregunta.</p>
- <b>Simulacro y repaso</b><p>Tienes 150 minutos para responder 60 preguntas. Puedes cambiar tus elecciones antes de entregar. El tiempo sigue corriendo aunque cierres el archivo. Al finalizar, revisa la explicación de cada pregunta y practica tus errores u omisiones.</p>
+ <b>Simulacro y repaso</b><p>El simulacro de Recursos Humanos da 150 minutos para 60 preguntas. En Áreas puedes abrir un cuadernillo original, responder junto al PDF y entregar sin límite de tiempo. Puedes cambiar tus elecciones antes de entregar. El tiempo sigue corriendo aunque cierres el archivo. Al finalizar, revisa la explicación de cada pregunta y practica tus errores u omisiones.</p>
  <b>Teclado</b><p>Usa A–D o 1–4 para elegir, M para marcar y las flechas ← → para navegar. Esc cierra esta ventana.</p>
  <b>Mi avance en otros dispositivos</b><p>Abre el enlace privado de tu tarjeta personal en cada dispositivo. Espera a ver «Sincronizado» antes de cambiar. El código es privado. Cualquier persona que tenga el enlace podrá ver y cambiar tu avance.</p><a href="/Solucionario-ECEP-2026.pdf" class="link" target="_blank" rel="noopener">Abrir solucionario en PDF</a><br><b>Procedencia y vigencia</b><p>Adaptación del <a href="https://claude.ai/artifact/V5wL1JWe817PuKzjzB6bXb" target="_blank" rel="noopener">simulador compartido</a>. El banco reúne 322 preguntas de las formas liberadas 2017, 2018, 2019, 2020, 2022, 2023 y 2024, todas con la clave oficial del CPEIP, y 38 de práctica. La forma 2021 es igual a la 2020 y la 2025 no está publicada. Las de 2022 y 2023 vienen de un escaneo, así que alguna tabla puede verse desordenada. Las explicaciones son didácticas.</p><p>Las cifras y normas históricas corresponden al contexto de cada pregunta. Los casos con reservas se identifican en la revisión y se excluyen del simulacro. La distribución por dominio es orientativa. El porcentaje de aciertos no predice un nivel oficial.</p>
  <b>Fuentes para contrastar</b>${[
- ['Temario oficial EMTP 2026','https://evaluacionconocimientos.cl/coleccion/eee5b8a3-f463-48ec-b20e-15e8dfbf8d92/emtp_administracion_rrhh'],
+ ['Todos los temarios ECEP 2026','https://www.evaluacionconocimientos.cl/#temarios'],
+ ['Temario de Recursos Humanos 2026','https://evaluacionconocimientos.cl/coleccion/eee5b8a3-f463-48ec-b20e-15e8dfbf8d92/emtp_administracion_rrhh'],
  ['Código del Trabajo','https://www.bcn.cl/leychile/navegar?idNorma=207436'],
  ['DT · Jornada ordinaria de 42 horas','https://www.dt.gob.cl/legislacion/1624/w3-article-129189.html'],
  ['SII · Actualización de actividades','https://www.sii.cl/servicios_online/docs/guia_actualizar_domicilio_actividad_economica_sucursales.pdf'],
@@ -48,26 +49,26 @@ function progressCard(){
  const t=stats()
  return `<article class="card prog"><div class="spread"><h2>Mi progreso</h2>${ic('chart-no-axes-column',22)}</div>
  <div class="stats"><div class="ring" style="--p:${t.p}%"><div><strong>${t.p}%</strong><small>del banco</small></div></div>
- <div class="numbers">${[['Vistas',t.seen+' <em>/ '+bank.length+'</em>','files'],['Precisión',t.rate,'target'],['Sesiones',data.runs.length,'history']].map(([x,y,z])=>`<div>${ic(z,17)} ${x}<b>${y}</b></div>`).join('')}</div></div>
+ <div class="numbers">${[['Vistas',t.seen+' <em>/ '+all.length+'</em>','files'],['Precisión',t.rate,'target'],['Sesiones',myRuns().length,'history']].map(([x,y,z])=>`<div>${ic(z,17)} ${x}<b>${y}</b></div>`).join('')}</div></div>
  ${btn('Ver estadísticas '+ic('arrow-right',16),'progress()','textlink full')}</article>`
 }
 function domainRows(report=false){
- return dom.slice(1).map((name,j)=>{let d=j+1,ls=pool(d),t=stats(ls)
+ return dom.slice(1).map((name,j)=>{let d=j+1,ls=pool(d),t=stats(ls);if(!ls.length)return ""
  return `<button class="domain" onclick="configure(${d})">${badge(d)}<div class="domainText"><b>${name}</b><small>${report?t.seen+' de '+ls.length+' vistas · Precisión '+t.rate:ls.length+' preguntas'}</small></div><div class="track" aria-hidden="true"><div style="width:${t.p}%"></div></div><span class="dpct">${t.p}%</span>${ic('chevron-right',18)}</button>`}).join('')
 }
 function home(){
  let t=stats(),s=data.s
- page('home',`<div class="spread intro"><div><div class="title"><h1>Administración</h1><span class="tag">ECEP 2026</span></div><p>Mención Recursos Humanos <span>·</span> Educación Media Técnico Profesional</p></div>
+ page('home',`${courseIntro()}
  ${btn(ic('zap',18)+'Práctica rápida','configure(0)','primary')}</div>
- ${s?`<div class="card resume">${ic('history')}<div><b>${s.title} en curso</b><small>Pregunta ${s.pos+1} de ${s.ids.length} ${s.end?'· El tiempo sigue corriendo':''}</small></div>${btn('Continuar '+ic('arrow-right',16),'quiz()','primary')}</div>`:''}
- <div class="layout"><section class="hero"><div class="heroCopy"><span class="eyebrow">${ic('timer',16)} MODO EXAMEN</span><h2>Simulacro completo</h2><div class="meta">${ic('files',18)} 60 preguntas <i></i>${ic('clock-3',18)} 2 h 30 min</div>${btn('Iniciar simulacro '+ic('arrow-right',19),'exam()','white')}</div>${$('#illustration').innerHTML}</section>
+ ${s?`<div class="card resume">${ic('history')}<div><b>${shortName(courseOf(s.ids[0]))} · ${esc(s.title)} en curso</b><small>Pregunta ${s.pos+1} de ${s.ids.length} ${s.end?'· El tiempo sigue corriendo':''}</small></div>${btn('Continuar '+ic('arrow-right',16),'quiz()','primary')}</div>`:''}
+ <div class="layout">${area===89?`<section class="hero"><div class="heroCopy"><span class="eyebrow">${ic('timer',16)} MODO EXAMEN</span><h2>Simulacro completo</h2><div class="meta">${ic('files',18)} 60 preguntas <i></i>${ic('clock-3',18)} 2 h 30 min</div>${btn('Iniciar simulacro '+ic('arrow-right',19),'exam()','white')}</div>${$('#illustration').innerHTML}</section>`:paperCard()}
  ${progressCard()}
- <section class="card domains"><div class="secthead"><h2>Práctica por dominio</h2><small>7 dominios</small></div>${domainRows()}</section>
- <aside><section class="card review"><h2>Guía de estudio</h2><button class="shortcut" onclick="guia()"><span class="square c1">${ic('book-open',20)}</span>Gráficos y esquemas para repasar<span class="num">${GUIA.sections.length}</span>${ic('chevron-right',17)}</button></section>
- <section class="card review"><h2>Taller de cálculo</h2><button class="shortcut" onclick="taller()"><span class="square c4">${ic('calculator',20)}</span>Remuneraciones, finiquitos e impuestos<span class="num">${Object.keys(TALLER.gens).length}</span>${ic('chevron-right',17)}</button></section>
+ <section class="card domains"><div class="secthead"><h2>Práctica por dominio</h2><small>${all.length} preguntas</small></div>${domainRows()}<button class="domain" onclick="calculatePractice()">${badge(1)}<div class="domainText"><b>Tablas y operaciones</b><small>Practica la lectura de datos paso a paso</small></div>${ic("chevron-right",18)}</button></section>
+ <aside>${resourcesCard()}${area===89?`<section class="card review"><h2>Guía de estudio</h2><button class="shortcut" onclick="guia()"><span class="square c1">${ic('book-open',20)}</span>Gráficos y esquemas para repasar<span class="num">${GUIA.sections.length}</span>${ic('chevron-right',17)}</button></section>
+ <section class="card review"><h2>Taller de cálculo</h2><button class="shortcut" onclick="taller()"><span class="square c4">${ic('calculator',20)}</span>Remuneraciones, finiquitos e impuestos<span class="num">${Object.keys(TALLER.gens).length}</span>${ic('chevron-right',17)}</button></section>`:''}
  <section class="card review"><h2>Repaso inteligente</h2>
- ${[['Mis errores',t.errors.length,'rotate-ccw','errors'],['Guardadas',data.marks.length,'bookmark','saved']].map(([label,num,icon,k],j)=>`<button class="shortcut" onclick="special('${k}')"><span class="square ${j?'c7':'coral'}">${ic(icon,20)}</span>${label}<span class="num">${num}</span>${ic('chevron-right',17)}</button>`).join('')}</section>
- <section class="tip"><div class="row">${ic('lightbulb',22)}<b>Consejo de estudio</b></div><p>${t.errors.length?'Antes de reintentar, explica con tus palabras qué dato del enunciado cambia la respuesta.':'Al calcular remuneraciones, separa los haberes imponibles de las asignaciones antes de aplicar los descuentos.'}</p>${btn(t.errors.length?'Repasar errores '+ic('arrow-right',16):'Practicar remuneraciones '+ic('arrow-right',16),t.errors.length?"special('errors')":'salary()','textlink')}</section></aside></div>`)
+ ${[['Mis errores',t.errors.length,'rotate-ccw','errors'],['Guardadas',myMarks().length,'bookmark','saved']].map(([label,num,icon,k],j)=>`<button class="shortcut" onclick="special('${k}')"><span class="square ${j?'c7':'coral'}">${ic(icon,20)}</span>${label}<span class="num">${num}</span>${ic('chevron-right',17)}</button>`).join('')}</section>
+ <section class="tip"><div class="row">${ic('lightbulb',22)}<b>Consejo de estudio</b></div><p>${t.errors.length?'Antes de reintentar, explica con tus palabras qué dato del enunciado cambia la respuesta.':area!==89?'Anota primero qué se pide. Contrasta la unidad del resultado con la de cada alternativa.':'Al calcular remuneraciones, separa los haberes imponibles de las asignaciones antes de aplicar los descuentos.'}</p>${btn(t.errors.length?'Repasar errores '+ic('arrow-right',16):area!==89?'Resolver un caso ': 'Practicar remuneraciones '+ic('arrow-right',16),t.errors.length?"special('errors')":area!==89?'calculatePractice()':'salary()','textlink')}</section></aside></div>`)
 }
 function choice(x,v){return `<option value="${v}">${x}</option>`}
 function checkActive(fn){
@@ -89,8 +90,8 @@ function startExam(){
 }
 function configure(d=0){
  checkActive(()=>{modal(d?'Práctica por dominio':'Práctica rápida',`<p>Recibe una explicación después de cada respuesta. Puedes usar pistas y avanzar a tu ritmo.</p>
- <label>Dominio<select id="dom" onchange="counts()">${dom.map(choice).join('')}</select></label>
- <label>Origen<select id="origin" onchange="counts()">${choice('Todas las preguntas','')}${choice('CPEIP 2017–2023','oficial')}${choice('Forma 2024','2024')}${choice('Práctica adicional','nueva')}</select></label>
+ <label>Dominio<select id="dom" onchange="counts()">${dom.map((v,j)=>!j||pool(j).length?choice(v,j):'').join('')}</select></label>
+ <label>Origen<select id="origin" onchange="counts()">${choice('Todas las preguntas','')}${originOptions()}</select></label>
  <label>Preguntas<select id="n"></select></label>
  <label class="flexcheck"><input type="checkbox" id="first" checked> Priorizar preguntas que aún no he visto</label>${btn('Comenzar práctica '+ic('arrow-right',18),'train()','primary wide')}`)
  $('#dom').value=d;counts()})
@@ -108,16 +109,17 @@ function train(){
 }
 function salary(){checkActive(()=>start(shuffle([17,18,19,20,31,68,70,71,72,76,145,146,147,148,149,150,151,195,240,241]).slice(0,10),'Remuneraciones'))}
 function special(k){
- const errors=k==='errors',ids=errors?stats().errors:data.marks
+ const errors=k==='errors',ids=errors?stats().errors:myMarks()
  if(!ids.length)return modal(errors?'Sin errores pendientes':'Sin preguntas guardadas',`<p>${errors?'Aquí aparecerán las preguntas que respondas mal. Saldrán de esta lista cuando las aciertes.':'Usa el marcador de una pregunta para guardarla y volver a estudiarla aquí.'}</p>${btn('Explorar preguntas','library()','primary wide')}`)
  library(k)
 }
 function start(ids,title,timed=false){
  if(!ids.length)return
- data.s={ids,title,pos:0,a:{},cut:{},hint:{},done:{},end:timed?Date.now()+9000000:null,started:Date.now()}
+ data.s={ids,title:area===89?title:shortName(area)+" - "+title,pos:0,a:{},cut:{},hint:{},done:{},end:timed?Date.now()+9000000:null,started:Date.now()}
  save();quiz()
 }
 function stem(q){
+ if(q.blocks)return structuredStem(q)
  let out=[],block=[],tab=false
  function flush(){
   if(!block.length)return
@@ -152,22 +154,23 @@ function response(i,a,study=false){
  if(q.caution&&!study)title=empty?'Sin responder':ok?'Coincide con la clave':'Difiere de la clave'
  return `<section class="feedback" id="feedback" aria-live="polite" tabindex="-1">
  <div class="resTitle ${ok||study?'green':'red'}">${ic(ok||study?'circle-check':'circle-alert',23)} ${title}</div>
- <h3>${q.caution?'Clave del banco':'Respuesta correcta'} · ${q.key}</h3><p>${esc(q.opts[k])}</p>
- ${!empty&&!ok?`<div class="wrong"><b>Elegiste ${letters[a]}</b> · ${esc(q.opts[a])}${distractor?`<div style="margin-top:5px">${esc(distractor)}</div>`:''}</div>`:''}
- <div class="explain"><h3>${ic('book-open',19)}${esc(q.topic)}</h3><p>${esc(q.exp)}</p></div>
+ <h3>${q.caution?'Clave del banco':'Respuesta correcta'} · ${q.key}</h3><p>${optionBody(q,k)}</p>
+ ${!empty&&!ok?`<div class="wrong"><b>Elegiste ${letters[a]}</b> · ${optionBody(q,a)}${distractor?`<div style="margin-top:5px">${esc(distractor)}</div>`:''}</div>`:''}
+ ${explanation(q)}
  <div class="remember">${ic('lightbulb',20)}<div><b>Para recordarlo</b><p>${esc(q.hint)}</p></div></div>
  ${q.caution?'<small class="caution">Caso con reservas. La clave original se conserva para estudiar sus supuestos y se excluye del simulacro.</small>':''}
- <small>${q.id} · ${src(q)}</small></section>`
+ ${sourceNote(q)}</section>`
 }
 function options(i,a,lock,cut=[],study=false){
  return '<div class="opts">'+bank[i].opts.map((x,j)=>{
  const yes=lock&&ans(i)===j,no=lock&&!study&&a===j&&!yes
- return `<div class="opt ${yes?'yes':no?'no':a===j?'picked':!lock&&cut.includes(j)?'cut':''}"><button class="option" aria-pressed="${a===j}" ${lock?'disabled':''} onclick="pick(${j})"><span class="letter">${letters[j]}</span><span>${esc(x)}</span>${yes||no?ic(yes?'circle-check':'circle-x',20):''}</button>${lock?'':btn(ic(cut.includes(j)?'rotate-ccw':'x',16),'strike('+j+')','strike',(cut.includes(j)?'Restituir ':'Descartar ')+letters[j])}</div>`
+ return `<div class="opt ${yes?'yes':no?'no':a===j?'picked':!lock&&cut.includes(j)?'cut':''}"><button class="option" aria-pressed="${a===j}" ${lock?'disabled':''} onclick="pick(${j})"><span class="letter">${letters[j]}</span><span>${optionBody(bank[i],j)}</span>${yes||no?ic(yes?'circle-check':'circle-x',20):''}</button>${lock?'':btn(ic(cut.includes(j)?'rotate-ccw':'x',16),'strike('+j+')','strike',(cut.includes(j)?'Restituir ':'Descartar ')+letters[j])}</div>`
  }).join('')+'</div>'
 }
 function current(){let s=data.s;return s?.ids[s.pos]}
 function quiz(top=true){
  const s=data.s;if(!s)return home()
+ if(courseOf(s.ids[0])!==area)setCourse(courseOf(s.ids[0]))
  view='quiz';dlg.close()
  let i=current(),q=bank[i],a=s.a[i],lock=s.done[i],end=s.pos===s.ids.length-1,count=Object.keys(s.a).length
  const at=s.pos+1+' de '+s.ids.length
@@ -234,7 +237,7 @@ function grade(r,ls=r.ids){
 }
 let run,chosen='all'
 function summary(n){
- run=data.runs[n];let r=run,g=grade(r);chosen='all'
+ run=data.runs[n];setCourse(courseOf(run.ids[0]));let r=run,g=grade(r);chosen='all'
  let areas=dom.slice(1).map((x,j)=>[j+1,grade(r,pool(j+1,r.ids))]).filter(([d,v])=>v.n).sort((a,b)=>a[1].p-b[1].p)
  let [weak,v]=areas[0]
  page('summary',`<div class="narrow">${btn(ic('arrow-left',16)+' Mi progreso','progress()','textlink')}<div class="title"><h1>Resultados</h1><span class="tag">${r.title}</span></div>
@@ -254,23 +257,23 @@ function showReview(){
 }
 function progress(){
  let t=stats()
- page('progress',`<div class="spread"><h1>Mi progreso</h1>${btn(ic('save',17)+(linkState?'Gestionar sincronización':'Conectar dispositivos'),'account()','primary')}</div><p>La precisión considera todos tus intentos corregidos. Las omisiones solo afectan el resultado de la sesión.</p>
+ page('progress',`<div class="spread"><h1>Mi progreso · ${shortName(area)}</h1>${btn(ic('save',17)+(linkState?'Gestionar sincronización':'Conectar dispositivos'),'account()','primary')}</div><p>La precisión considera todos tus intentos corregidos. Las omisiones solo afectan el resultado de la sesión.</p>
  <div class="layout proglayout"><section class="card domains"><div class="secthead"><h2>Avance por dominio</h2><small>Preguntas vistas</small></div>${domainRows(true)}</section>
- <aside>${progressCard()}<section class="card history"><h2>Sesiones terminadas</h2>${data.runs.map((r,j)=>`<button onclick="summary(${j})" class="resultline"><div><b>${r.title}</b><small>${new Date(r.date).toLocaleDateString('es-CL')} · ${r.ids.length} preguntas</small></div><b>${grade(r).p}%</b>${ic('chevron-right',16)}</button>`).join('')||'<p>Cuando termines tu primera práctica, aquí podrás revisar tus respuestas.</p>'}</section>
- ${btn(ic('trash-2',15)+'Borrar historial','resetData()','plain')}</aside></div>`,2)
+ <aside>${progressCard()}${sheetsHistory()}<section class="card history"><h2>Sesiones terminadas</h2>${myRuns().map(({r,index:j})=>`<button onclick="summary(${j})" class="resultline"><div><b>${r.title}</b><small>${new Date(r.date).toLocaleDateString('es-CL')} · ${r.ids.length} preguntas</small></div><b>${grade(r).p}%</b>${ic('chevron-right',16)}</button>`).join('')||'<p>Cuando termines tu primera práctica, aquí podrás revisar tus respuestas.</p>'}</section>
+ ${btn(ic('trash-2',15)+'Borrar historial de todas las áreas','resetData()','plain')}</aside></div>`,2)
  $('.prog .full').outerHTML=btn('Repasar errores ('+t.errors.length+') '+ic('arrow-right',16),"special('errors')",'textlink full')
 }
 function resetData(){
- modal('¿Borrar todo el historial?',`<p>Se eliminarán tus resultados, marcadores y la sesión en curso ${linkState?'en todos tus dispositivos sincronizados':'de este navegador'}. Esta acción es irreversible.</p><div class="actions">${btn('Cancelar','dlg.close()','outline')}${btn('Borrar todo','erase()','danger')}</div>`)
+ modal('¿Borrar todo el historial?',`<p>Se eliminarán tus cuadernillos y resultados de todas las áreas, marcadores y la sesión en curso ${linkState?'en todos tus dispositivos sincronizados':'de este navegador'}. Esta acción es irreversible.</p><div class="actions">${btn('Cancelar','dlg.close()','outline')}${btn('Borrar todo','erase()','danger')}</div>`)
 }
 function erase(){data=blank();save();home()}
 function library(state='',back=false){
  if(!back)filter={d:0,term:'',s:'',state,page:0}
- page('bank',`<div class="spread"><h1>Banco de preguntas</h1>${btn(ic('zap',18)+'Practicar selección','practiceFound()','primary fromBank')}</div>
+ page('bank',`<div class="spread"><h1>Banco · ${shortName(area)}</h1>${btn(ic('zap',18)+'Practicar selección','practiceFound()','primary fromBank')}</div>
  <p>Explora las soluciones sin afectar tus estadísticas o practica hasta 20 preguntas de tu selección.</p>
  <div class="filters"><div class="search">${ic('search',18)}<input type="search" placeholder="Buscar tema o pregunta" aria-label="Buscar" id="term" oninput="changeFilter()"></div>
- <select aria-label="Dominio" id="area" onchange="changeFilter()">${dom.map(choice).join('')}</select>
- <select aria-label="Origen" id="source" onchange="changeFilter()">${choice('Todos los orígenes','')}${choice('CPEIP 2017–2023','oficial')}${choice('Forma 2024','2024')}${choice('Práctica','nueva')}</select>
+ <select aria-label="Dominio" id="area" onchange="changeFilter()">${dom.map((v,j)=>!j||pool(j).length?choice(v,j):'').join('')}</select>
+ <select aria-label="Origen" id="source" onchange="changeFilter()">${choice('Todos los orígenes','')}${originOptions()}</select>
  <select id="state" aria-label="Estado" onchange="changeFilter()">${choice('Todas','')}${choice('Guardadas','saved')}${choice('Mis errores','errors')}${choice('Sin ver','new')}${choice('Con reservas','caution')}</select></div><div id="results"></div>`,1)
  $('#area').value=filter.d;$('#term').value=filter.term;$('#source').value=filter.s;$('#state').value=filter.state;paintBank()
 }
@@ -280,7 +283,7 @@ function paintBank(){
  let f=filter,term=norm(f.term).trim()
  subset=pool(f.d).filter(i=>{
   let q=bank[i]
-  return (!f.s||q.src===f.s)&&(!f.state||({saved:mark(i),errors:data.log[i]?.last===false,new:!data.log[i],caution:q.caution})[f.state])&&(!term||norm([q.id,q.topic,...q.raw].join(' ')).includes(term))
+  return (!f.s||q.src===f.s)&&(!f.state||({saved:mark(i),errors:data.log[i]?.last===false,new:!data.log[i],caution:q.caution})[f.state])&&(!term||norm([q.id,q.topic,...q.raw,...q.opts].join(' ')).includes(term))
  })
  $('.fromBank').disabled=!subset.length
  let n=subset.length,total=Math.ceil(n/12)
@@ -318,4 +321,5 @@ document.addEventListener('keydown',e=>{
  else if(k==='M')toggleMark(view==='quiz'?current():detail[idx])
  else if(j>=0&&k.length===1&&view==='quiz')pick(j%4)
 })
+try{setCourse(localStorage.getItem('aula-area'))}catch{setCourse(89)}
 bootSync();tick();setInterval(tick,500)

@@ -1,0 +1,140 @@
+'use strict'
+// La numeración de las áreas coincide con la de las formas de 2020.
+const subjects = {
+  89: {name:'Administración', label:'Recursos Humanos', level:'Técnico-profesional'},
+  88: {name:'Administración', label:'Logística', level:'Técnico-profesional', domains:['Contabilidad','Planificación','Recepción','Almacenamiento','Despacho','Gestión transversal de bodega','Competencias genéricas','Enseñanza y currículum']},
+  26: {name:'Contabilidad',level:'Técnico-profesional',domains:['Proceso contable','Proyectos de empresa','Atención de clientes','Competencias genéricas','Enseñanza y currículum']},
+  12: {name:'Matemática',level:'Media',domains:['Números','Álgebra','Geometría','Datos y azar','Enseñanza de la Matemática']},
+  20: {name:'Física',level:'Media',domains:['Tierra y universo','Mecánica clásica','Electromagnetismo y óptica','Núcleo atómico','Razonamiento científico','Enseñanza de la Física']}
+}
+const priority=[89,88,26,12,20]
+let area=89, all=[], dom=[]
+const courseOf=i=>bank[i]?.subject||89
+const shortName=code=>subjects[code].label||subjects[code].name
+const myMarks=()=>data.marks.filter(i=>courseOf(i)===area)
+const myRuns=()=>data.runs.map((r,index)=>({r,index})).filter(({r})=>courseOf(r.ids[0])===area)
+function setCourse(code){
+ if(!priority.includes(+code))code=89
+ area=+code
+ all=bank.map((q,i)=>i).filter(i=>courseOf(i)===area)
+ dom=area===89?originalDomains:['Todos los dominios',...subjects[area].domains]
+ try{localStorage.setItem('aula-area',String(area))}catch{}
+ document.title='Aula ECEP · '+shortName(area)
+}
+function useCourse(code){setCourse(code);home()}
+function originOptions(){
+ return area===89?choice('CPEIP 2017–2023','oficial')+choice('Forma 2024','2024')+choice('Práctica adicional','nueva'):choice('Adaptaciones 2020','adaptada')
+}
+function switcher(){
+ return `<div class="courses" aria-label="Áreas con preguntas explicadas">${priority.map(code=>`<button aria-pressed="${area===code}" onclick="useCourse(${code})">${shortName(code)}</button>`).join('')}
+ <button class="catalogLink" onclick="catalogScreen()">${ic('library-big',17)}Todas las áreas</button></div>`
+}
+function courseIntro(){
+ const s=subjects[area]
+ return `${switcher()}<div class="spread intro"><div><div class="title"><h1>${s.name}</h1><span class="tag">ECEP 2026</span></div><p>${s.label?'Mención '+s.label+' · ':''}Educación ${area===89||area===88||area===26?'Media Técnico Profesional':s.level}</p></div>`
+}
+function paperCard(){
+ const ref='2020-'+area, count=archive[ref].answers.length
+ return `<section class="hero"><div class="heroCopy"><span class="eyebrow">${ic('files',16)} CUADERNILLO ORIGINAL</span><h2>Prueba de 2020</h2><div class="meta">${count} preguntas <i></i> Corrección al finalizar</div>${btn('Abrir prueba '+ic('arrow-right',19),"openSheet('"+ref+"')",'white')}</div>${$('#illustration').innerHTML}</section>`
+}
+function resourcesCard(){
+ return `<section class="card review"><h2>Material oficial</h2><button class="shortcut" onclick="courseResources(${area})">${badge(2)}Temario 2026 y pruebas anteriores ${ic('chevron-right',17)}</button>
+ <button class="shortcut" onclick="catalogScreen()">${badge(7)}Explorar las 91 áreas ${ic('chevron-right',17)}</button></section>`
+}
+function calculatePractice(){
+ const ids=all.filter(i=>bank[i].blocks?.some(Array.isArray)||bank[i].choices)
+ checkActive(()=>start(shuffle(ids.filter(i=>!bank[i].caution)).slice(0,10),'Tablas y operaciones'))
+}
+function matrix(rows,option=false){
+ const wide=rows[0].length>=3,calendar=rows[0].length===7
+ if(option){
+  // A button may contain phrasing content only. Each value retains its heading on mobile.
+  return `<span class="choiceTable" style="--cols:${rows[0].length}">${rows.slice(1).map(r=>`<span class="choiceLine">${r.map((v,j)=>`<span><small>${esc(rows[0][j])}</small>${esc(v||'—')}</span>`).join('')}</span>`).join('')}</span>`
+ }
+ return `<div class="tableWrap ${wide?'many':''} ${calendar?'calendar':''}" tabindex="0" role="region" aria-label="Tabla de datos"><table><thead><tr>${rows[0].map(h=>'<th scope="col">'+esc(h)+'</th>').join('')}</tr></thead><tbody>${rows.slice(1).map(row=>'<tr>'+row.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`
+}
+function structuredStem(q){
+ return '<div class="stem">'+q.blocks.map(x=>Array.isArray(x)?matrix(x):'<p>'+esc(x)+'</p>').join('')+'</div>'
+}
+function optionBody(q,j){
+ return q.choices?.[j]?matrix(q.choices[j],true):esc(q.opts[j])
+}
+function officialLink(id,label){
+ return `<a class="textlink" href="https://drive.google.com/file/d/${id}/view" rel="noopener noreferrer" target="_blank">${esc(label)} ${ic('external-link',15)}</a>`
+}
+function sourceNote(q){
+ const match=q.id.match(/^ECEP (201[789]|2020) · P(\d+)$/)
+ const ref=q.subject?'2020-'+q.subject:match?match[1]+'-'+(match[1]==='2017'?27:89):''
+ const f=archive[ref]
+ return `<small>${esc(q.id)} · ${src(q)}</small>${f?`<div class="docs">${officialLink(f.paper,'Cuadernillo '+ref.slice(0,4))}${officialLink(f.key,'Pauta de corrección')}</div>`:''}`
+}
+let catalogue,catSearch='',catLevel='',activeResource
+async function loadCatalogue(){
+ if(!catalogue){
+  const res=await fetch('/temarios/index.json')
+  if(!res.ok)throw Error()
+  catalogue=await res.json()
+ }
+ return catalogue
+}
+function catalogError(){
+ if(view==='catalog'||view==='resources')main.innerHTML=`<h2>El catálogo no se pudo abrir</h2><p>Comprueba tu conexión.</p>${btn('Reintentar','catalogScreen()','primary')}`
+}
+async function catalogScreen(){
+ page('catalog','<p>Cargando temarios…</p>',3)
+ try{await loadCatalogue()}catch{return catalogError()}
+ if(view!=='catalog')return
+ main.innerHTML=`<div class="spread intro"><div><h1>Asignaturas y especialidades</h1><p>Busca un temario de 2026 o practica con un cuadernillo anterior.</p></div>${btn('Volver al inicio','home()','outline')}</div>
+ <div class="shelfTools"><div class="search">${ic('search',18)}<input type="search" id="catQ" placeholder="Buscar por nombre" aria-label="Buscar área" oninput="drawCatalog()"></div><select id="catL" aria-label="Nivel" onchange="drawCatalog()">${choice('Todos los niveles','')}${[...new Set(catalogue.map(x=>x.level))].map(x=>choice(x,x)).join('')}</select></div><div id="catResults"></div>`
+ $('#catQ').value=catSearch;$('#catL').value=catLevel;drawCatalog()
+}
+function formRefs(c){
+ return Object.keys(archive).filter(ref=>c.codes.includes(+ref.split('-')[1])).sort().reverse()
+}
+function drawCatalog(){
+ catSearch=$('#catQ').value;catLevel=$('#catL').value
+ const list=catalogue.map((c,i)=>({c,i})).filter(({c})=>(!catLevel||c.level===catLevel)&&norm(c.name+' '+c.level+' '+c.id.replaceAll('_',' ')).includes(norm(catSearch).trim()))
+ list.sort((a,b)=>Number(!!subjects[b.c.codes[0]])-Number(!!subjects[a.c.codes[0]])||a.c.name.localeCompare(b.c.name,'es'))
+ $('#catResults').innerHTML=`<p class="catalogCount">${list.length} de ${catalogue.length} áreas</p><div class="shelf">${list.map(({c,i})=>{
+  const n=formRefs(c).length,code=c.codes[0],count=bank.filter(q=>(q.subject||89)===code).length
+  return `<button class="card areaTile" onclick="resourceScreen(${i})"><small>${esc(c.level)}</small><b>${esc(c.name)}</b><span>${count?count+' preguntas explicadas · ':''}${n?n+' cuadernillos':'Temario 2026'}</span></button>`
+ }).join('')||'<p>Prueba con otro nombre o nivel.</p>'}</div>
+ <p class="catalogCount">${btn('Otras formas históricas y audios','legacyScreen()','textlink')}</p>`
+}
+function legacyScreen(){
+ page('legacy',`<div class="narrow">${btn('Volver al catálogo','catalogScreen()','textlink')}<h1>Archivo histórico</h1><p>Educación especial · Discapacidad motora</p>${Object.keys(archive).filter(k=>k.endsWith('-83')).map(paperRow).join('')}<h2>Carpetas y audios</h2><p>En las formas que incluyen comprensión auditiva, usa el audio de tu cuadernillo y año.</p>${audioFolders()}</div>`,3)
+}
+function audioFolders(){
+ const ids=["1L03bjHpBucUenzpjgsXkTf_fkpwRkxfU","1KRQtalGdrfjYFa-EWbVhoRT9QRWkTDOk","1curOaOZEhvCSWFeretaGl8NPE2LV4ga4","1pib8VVcXikEAZ0tF5z7ip4jsd7ym7UCi"]
+ return `<div class="docs">${ids.map((id,i)=>`<a class="textlink" target="_blank" rel="noopener noreferrer" href="https://drive.google.com/drive/folders/${id}">Carpeta ${2017+i} ${ic('external-link',14)}</a>`).join('')}</div>`
+}
+async function courseResources(code){
+ try{await loadCatalogue();resourceScreen(catalogue.findIndex(c=>c.codes[0]===code))}catch{modal('Catálogo','<p>No se pudo descargar el índice. Comprueba tu conexión.</p>')}
+}
+function paperRow(ref){
+ const f=archive[ref],s=data.sheets?.[ref]
+ return `<article class="card paperRow"><div><b>${ref.slice(0,4)} · ${esc(f.name.replace(/\.pdf$/i,''))}</b><div class="docs">${officialLink(f.paper,'Cuadernillo')}${officialLink(f.key,'Pauta')}</div>
+ <small>${s?sheetStatus(ref):f.answers?f.answers.length+' preguntas':'Numeración por verificar. Revisa la pauta original.'}</small></div>
+ ${f.answers?btn(s?.closed?'Resultados':s?'Continuar':'Responder',"openSheet('"+ref+"')",'outline'):''}</article>`
+}
+async function resourceScreen(i){
+ const c=catalogue[i],code=c.codes[0],refs=formRefs(c)
+ activeResource=i
+ page('resources',`<div class="narrow resources">${btn(ic('arrow-left',16)+'Áreas','catalogScreen()','textlink')}
+ <div class="intro"><small>${esc(c.level)}</small><h1>${esc(c.name)}</h1></div>
+ ${subjects[code]?btn('Ir a las preguntas explicadas','useCourse('+code+')','primary'):''}
+ <section class="card reading"><h2>Temario 2026</h2><div class="docs"><a href="${esc(c.url)}" class="textlink" rel="noopener noreferrer" target="_blank">PDF oficial ${ic('external-link',14)}</a><a class="textlink" download href="/temarios/${c.id}.txt">Descargar texto</a></div>
+ <details><summary>Leer dominios e indicadores</summary><div id="programText">Cargando…</div></details></section>
+ <h2>Pruebas anteriores</h2><p>${refs.length?'Se conserva el formato del PDF original. Las menciones y los contenidos pueden variar entre años.':'Este temario no tiene cuadernillos asociados en la colección 2017–2020.'}</p>
+ ${refs.map(paperRow).join('')}<details><summary>Carpetas oficiales y audios</summary>${audioFolders()}</details></div>`,3)
+ try{
+  const r=await fetch('/temarios/'+c.id+'.txt')
+  if(!r.ok)throw Error()
+  const t=await r.text()
+  if(view==='resources'&&i===activeResource)$('#programText').textContent=t
+ }catch{if(view==='resources'&&i===activeResource)$('#programText').textContent='Consulta el PDF oficial.'}
+}
+
+function explanation(q){
+ return `<div class="explain"><h3>${ic('book-open',19)}${esc(q.topic)}</h3>${q.steps?.length?'<ol class="worked">'+q.steps.map(step=>'<li>'+esc(step)+'</li>').join('')+'</ol>':'<p>'+esc(q.exp)+'</p>'}</div>`
+}

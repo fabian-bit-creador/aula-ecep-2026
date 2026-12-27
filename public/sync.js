@@ -28,12 +28,12 @@ function validateProgress(d){
  const record=r=>obj(r)&&ids(r.ids)&&r.ids.length&&typeof r.title==='string'&&/^[\p{L}\p{N} .-]{1,80}$/u.test(r.title)&&map(r.a,choice)
  const flag=v=>typeof v==='boolean'
  const positive=n=>Number.isSafeInteger(n)&&n>=0
- if(!obj(d)||!ids(d.marks)||!map(d.log,l=>obj(l)&&positive(l.count)&&positive(l.ok)&&l.ok<=l.count&&flag(l.last))||
+ if(!obj(d)||(d.sheets!==undefined&&!validSheets(d.sheets))||!ids(d.marks)||!map(d.log,l=>obj(l)&&positive(l.count)&&positive(l.ok)&&l.ok<=l.count&&flag(l.last))||
  !Array.isArray(d.runs)||!d.runs.every(r=>record(r)&&positive(r.date)&&positive(r.hints||0))||
  !(d.s===null||record(d.s)&&positive(d.s.pos)&&d.s.pos<d.s.ids.length&&map(d.s.hint,flag)&&map(d.s.cut,v=>Array.isArray(v)&&v.every(choice))&&map(d.s.done,flag)&&(d.s.end===null||positive(d.s.end))))throw Error('invalid')
  return d
 }
-function hasProgress(d){return d.s||d.runs.length||d.marks.length||Object.keys(d.log).length}
+function hasProgress(d){return Object.keys(d.sheets||{}).length||d.s||d.runs.length||d.marks.length||Object.keys(d.log).length}
 async function cloudRequest(code,version,payload){
  const proof=hex(await digest('aula-proof-1:'+code))
  const headers={Authorization:'Bearer '+proof}
@@ -67,6 +67,8 @@ function redraw(){
  else if(view==='home')home()
  else if(view==='progress')progress()
  else if(view==='bank')library('',true)
+ else if(view==='sheet')paintSheet()
+ else if(view==='resources')resourceScreen(activeResource)
  else return
  window.scrollTo(0,y)
 }
