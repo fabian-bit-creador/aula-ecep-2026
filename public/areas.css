@@ -78,6 +78,8 @@
  .choiceLine>span:has(small){flex:auto}
  .choiceLine+.choiceLine{margin-top:4px}
  .tableWrap.many:not(.calendar) table{width:max-content;min-width:100%;max-width:680px}
+ .tableWrap.many.breve:not(.calendar) table{width:100%}
+ .breve th{overflow-wrap:normal}
  .tableWrap.many:not(.calendar) td{min-width:66px;max-width:200px}
  .tableWrap.many:not(.calendar) :is(td,th):first-child{min-width:90px;max-width:160px}
  .shelfTools select{flex:1}
@@ -87,4 +89,53 @@
  .shelf .areaTile{padding:15px;gap:6px}
  .paperRow>div{width:100%}
  .paperRow button{width:100%}
+}
+/* Escritura matemática y figuras */
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;font-size:.86em;margin:0 .14em;position:relative;white-space:nowrap}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .24em 1px}
+.frac>span:last-child{padding:1px .24em 0}
+.frac>.barra{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+sup{font-size:.72em;line-height:0;vertical-align:.48em}
+.figura{display:block;margin:6px 0 18px}
+.fig{display:block;width:100%;height:auto;font-family:inherit}
+.option .figura{margin:0;pointer-events:none}
+.opts:has(.option .fig){grid-template-columns:repeat(2,minmax(0,1fr))}
+.remember{margin-top:14px}
+.gMini .fig{margin:6px auto;max-width:180px}
+.gFormas{text-align:center}
+.gFormas .gMini>span{display:block;font-size:15px;font-weight:600;color:var(--ink);min-height:36px;align-content:center}
+.gDato{font-size:13.5px;margin:2px 0 12px}
+.gCard>p{color:#374967}
+.gT2{grid-template-columns:1fr 1.5fr}
+.gCard .figura{margin:12px 0 8px}
+.gPaso{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.gPaso>span{padding:8px 14px;border-radius:8px;font-size:13.5px;line-height:30px;font-weight:620;color:white;background:#3157e7}
+.gPaso>span:nth-child(2){background:#2443b4}.gPaso>span:nth-child(3){background:#1a2f7d}
+.gPeso{display:grid;gap:2px;margin:14px 0 6px;font-size:13.5px;font-variant-numeric:tabular-nums}
+.gPeso>div{display:grid;grid-template-columns:minmax(150px,1.3fr) 1fr 1.2fr;gap:14px;align-items:center;min-height:30px;color:var(--ink);font-weight:550}
+.gPeso b{font-size:12px;color:var(--muted);font-weight:620}
+.gPeso span+span{display:flex;align-items:center;gap:8px}
+.gPeso span+span{white-space:nowrap}
+.gPeso i{width:calc(var(--v)*var(--max,78%));height:14px;border-radius:0 4px 4px 0;background:var(--blue);flex:none}
+.gPeso i.b{background:#8a96ad}
+@media(max-width:560px){
+ .opts:has(.option .fig){grid-template-columns:1fr}
+ .gPeso>div{grid-template-columns:1.15fr .85fr 1fr;gap:12px}
+ .gPeso span+span{gap:6px}
+ .gPeso i{--max:52%}
+ .gPeso{font-size:12.5px}
+ .gCard .gT3{min-width:540px}
+}
+
+.gAnios{grid-template-columns:minmax(128px,1.6fr) repeat(var(--n),minmax(26px,1fr)) .8fr}
+@media(max-width:680px){
+ .gAnios{grid-template-columns:minmax(0,1fr) repeat(var(--n),23px) 25px;gap:2px;font-size:11.5px}
+ .gAnios b{font-size:9.5px;letter-spacing:-.02em}
+ /* Con tres o más columnas, cada fila se lee completa hacia abajo. */
+ .gTable.gPila{display:block;min-width:0;padding-bottom:6px}
+ .gPila>b{display:none}
+ .gPila>span{display:block;border:0;padding:0 12px 6px}
+ .gPila>span.gStrong{border-top:1px solid var(--line);padding-top:10px;padding-bottom:4px}
+ .gPila>span.gStrong:first-of-type{border-top:0}
+ .gPila>span[data-c]:before{content:attr(data-c) ': ';color:var(--muted);font-weight:620}
 }

@@ -28,6 +28,7 @@ Los archivos [claves](claves/) contienen las extracciones de 601 pautas en texto
 
 - En `2019-2`, `2019-3` y `2020-37` el PDF de la pauta repite un número. Quedan sin puntuación automática.
 - Las pautas de 2021 con códigos 9, 10, 80, 81, 82, 84 y 171 indican 2020 dentro del documento. Las de 2022 con códigos 3, 22 y 66 indican 2023. La forma `2023-2` carece de pauta verificable. Estas once formas también quedan para consulta manual. El campo `review` registra cada motivo.
+- En Matemática de Educación Básica, los cuadernillos `2022-66` y `2023-66` son el mismo archivo. La guía los cuenta una sola vez. La cantidad de preguntas por subdominio de `public/guia-matematica.js` es una clasificación propia de siete formas (2017 a 2021, 2023 y 2024, con 392 preguntas). Sirve para orientar el estudio y no viene de una fuente oficial.
 - Las formas `2021-58` y `2021-59` terminan en la pregunta 18. Se revisaron las páginas finales de los cuadernillos y las dos pautas breves.
 - En `2023-3` el número 32 aparece al pie de una página y se repite junto a su clave B en la siguiente. [La segunda lectura](claves/2023-3-lectura.txt) recoge las 46 filas numeradas con letra, en orden, mediante `pdftotext -layout`. Se conserva además la extracción inicial en el JSON.
 - En `2022-89`, página 15, la pregunta 25 presenta cuatro alternativas tabuladas. Se contrastaron los valores y la clave A con los dos PDF. El banco usa separadores de miles chilenos y encabezados breves en pantalla.

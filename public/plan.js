@@ -153,7 +153,7 @@ async function mapScreen(id=openMap||planId()){
  ${mapas[id].map(([dominio,subs],d)=>{
   const groups=subs.map(([n,name])=>{
    const all=list.filter(x=>x.n===n),shown=all.filter(x=>mapFilter===''||x.level===+mapFilter)
-   return shown.length?`<section class="card subdom"><div class="subHead"><div><h3>${n} ${esc(name)}</h3><small><span id="c${n.replace('.','_')}">${subCount(all)}</span>${nat[n]?`<span class="nat">Logro promedio del país en 2025: ${decimal(nat[n])} %</span>`:''}</small></div>${btn(all.every(x=>x.level===3)?'Desmarcar todo':'Domino todo',"setSub('"+id+"','"+n+"')",'textlink')}</div>
+   return shown.length?`<section class="card subdom"><div class="subHead"><div><h3>${n} ${esc(name)}</h3><small><span id="c${n.replace('.','_')}">${subCount(all)}</span>${nat[n]?`<span class="nat">Logro promedio del país en 2025: ${decimal(nat[n])} %</span>`:''}</small></div><div class="subActs">${topicIds(code,n).length?btn('Practicar '+n,`practiceTopic(${code},'${n}')`,'textlink'):''}${btn(all.every(x=>x.level===3)?'Desmarcar todo':'Domino todo',"setSub('"+id+"','"+n+"')",'textlink')}</div></div>
    <ul>${shown.map(x=>`<li><p>${esc(x.text)}</p>${levelButtons(id,x)}</li>`).join('')}</ul></section>`:`<span hidden id="c${n.replace('.','_')}"></span>`
   }).join('')
   return `<div class="dominio" ${groups.includes('card subdom')?'':'hidden'}><div class="spread"><h2>${esc(sentence(dominio))}</h2>${subjects[code]?btn('Practicar',`practiceDomain(${code},${d+1})`,'textlink'):''}</div></div>${groups}`
@@ -196,7 +196,8 @@ function savePlan(){
 }
 
 function weekItem(id,x){
- return `<li><small>${x.n} ${esc(x.name)}</small><p>${esc(x.text)}</p><p class="consejo">${consejo(x.text)}</p>${levelButtons(id,x)}</li>`
+ const code=curso(id)[3],q=topicIds(code,x.k).length
+ return `<li><small>${x.n} ${esc(x.name)}</small><p>${esc(x.text)}</p><p class="consejo">${consejo(x.text)}</p>${q?`<div class="estudiar">${btn(ic('zap',16)+'Practicar este indicador',`practiceTopic(${code},'${x.k}')`,'outline')}${GUIAS[code]?btn(ic('book-open',16)+'Ver '+x.n+' en la guía',`setCourse(${code});guia('${x.n}')`,'textlink'):''}</div>`:''}${levelButtons(id,x)}</li>`
 }
 async function planScreen(){
  const id=planId()
@@ -264,7 +265,7 @@ function ownHome(){
  page('home',`${switcher()}<div class="spread intro"><div><h1>${esc(nombre(id))}</h1><p>${esc(etapa(id))}. Temario 2026 con ${c[4]} indicadores.</p></div>${btn('Pruebas anteriores',"openResources('"+id+"')",'outline')}</div>
  ${planCard()}<div class="layout"><div class="stack">${nationalCard(id)}</div><aside>
  <section class="card review"><h2>Material de tu asignatura</h2><button class="shortcut" onclick="mapScreen('${id}')">${badge(2)}Mapa del temario ${ic('chevron-right',17)}</button><button class="shortcut" onclick="openResources('${id}')">${badge(1)}Cuadernillos con pauta ${ic('chevron-right',17)}</button><button class="shortcut" onclick="catalogScreen()">${badge(7)}Explorar las 91 áreas ${ic('chevron-right',17)}</button></section>
- <section class="tip"><div class="row">${ic('lightbulb',22)}<b>Preguntas explicadas</b></div><p>Por ahora están en Recursos Humanos, Logística, Contabilidad, Matemática y Física. En tu asignatura puedes practicar con los cuadernillos originales y corregirlos aquí.</p></section></aside></div>`,0)
+ <section class="tip"><div class="row">${ic('lightbulb',22)}<b>Preguntas explicadas</b></div><p>Por ahora están en ${areaList()}. En tu asignatura puedes practicar con los cuadernillos originales y corregirlos aquí.</p></section></aside></div>`,0)
  fillPlan()
 }
 

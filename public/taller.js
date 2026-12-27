@@ -144,31 +144,43 @@ const TALLER=(()=>{
     steps:[`Débito fiscal: ${$f(ventas)} × 19 % = ${$f(deb)}.`,`Crédito fiscal: ${$f(compras)} × 19 % = ${$f(cred)}${rem?' + remanente '+$f(rem):''}.`,
      res>=0?`IVA a pagar: ${$f(deb)} − ${$f(cred+rem)} = <b>${$f(res)}</b>.`:`El crédito supera al débito: queda un remanente de <b>${$f(-res)}</b> para el mes siguiente.`]}}}
  }
- return {gens,parse:s=>{const t=String(s).replace(/\$|\s/g,'').replace(/\./g,'').replace(',','.');return t&&!isNaN(+t)?+t:null},money:$f}
+ return {gens,parse:s=>{
+  const t=String(s).replace(/\$|\s|%|°/g,'').replace('−','-'),f=t.match(/^(-?\d+)\/(\d+)$/)
+  if(f)return +f[2]?f[1]/f[2]:null
+  // El punto separa miles. En un número como 0.5 se lee como coma decimal.
+  const v=/^-?[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/.test(t)?t.replace(/\./g,''):t
+  return v&&!isNaN(+v.replace(',','.'))?+v.replace(',','.'):null
+ },money:$f}
 })()
 if(typeof module!=='undefined')module.exports=TALLER
+// Tipos de ejercicio por área. Cada asignatura agrega los suyos en su propio archivo.
+const TALLERES={89:TALLER.gens}
 
 if(typeof window!=='undefined'){
  const tkey='aula-ecep-taller-v1'
  let tlog={},cur=null
  try{tlog=JSON.parse(localStorage.getItem(tkey))||{}}catch{}
  const tsave=()=>{try{localStorage.setItem(tkey,JSON.stringify(tlog))}catch{}}
- const money=TALLER.money
+ // Sin unidad propia, el resultado es dinero.
+ const show=(v,u)=>u===undefined||u==='$'?TALLER.money(v):v.toLocaleString('es-CL',{maximumFractionDigits:4}).replace('-','−')+u
+ const gen=k=>Object.values(TALLERES).map(t=>t[k]).find(Boolean)
+ const pasos=e=>e.steps.map(s=>'<li>'+(e.u===undefined?s:mate(s))+'</li>').join('')
  window.taller=function(){
-  const tiles=Object.entries(TALLER.gens).map(([k,g])=>{const s=tlog[k]||{ok:0,n:0}
-   return `<button class="domain" onclick="tallerGo('${k}')">${badge(g.d)}<div class="domainText"><b>${g.t}</b><small>${s.n?s.ok+' de '+s.n+' correctos':'Sin intentos'}</small></div>${ic('chevron-right',18)}</button>`}).join('')
+  const gens=TALLERES[area],dinero=area===89
+  const tiles=Object.entries(gens).map(([k,g])=>{const s=tlog[k]||{ok:0,n:0}
+   return `<button class="domain" onclick="tallerGo('${k}')">${domBadge(g.d)}<div class="domainText"><b>${g.t}</b><small>${g.s?g.s+' ':''}${s.n?s.ok+' de '+s.n+' correctos':'Sin intentos'}</small></div>${ic('chevron-right',18)}</button>`}).join('')
   page('taller',`<div class="spread intro"><div><div class="title"><h1>Taller de cálculo</h1><span class="tag">Datos al azar</span></div><p>Cada ejercicio trae datos nuevos. Escribe el resultado, compruébalo y revisa la solución paso a paso.</p></div>${btn(ic('sparkles',18)+'Ejercicio al azar',"tallerGo('')",'primary')}</div>
-  <section class="card domains tallerList"><div class="secthead"><h2>Elige un tipo de cálculo</h2><small>${Object.keys(TALLER.gens).length} tipos</small></div>${tiles}</section>
-  <p class="tallerNote">${ic('info',16)} Las cifras de UF, UTM, topes y comisiones son datos del ejercicio, cercanos a los de 2026. En la prueba usa siempre los que entrega el enunciado. Tus intentos del taller se guardan solo en este navegador.</p>`,3)
+  <section class="card domains tallerList"><div class="secthead"><h2>Elige un tipo de cálculo</h2><small>${Object.keys(gens).length} tipos</small></div>${tiles}</section>
+  <p class="tallerNote">${ic('info',16)} ${dinero?'Las cifras de UF, UTM, topes y comisiones son datos del ejercicio, cercanos a los de 2026. En la prueba usa siempre los que entrega el enunciado.':'Resuelve sin calculadora, como en la prueba. Puedes escribir decimales con coma y fracciones como 3/4.'} Tus intentos del taller se guardan solo en este navegador.</p>`,3)
  }
  window.tallerGo=function(k){
-  const keys=Object.keys(TALLER.gens);k=k||keys[Math.floor(Math.random()*keys.length)]
-  const g=TALLER.gens[k],e=g.make();cur={k,e,done:false,mix:!arguments[0]}
-  const rows=e.data.map(([a,b])=>`<span>${esc(a)}</span><span>${typeof b==='number'?money(b):esc(b)}</span>`).join('')
+  const keys=Object.keys(TALLERES[area]);k=k||keys[Math.floor(Math.random()*keys.length)]
+  const g=gen(k),e=g.make();cur={k,e,done:false,mix:!arguments[0]}
+  const rows=e.data.map(([a,b])=>`<span>${mate(a)}</span><span>${typeof b==='number'?show(b):mate(b)}</span>`).join('')
   page('taller',`<div class="tallerTop">${btn(ic('arrow-left',17)+'Volver al taller','taller()','textlink')}</div>
   <article class="card question tallerQ"><div class="row"><span class="tag">${esc(g.t)}</span><span class="tag tallerDom">Dominio ${g.d}</span></div>
-  <div class="stem"><p>${esc(e.intro)}</p><div class="gridtable">${rows}</div>${e.table||''}<p>${esc(e.ask)}</p></div>
-  <form class="tallerForm" onsubmit="event.preventDefault();tallerCheck()"><label for="tallerIn">Tu resultado</label><div class="row"><input id="tallerIn" inputmode="decimal" autocomplete="off" placeholder="Ej.: 123.456"><button class="primary" type="submit">${ic('check',17)}Comprobar</button></div></form>
+  <div class="stem"><p>${mate(e.intro)}</p>${rows?`<div class="gridtable">${rows}</div>`:''}${e.table||''}${e.fig?figure(e.fig):''}<p>${mate(e.ask)}</p></div>
+  <form class="tallerForm" onsubmit="event.preventDefault();tallerCheck()"><label for="tallerIn">Tu resultado${e.u?.trim()?', en '+(e.u==='$'?'pesos':e.u==='°'?'grados':e.u.trim()):''}</label><div class="row"><input id="tallerIn" ${e.u===undefined?'inputmode="decimal"':''} autocomplete="off" placeholder="${e.u===undefined?'Ej.: 123.456':'Ej.: 12,5'}"><button class="primary" type="submit">${ic('check',17)}Comprobar</button></div></form>
   <div class="actions tallerActs">${btn(ic('eye',17)+'Ver solución','tallerShow()','outline')}${btn(ic('refresh-ccw',17)+'Otro ejercicio',`tallerGo('${cur.mix?'':k}')`,'outline')}</div>
   <div class="feedback" id="tallerFb" tabindex="-1" hidden></div></article>`,3)
   $('#tallerIn').focus()
@@ -178,16 +190,16 @@ if(typeof window!=='undefined'){
   if(!cur)return
   const v=TALLER.parse($('#tallerIn').value),e=cur.e
   if(v===null)return tallerShow('Escribe un número para comprobar.')
-  const ok=Math.abs(v-e.ans)<=(e.tol||2)
+  const ok=Math.abs(v-e.ans)<=(e.tol??2)
   if(!cur.done){cur.done=true;const s=tlog[cur.k]||(tlog[cur.k]={ok:0,n:0});s.n++;if(ok)s.ok++;tsave()}
-  tallerShow(ok?`<h3 class="green">${ic('circle-check',19)} Correcto: ${money(e.ans)}</h3>`:`<h3 class="red">${ic('circle-x',19)} No coincide. Escribiste ${money(v)} y el resultado es ${money(e.ans)}</h3>`)
+  tallerShow(ok?`<h3 class="green">${ic('circle-check',19)} Correcto: ${show(e.ans,e.u)}</h3>`:`<h3 class="red">${ic('circle-x',19)} No coincide. Escribiste ${show(v,e.u)} y el resultado es ${show(e.ans,e.u)}</h3>`)
  }
  window.tallerShow=function(msg=''){
   if(!cur)return
   const fb=$('#tallerFb'),e=cur.e
   if(!msg&&!cur.done){cur.done=true;const s=tlog[cur.k]||(tlog[cur.k]={ok:0,n:0});s.n++;tsave()}
   fb.hidden=false
-  fb.innerHTML=(msg.startsWith('<h3')||!msg?msg||`<h3>Resultado: ${money(e.ans)}</h3>`:`<p>${msg}</p>`)+(msg.startsWith('Escribe')?'':`<div class="explain"><h3>Paso a paso</h3><ol class="tallerSteps">${e.steps.map(s=>'<li>'+s+'</li>').join('')}</ol></div>`)
+  fb.innerHTML=(msg.startsWith('<h3')||!msg?msg||`<h3>Resultado: ${show(e.ans,e.u)}</h3>`:`<p>${msg}</p>`)+(msg.startsWith('Escribe')?'':`<div class="explain"><h3>Paso a paso</h3><ol class="tallerSteps">${pasos(e)}</ol></div>`)
   fb.focus({preventScroll:false})
  }
 }

@@ -186,3 +186,7 @@ main>.aviso{margin-bottom:18px}
 }
 @media(max-width:430px){.pasos{grid-template-columns:1fr}}
 @media(max-width:350px){nav{gap:0}nav button{font-size:10.5px}.hoja{padding-right:10px;padding-left:28px}.grilla{gap:7px 1px}.bub{width:22px;height:22px;font-size:10px}.grilla:before{left:-22px;top:9px;height:266px;background:repeating-linear-gradient(var(--ink) 0 5px,transparent 5px 29px)}}
+.estudiar,.subActs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.estudiar{margin:0 0 12px}
+.estudiar .outline{padding:8px 12px;border-radius:9px;font-size:13.5px;gap:7px}
+.estudiar .textlink{font-size:13.5px}

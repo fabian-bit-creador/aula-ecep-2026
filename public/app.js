@@ -4,9 +4,8 @@ const originalDomains=['Todos los dominios','Contabilidad y gestión tributaria'
 const dIcons=['layers','calculator','target','building-2','users-round','shield-check','laptop','graduation-cap','book-open']
 const D=i=>+bank[i].d[1], pool=(d,ids=all)=>ids.filter(i=>!+d||D(i)==d)
 const letters='ABCD', correct=(i,a)=>bank[i].key===letters[a], ans=i=>letters.indexOf(bank[i].key)
-const src=q=>q.subject?'Adaptación de la forma CPEIP 2020 · explicación propia':q.src==='oficial'?'Clave oficial · CPEIP':q.src==='2024'?'Clave oficial · CPEIP 2024':'Práctica · no oficial'
+const src=q=>q.src==='propia'?'Pregunta propia de Aula ECEP, no oficial':q.subject?'Adaptación de la forma CPEIP 2020 · explicación propia':q.src==='oficial'?'Clave oficial · CPEIP':q.src==='2024'?'Clave oficial · CPEIP 2024':'Práctica · no oficial'
 const ic=(id,size=19)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" aria-hidden="true"><use href="#${id}"/></svg>`
-const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const btn=(title,click,cls='plain',label='')=>`<button class="${cls}" onclick="${click}" ${label?'aria-label="'+label+'" title="'+label+'"':''}>${title}</button>`
 const pct=(v,t)=>t?Math.round(100*v/t):0
 const blank=()=>({log:{},marks:[],runs:[],s:null})
@@ -20,12 +19,12 @@ function stats(ids=all){
  return {seen,ok,count,errors,rate:count?pct(ok,count)+' %':'—',p:pct(seen,ids.length)}
 }
 const mark=i=>data.marks.includes(i)
-function badge(i){return `<span class="square c${i}">${ic(dIcons[i],22)}</span>`}
+function badge(i,icon=dIcons[i]){return `<span class="square c${i}">${ic(icon,22)}</span>`}
 // [nombre, icono, acción, número de sección]
 function menu(){
  const start=[['Inicio','house','home()',0],['Mi plan','target','planScreen()',5]]
  if(isOwn())return [...start,['Mapa','list-checks',"mapScreen('"+planId()+"')",6],['Pruebas','files',"openResources('"+planId()+"')",7],['Áreas','layers','catalogScreen()',3]]
- return [...start,['Preguntas','library-big','library()',1],['Progreso','chart-no-axes-column','progress()',2],['Áreas','layers','catalogScreen()',3],area===89?['Guía','book-open','guia()',4]:['Temario','book-open','courseResources('+area+')',4]]
+ return [...start,['Preguntas','library-big','library()',1],['Progreso','chart-no-axes-column','progress()',2],['Áreas','layers','catalogScreen()',3],GUIAS[area]?['Guía','book-open','guia()',4]:['Temario','book-open','courseResources('+area+')',4]]
 }
 function head(active=0){
  $('header').innerHTML=`<div class="wrap top"><button class="brand" onclick="home()"><span class="logo">${ic('graduation-cap',27)}</span>Aula<span>ECEP</span></button><nav>${menu().map(([x,icon,action,n])=>btn(ic(icon,18)+x,action,n===active?'active':'')).join('')}</nav><div class="row navTools">${syncBtn()}${btn(ic('circle-help',19)+'<span>Ayuda</span>','help()','plain help','Ayuda y fuentes')}</div></div>`
@@ -40,9 +39,9 @@ function modal(title,html){
 function help(){
  modal('Cómo estudiar',`<div class="guide"><b>Mapa y plan semanal</b><p>Elige la prueba que rindes y marca cómo estás en cada indicador del temario. El plan reparte lo pendiente por semana, parte por lo que más te falta y más costó en el país, y se recalcula cuando avanzas.</p>
  <b>Práctica con explicaciones</b><p>Elige un dominio o mezcla preguntas. Puedes pedir una pista, descartar alternativas con la × y comprobar tu respuesta. Tus errores pasan a repaso hasta que los aciertes. El marcador te permite guardar cualquier pregunta.</p>
- <b>Simulacro y repaso</b><p>El simulacro de Recursos Humanos da 150 minutos para 60 preguntas. En Áreas puedes abrir un cuadernillo original, responder junto al PDF y entregar sin límite de tiempo. Puedes cambiar tus elecciones antes de entregar. El tiempo sigue corriendo aunque cierres el archivo. Al finalizar, revisa la explicación de cada pregunta y practica tus errores u omisiones.</p>
+ <b>Simulacro y repaso</b><p>Los simulacros de Recursos Humanos y Matemática Básica dan 150 minutos para 60 preguntas. En Áreas puedes abrir un cuadernillo original, responder junto al PDF y entregar sin límite de tiempo. Puedes cambiar tus elecciones antes de entregar. El tiempo sigue corriendo aunque cierres el archivo. Al finalizar, revisa la explicación de cada pregunta y practica tus errores u omisiones.</p>
  <b>Teclado</b><p>Usa A–D o 1–4 para elegir, M para marcar y las flechas ← → para navegar. Esc cierra esta ventana.</p>
- <b>Mi avance en otros dispositivos</b><p>Abre el enlace privado de tu tarjeta personal en cada dispositivo. Espera a ver «Sincronizado» antes de cambiar. El código es privado. Cualquier persona que tenga el enlace podrá ver y cambiar tu avance.</p><a href="/Solucionario-ECEP-2026.pdf" class="link" target="_blank" rel="noopener">Abrir solucionario en PDF</a><br><b>Procedencia y vigencia</b><p>Adaptación del <a href="https://claude.ai/artifact/V5wL1JWe817PuKzjzB6bXb" target="_blank" rel="noopener">simulador compartido</a>. El banco reúne 322 preguntas de las formas liberadas 2017, 2018, 2019, 2020, 2022, 2023 y 2024, todas con la clave oficial del CPEIP, y 38 de práctica. La forma 2021 es igual a la 2020 y la 2025 no está publicada. Las de 2022 y 2023 vienen de un escaneo, así que alguna tabla puede verse desordenada. Las explicaciones son didácticas.</p><p>Las cifras y normas históricas corresponden al contexto de cada pregunta. Los casos con reservas se identifican en la revisión y se excluyen del simulacro. La distribución por dominio es orientativa. El porcentaje de aciertos no predice un nivel oficial.</p>
+ <b>Mi avance en otros dispositivos</b><p>Abre el enlace privado de tu tarjeta personal en cada dispositivo. Espera a ver «Sincronizado» antes de cambiar. El código es privado. Cualquier persona que tenga el enlace podrá ver y cambiar tu avance.</p><a href="/Solucionario-ECEP-2026.pdf" class="link" target="_blank" rel="noopener">Abrir solucionario en PDF</a><br><b>Procedencia y vigencia</b><p>Adaptación del <a href="https://claude.ai/artifact/V5wL1JWe817PuKzjzB6bXb" target="_blank" rel="noopener">simulador compartido</a>. El banco reúne 322 preguntas de las formas liberadas 2017, 2018, 2019, 2020, 2022, 2023 y 2024, todas con la clave oficial del CPEIP, y 38 de práctica. La forma 2021 es igual a la 2020 y la 2025 no está publicada. Las de 2022 y 2023 vienen de un escaneo, así que alguna tabla puede verse desordenada. Las explicaciones son didácticas.</p><p>En Matemática Básica hay ${bank.filter(q=>q.src==='propia').length} preguntas propias, dos por cada indicador del temario 2026. No provienen de una prueba oficial.</p><p>Las cifras y normas históricas corresponden al contexto de cada pregunta. Los casos con reservas se identifican en la revisión y se excluyen del simulacro. La distribución por dominio es orientativa. El porcentaje de aciertos no predice un nivel oficial.</p>
  <b>Fuentes para contrastar</b>${[
  ['Todos los temarios ECEP 2026','https://www.evaluacionconocimientos.cl/#temarios'],
  ['Temario de Recursos Humanos 2026','https://evaluacionconocimientos.cl/coleccion/eee5b8a3-f463-48ec-b20e-15e8dfbf8d92/emtp_administracion_rrhh'],
@@ -61,7 +60,7 @@ function progressCard(){
 }
 function domainRows(report=false){
  return dom.slice(1).map((name,j)=>{let d=j+1,ls=pool(d),t=stats(ls);if(!ls.length)return ""
- return `<button class="domain" onclick="configure(${d})">${badge(d)}<div class="domainText"><b>${name}</b><small>${report?t.seen+' de '+ls.length+' vistas · Precisión '+t.rate:ls.length+' preguntas'}</small></div><div class="track" aria-hidden="true"><div style="width:${t.p}%"></div></div><span class="dpct">${t.p}%</span>${ic('chevron-right',18)}</button>`}).join('')
+ return `<button class="domain" onclick="configure(${d})">${domBadge(d)}<div class="domainText"><b>${name}</b><small>${report?t.seen+' de '+ls.length+' vistas · Precisión '+t.rate:ls.length+' preguntas'}</small></div><div class="track" aria-hidden="true"><div style="width:${t.p}%"></div></div><span class="dpct">${t.p}%</span>${ic('chevron-right',18)}</button>`}).join('')
 }
 function home(){
  try{localStorage.setItem('aula-entrada','1')}catch{}
@@ -72,17 +71,18 @@ function home(){
  ${btn(ic('zap',18)+'Práctica rápida','configure(0)','primary')}</div>
  ${s?`<div class="card resume">${ic('history')}<div><b>${shortName(courseOf(s.ids[0]))} · ${esc(s.title)} en curso</b><small>Pregunta ${s.pos+1} de ${s.ids.length} ${s.end?'· El tiempo sigue corriendo':''}</small></div>${btn('Continuar '+ic('arrow-right',16),'quiz()','primary')}</div>`:''}
  ${planCard()}
- <div class="layout">${area===89?`<section class="hero"><div class="heroCopy"><span class="eyebrow">${ic('timer',16)} MODO EXAMEN</span><h2>Simulacro completo</h2><div class="meta">${ic('files',18)} 60 preguntas <i></i>${ic('clock-3',18)} 2 h 30 min</div>${btn('Iniciar simulacro '+ic('arrow-right',19),'exam()','white')}</div>${$('#illustration').innerHTML}</section>`:paperCard()}
+ <div class="layout">${hasExam()?`<section class="hero"><div class="heroCopy"><span class="eyebrow">${ic('timer',16)} MODO EXAMEN</span><h2>Simulacro completo</h2><div class="meta">${ic('files',18)} 60 preguntas <i></i>${ic('clock-3',18)} 2 h 30 min</div>${btn('Iniciar simulacro '+ic('arrow-right',19),'exam()','white')}</div>${$('#illustration').innerHTML}</section>`:paperCard()}
  ${progressCard()}
- <div class="stack"><section class="card domains"><div class="secthead"><h2>Práctica por dominio</h2><small>${all.length} preguntas</small></div>${domainRows()}<button class="domain" onclick="calculatePractice()">${badge(1)}<div class="domainText"><b>Tablas y operaciones</b><small>Practica la lectura de datos paso a paso</small></div>${ic("chevron-right",18)}</button></section>${nationalCard(cursoDe(area)[0])}</div>
- <aside>${resourcesCard()}${area===89?`<section class="card review"><h2>Guía de estudio</h2><button class="shortcut" onclick="guia()"><span class="square c1">${ic('book-open',20)}</span>Gráficos y esquemas para repasar<span class="num">${GUIA.sections.length}</span>${ic('chevron-right',17)}</button></section>
- <section class="card review"><h2>Taller de cálculo</h2><button class="shortcut" onclick="taller()"><span class="square c4">${ic('calculator',20)}</span>Remuneraciones, finiquitos e impuestos<span class="num">${Object.keys(TALLER.gens).length}</span>${ic('chevron-right',17)}</button></section>`:''}
+ <div class="stack"><section class="card domains"><div class="secthead"><h2>Práctica por dominio</h2><small>${all.length} preguntas</small></div>${domainRows()}<button class="domain" onclick="calculatePractice()">${badge(1)}<div class="domainText"><b>${dataTitle()}</b><small>Practica la lectura de datos paso a paso</small></div>${ic("chevron-right",18)}</button></section>${nationalCard(cursoDe(area)[0])}</div>
+ <aside>${resourcesCard()}${GUIAS[area]?`<section class="card review"><h2>Guía de estudio</h2><button class="shortcut" onclick="guia()"><span class="square c1">${ic('book-open',20)}</span>Gráficos y esquemas para repasar<span class="num">${GUIAS[area].sections.length}</span>${ic('chevron-right',17)}</button></section>
+ <section class="card review"><h2>Taller de cálculo</h2><button class="shortcut" onclick="taller()"><span class="square c4">${ic('calculator',20)}</span>${subjects[area].workshop||'Remuneraciones, finiquitos e impuestos'}<span class="num">${Object.keys(TALLERES[area]).length}</span>${ic('chevron-right',17)}</button></section>`:''}
  <section class="card review"><h2>Repaso inteligente</h2>
  <button class="shortcut" onclick="reviewToday()"><span class="square c1">${ic('calendar-days',20)}</span>Repaso de hoy<span class="num">${dueToday().length}</span>${ic('chevron-right',17)}</button>
  ${[['Mis errores',t.errors.length,'rotate-ccw','errors'],['Guardadas',myMarks().length,'bookmark','saved']].map(([label,num,icon,k],j)=>`<button class="shortcut" onclick="special('${k}')"><span class="square ${j?'c7':'coral'}">${ic(icon,20)}</span>${label}<span class="num">${num}</span>${ic('chevron-right',17)}</button>`).join('')}</section>
  <section class="tip"><div class="row">${ic('lightbulb',22)}<b>Consejo de estudio</b></div><p>${t.errors.length?'Antes de reintentar, explica con tus palabras qué dato del enunciado cambia la respuesta.':area!==89?'Anota primero qué se pide. Contrasta la unidad del resultado con la de cada alternativa.':'Al calcular remuneraciones, separa los haberes imponibles de las asignaciones antes de aplicar los descuentos.'}</p>${btn(t.errors.length?'Repasar errores '+ic('arrow-right',16):area!==89?'Resolver un caso ': 'Practicar remuneraciones '+ic('arrow-right',16),t.errors.length?"special('errors')":area!==89?'calculatePractice()':'salary()','textlink')}</section></aside></div>`)
  fillPlan()
 }
+const hasExam=()=>area===89||!!subjects[area].exam
 function choice(x,v){return `<option value="${v}">${x}</option>`}
 function checkActive(fn){
  if(!data.s)return fn()
@@ -90,12 +90,15 @@ function checkActive(fn){
  window.replace=fn
 }
 function exam(){
- checkActive(()=>modal('Simulacro completo',`<p>60 preguntas de los siete dominios. Tendrás 2 horas y 30 minutos. Podrás marcar preguntas y modificar tus respuestas hasta entregar.</p><div class="notice">${ic('clock-3')}<div>La corrección se muestra al final. El tiempo sigue corriendo si sales y la prueba se entrega al agotarse.</div></div>
- <label>Origen de las preguntas<select id="origin">${choice('Formas oficiales CPEIP 2017–2024','formas')}${choice('Todo el banco, incluida la práctica','all')}</select></label>
- <small>Todas las formas usan la clave oficial del CPEIP. Usa los datos y normas de cada año. Se excluyen los casos con reservas. El reparto por dominio es orientativo.</small>${btn('Comenzar ahora '+ic('arrow-right',18),'startExam()','primary wide')}`))
+ const propias=!!subjects[area].exam
+ checkActive(()=>modal('Simulacro completo',`<p>60 preguntas de los ${propias?'cinco':'siete'} dominios. Tendrás 2 horas y 30 minutos. Podrás marcar preguntas y modificar tus respuestas hasta entregar.</p><div class="notice">${ic('clock-3')}<div>La corrección se muestra al final. El tiempo sigue corriendo si sales y la prueba se entrega al agotarse.</div></div>
+ ${propias?'<small>Son preguntas propias, repartidas por subdominio como la prueba de 2024. Aparecen primero las que no has visto. Responde sin calculadora.</small>':`<label>Origen de las preguntas<select id="origin">${choice('Formas oficiales CPEIP 2017–2024','formas')}${choice('Todo el banco, incluida la práctica','all')}</select></label>
+ <small>Todas las formas usan la clave oficial del CPEIP. Usa los datos y normas de cada año. Se excluyen los casos con reservas. El reparto por dominio es orientativo.</small>`}${btn('Comenzar ahora '+ic('arrow-right',18),'startExam()','primary wide')}`))
 }
 function shuffle(ids){let a=[...ids];for(let k=a.length-1;k>0;k--){let j=Math.floor(Math.random()*(k+1));[a[j],a[k]]=[a[k],a[j]]}return a}
 function startExam(){
+ const plan=subjects[area].exam
+ if(plan)return start(shuffle(Object.entries(plan).flatMap(([n,q])=>shuffle(topicIds(area,n)).sort((i,j)=>Number(!!data.log[i])-Number(!!data.log[j])).slice(0,q))),'Simulacro',true)
  let ls=all.filter(i=>!bank[i].caution&&($('#origin').value==='all'||bank[i].src!=='nueva'))
  let ids=[8,6,4,21,4,5,12].flatMap((n,j)=>shuffle(pool(j+1,ls)).slice(0,n))
  ids.push(...shuffle(ls.filter(i=>!ids.includes(i))).slice(0,60-ids.length))
@@ -168,9 +171,9 @@ function response(i,a,study=false){
  return `<section class="feedback" id="feedback" aria-live="polite" tabindex="-1">
  <div class="resTitle ${ok||study?'green':'red'}">${ic(ok||study?'circle-check':'circle-alert',23)} ${title}</div>
  <h3>${q.caution?'Clave del banco':'Respuesta correcta'} · ${q.key}</h3><p>${optionBody(q,k)}</p>
- ${!empty&&!ok?`<div class="wrong"><b>Elegiste ${letters[a]}</b> · ${optionBody(q,a)}${distractor?`<div style="margin-top:5px">${esc(distractor)}</div>`:''}</div>`:''}
+ ${!empty&&!ok?`<div class="wrong"><b>Elegiste ${letters[a]}</b>${q.choices?'':' · '}${optionBody(q,a)}${distractor?`<div style="margin-top:5px">${mate(distractor)}</div>`:''}</div>`:''}
  ${explanation(q)}
- <div class="remember">${ic('lightbulb',20)}<div><b>Para recordarlo</b><p>${esc(q.hint)}</p></div></div>
+ <div class="remember">${ic('lightbulb',20)}<div><b>Para recordarlo</b><p>${mate(q.hint)}</p></div></div>
  ${q.caution?'<small class="caution">Caso con reservas. La clave original se conserva para estudiar sus supuestos y se excluye del simulacro.</small>':''}
  ${sourceNote(q)}</section>`
 }
@@ -193,7 +196,7 @@ function quiz(top=true){
  <div class="sub">${bank[i].d} · ${dom[D(i)]} &nbsp; / &nbsp; ${q.id}</div>
  ${q.caution?'<small class="caution">Caso con reservas · Revisa los supuestos de la clave al comprobar.</small>':''}
  ${stem(q)}
- ${!s.end&&!lock?btn(ic('lightbulb',17)+(s.hint[i]?'Ocultar pista':'Ver pista'),'hint()','textlink hintbtn')+(s.hint[i]?'<div class="hint">'+esc(q.hint)+'</div>':''):''}
+ ${!s.end&&!lock?btn(ic('lightbulb',17)+(s.hint[i]?'Ocultar pista':'Ver pista'),'hint()','textlink hintbtn')+(s.hint[i]?'<div class="hint">'+mate(q.hint)+'</div>':''):''}
  ${options(i,a,lock,s.cut[i])}
  ${lock?response(i,a):''}
  <div class="spread controls">${btn(ic('arrow-left',17)+'Anterior','go(-1)','plain back')}
@@ -296,14 +299,14 @@ function paintBank(){
  let f=filter,term=norm(f.term).trim()
  subset=pool(f.d).filter(i=>{
   let q=bank[i]
-  return (!f.s||q.src===f.s)&&(!f.state||({saved:mark(i),errors:data.log[i]?.last===false,new:!data.log[i],caution:q.caution})[f.state])&&(!term||norm([q.id,q.topic,...q.raw,...q.opts].join(' ')).includes(term))
+  return (!f.s||q.src===f.s)&&(!f.state||({saved:mark(i),errors:data.log[i]?.last===false,new:!data.log[i],caution:q.caution})[f.state])&&(!term||norm(llano([q.id,q.topic,...q.raw,...q.opts].join(' '))).includes(term))
  })
  $('.fromBank').disabled=!subset.length
  let n=subset.length,total=Math.ceil(n/12)
  f.page=Math.max(0,Math.min(total-1,f.page))
  $('#results').innerHTML=`<div class="spread"><small>${n} preguntas</small>${btn('Limpiar filtros','library()','textlink')}</div><section class="card banklist">${subset.slice(f.page*12,f.page*12+12).map((i,j)=>{
  let q=bank[i]
- return `<div class="item"><button class="itembtn" onclick="readQuestion(${f.page*12+j})">${badge(D(i))}<div><small>${q.id} · D${D(i)} ${q.caution?'· Con reservas':''}</small><b>${esc(q.topic)}</b><span>${esc(q.raw.join(' ').replace(/\s+/g,' ').slice(0,175))}</span></div></button>${saveButton(i)}</div>`
+ return `<div class="item"><button class="itembtn" onclick="readQuestion(${f.page*12+j})">${domBadge(D(i))}<div><small>${q.id} · D${D(i)} ${q.caution?'· Con reservas':''}</small><b>${esc(q.topic)}</b><span>${esc(llano(q.raw.join(' ')).replace(/\s+/g,' ').slice(0,175))}</span></div></button>${saveButton(i)}</div>`
  }).join('')||'<p class="empty">No se encontraron preguntas. Prueba con otro filtro.</p>'}</section>${total>1?`<div class="pager">${btn(ic('chevron-left'),'paginate(-1)','round prev','Anterior')}${f.page+1} de ${total}${btn(ic('chevron-right'),'paginate(1)','round next','Siguiente')}</div>`:''}`
  if(total>1){$('.prev').disabled=!f.page;$('.next').disabled=f.page===total-1}
 }

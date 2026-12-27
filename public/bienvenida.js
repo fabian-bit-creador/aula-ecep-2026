@@ -104,7 +104,7 @@ function bienvenida(id){
  <li><b>Sigue la semana</b><p>El plan pone primero lo que te falta y lo que más costó en el país, y se ajusta cuando avanzas.</p></li>
  <li><b>Responde pruebas reales</b><p>Hay ${Object.values(archive).filter(f=>f.answers).length} cuadernillos liberados de 2017 a 2024 que se corrigen en la misma página.</p></li>
  <li><b>Repasa tus errores</b><p>Lo que falles vuelve al día siguiente. Lo que aciertes vuelve cada vez más tarde.</p></li></ol>
- <p class="nota">Las ${bank.length} preguntas con explicación paso a paso están hoy en Recursos Humanos, Logística, Contabilidad, Matemática y Física. Se irán sumando más asignaturas.</p></section>
+ <p class="nota">Las ${bank.length} preguntas con explicación paso a paso están hoy en ${areaList()}. Se irán sumando más asignaturas.</p></section>
  <section class="tramo"><h2>Lo que conviene saber antes de ${year}</h2><dl class="datos">
  <div><dt>La antigüedad sola no basta</dt><dd>Docentemás lo dice así: «No es posible progresar con el solo transcurso del tiempo». Para avanzar de tramo hay que rendir al menos un instrumento.</dd></div>
  <div><dt>Un buen resultado te sirve después</dt><dd>Si obtienes A o B en la ECEP, puedes conservar ese resultado y no volver a rendirla en los procesos siguientes.</dd></div>

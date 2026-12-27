@@ -53,7 +53,7 @@ test("Prácticas, tablas, catálogo, historial, corrección y combinación de ho
  for(const name of scriptNames)vm.runInContext(read("public/"+name),context,{filename:name})
  await vm.runInContext(String.raw`(async()=>{
 
-assert(bank.length>=408,'preguntas')
+assert(bank.length>=506,'preguntas')
 assert(index.length===91,'temarios')
 assert(Object.keys(archive).length===602,'archivo')
 let total=0
@@ -70,7 +70,9 @@ assert(Object.values(archive).filter(f=>f.answers).length===588,'formas con paut
 for(const [i,q] of bank.entries()){
  assert(q.opts.length===4&&'ABCD'.includes(q.key),q.id)
  assert(q.topic&&q.exp&&q.hint&&q.raw.every(x=>typeof x==='string'),q.id)
- if(q.subject)assert(archive['2020-'+q.subject].answers[q.ref-1]===q.key,q.id)
+ // Una pregunta propia no se compara con una pauta ni se enlaza a un cuadernillo.
+ if(q.src==='propia')assert(q.ind&&!q.ref&&paperFor(q)==='',q.id)
+ else if(q.subject)assert(archive['2020-'+q.subject].answers[q.ref-1]===q.key,q.id)
  const orig=q.id.match(/^(?:Forma|ECEP) (201[789]|202[0-4]) · P(\d+)$/)
  if(orig)assert(archive[orig[1]+'-'+(orig[1]==='2017'?27:89)].answers[+orig[2]-1]===q.key,q.id)
  for(const table of [...(q.blocks||[]),...(q.choices||[])].filter(Array.isArray)){

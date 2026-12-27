@@ -4,13 +4,19 @@ const subjects = {
   89: {name:'Administración', label:'Recursos Humanos', level:'Técnico-profesional'},
   88: {name:'Administración', label:'Logística', level:'Técnico-profesional', domains:['Contabilidad','Planificación','Recepción','Almacenamiento','Despacho','Gestión transversal de bodega','Competencias genéricas','Enseñanza y currículum']},
   26: {name:'Contabilidad',level:'Técnico-profesional',domains:['Proceso contable','Proyectos de empresa','Atención de clientes','Competencias genéricas','Enseñanza y currículum']},
-  12: {name:'Matemática',level:'Media',domains:['Números','Álgebra','Geometría','Datos y azar','Enseñanza de la Matemática']},
+  66: {name:'Matemática',short:'Matemática Básica',level:'Básica',domains:['Números','Álgebra','Geometría','Datos y azar','Enseñanza-aprendizaje de la Matemática'],icons:['calculator','variable','triangle','chart-pie','graduation-cap'],
+   // Preguntas del simulacro por subdominio, según el reparto de la forma 2024.
+   exam:{'1.1':3,'1.2':4,'1.3':3,'2.1':3,'2.2':3,'2.3':4,'3.1':4,'3.2':6,'3.3':3,'4.1':5,'4.2':4,'5.1':11,'5.2':3,'5.3':4},workshop:'Fracciones, ecuaciones, áreas y azar'},
+  12: {name:'Matemática',short:'Matemática Media',level:'Media',domains:['Números','Álgebra','Geometría','Datos y azar','Enseñanza de la Matemática'],icons:['calculator','variable','triangle','chart-pie','graduation-cap']},
   20: {name:'Física',level:'Media',domains:['Tierra y universo','Mecánica clásica','Electromagnetismo y óptica','Núcleo atómico','Razonamiento científico','Enseñanza de la Física']}
 }
-const priority=[89,88,26,12,20]
+const priority=[89,88,26,66,12,20]
 let area=89, all=[], dom=[]
 const courseOf=i=>bank[i]?.subject||89
-const shortName=code=>subjects[code].label||subjects[code].name
+const shortName=code=>subjects[code].label||subjects[code].short||subjects[code].name
+const areaList=()=>priority.slice(0,-1).map(shortName).join(', ')+' y '+shortName(priority.at(-1))
+// Color del dominio con el ícono propio de la asignatura, si lo tiene.
+const domBadge=d=>badge(d,subjects[area].icons?.[d-1])
 const myMarks=()=>data.marks.filter(i=>courseOf(i)===area)
 const myRuns=()=>data.runs.map((r,index)=>({r,index})).filter(({r})=>courseOf(r.ids[0])===area)
 function setCourse(code){
@@ -23,7 +29,7 @@ function setCourse(code){
 }
 function useCourse(code){own=false;setCourse(code);home()}
 function originOptions(){
- return area===89?choice('CPEIP 2017–2023','oficial')+choice('Forma 2024','2024')+choice('Práctica adicional','nueva'):choice('Adaptaciones 2020','adaptada')
+ return area===89?choice('CPEIP 2017–2023','oficial')+choice('Forma 2024','2024')+choice('Práctica adicional','nueva'):bank[all[0]].src==='propia'?choice('Preguntas propias','propia'):choice('Adaptaciones 2020','adaptada')
 }
 function switcher(){
  return `<div class="courses" aria-label="Áreas con preguntas explicadas">${planId()&&!subjects[curso(planId())[3]]?`<button aria-pressed="${isOwn()}" onclick="own=null;home()">${esc(nombre(planId())+(curso(planId())[2]==='Básica'?' Básica':''))}</button>`:''}${priority.map(code=>`<button aria-pressed="${area===code&&!isOwn()}" onclick="useCourse(${code})">${shortName(code)}</button>`).join('')}
@@ -42,33 +48,44 @@ function resourcesCard(){
  <button class="shortcut" onclick="catalogScreen()">${badge(7)}Explorar las 91 áreas ${ic('chevron-right',17)}</button></section>`
 }
 function calculatePractice(){
- const ids=all.filter(i=>bank[i].blocks?.some(Array.isArray)||bank[i].choices)
- checkActive(()=>start(shuffle(ids.filter(i=>!bank[i].caution)).slice(0,10),'Tablas y operaciones'))
+ const ids=all.filter(i=>bank[i].blocks?.some(b=>typeof b!=='string')||bank[i].choices)
+ checkActive(()=>start(shuffle(ids.filter(i=>!bank[i].caution)).slice(0,10),dataTitle()))
 }
+const dataTitle=()=>bank[all[0]].src==='propia'?'Gráficos, tablas y figuras':'Tablas y operaciones'
+// Preguntas propias de un indicador ('1.1-2') o de un subdominio completo ('1.1').
+const topicIds=(code,k)=>bank.map((q,i)=>i).filter(i=>courseOf(i)===code&&(bank[i].ind===k||bank[i].ind?.startsWith(k+'-')))
+function practiceTopic(code,k){
+ own=false;setCourse(code)
+ checkActive(()=>start(shuffle(topicIds(code,k)).sort((i,j)=>Number(!!data.log[i])-Number(!!data.log[j])).slice(0,12),(k.includes('-')?'Indicador ':'Subdominio ')+k.replace('-','.')))
+}
+const figure=(f,tag='figure')=>`<${tag} class="figura">${f.svg}</${tag}>`
 function matrix(rows,option=false){
- const wide=rows[0].length>=3,calendar=rows[0].length===7
+ const wide=rows[0].length>=3,calendar=rows[0].length===7,breve=rows[0].length===3&&rows.slice(1).every(r=>r.every(v=>String(v).length<13))
  if(option){
   // A button may contain phrasing content only. Each value retains its heading on mobile.
-  return `<span class="choiceTable" style="--cols:${rows[0].length}">${rows.slice(1).map(r=>`<span class="choiceLine">${r.map((v,j)=>`<span><small>${esc(rows[0][j])}</small>${esc(v||'—')}</span>`).join('')}</span>`).join('')}</span>`
+  return `<span class="choiceTable" style="--cols:${rows[0].length}">${rows.slice(1).map(r=>`<span class="choiceLine">${r.map((v,j)=>`<span><small>${mate(rows[0][j])}</small>${mate(v||'—')}</span>`).join('')}</span>`).join('')}</span>`
  }
- return `<div class="tableWrap ${wide?'many':''} ${calendar?'calendar':''}" tabindex="0" role="region" aria-label="Tabla de datos"><table><thead><tr>${rows[0].map(h=>'<th scope="col">'+esc(h)+'</th>').join('')}</tr></thead><tbody>${rows.slice(1).map(row=>'<tr>'+row.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`
+ return `<div class="tableWrap ${wide?'many':''} ${calendar?'calendar':''} ${breve?'breve':''}" tabindex="0" role="region" aria-label="Tabla de datos"><table><thead><tr>${rows[0].map(h=>'<th scope="col">'+mate(h)+'</th>').join('')}</tr></thead><tbody>${rows.slice(1).map(row=>'<tr>'+row.map(x=>'<td>'+mate(x)+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`
 }
 function structuredStem(q){
- return '<div class="stem">'+q.blocks.map(x=>Array.isArray(x)?matrix(x):'<p>'+esc(x)+'</p>').join('')+'</div>'
+ return '<div class="stem">'+q.blocks.map(x=>Array.isArray(x)?matrix(x):x.svg?figure(x):'<p>'+mate(x)+'</p>').join('')+'</div>'
 }
 function optionBody(q,j){
- return q.choices?.[j]?matrix(q.choices[j],true):esc(q.opts[j])
+ const c=q.choices?.[j]
+ return c?.svg?figure(c,'span'):c?matrix(c,true):mate(q.opts[j])
 }
 function officialLink(id,label){
  return `<a class="textlink" href="https://drive.google.com/file/d/${id}/view" rel="noopener noreferrer" target="_blank">${esc(label)} ${ic('external-link',15)}</a>`
 }
 function paperFor(q){
+ if(q.src==='propia')return ''
  if(q.subject)return '2020-'+q.subject
  const m=q.id.match(/^(?:Forma|ECEP) (20\d\d) · P(\d+)$/)
  return m?m[1]+'-'+(m[1]==='2017'?27:89):''
 }
 function sourceNote(q){
  const ref=paperFor(q),f=archive[ref]
+ if(q.src==='propia')return `<small>${src(q)}. Escrita a partir del indicador ${q.ind.replace('-','.')} del temario 2026.</small>${GUIAS[q.subject]?`<div class="docs">${btn(ic('book-open',16)+'Repasar en la guía',"guia('"+q.ind.split('-')[0]+"')",'textlink')}</div>`:''}`
  return `<small>${esc(q.id)} · ${src(q)}</small>${f?`<div class="docs">${officialLink(f.paper,'Cuadernillo '+ref.slice(0,4))}${officialLink(f.key,f.xlsx?'Pauta Excel':'Pauta de corrección')}</div>`:''}`
 }
 let catalogue,catSearch='',catLevel='',activeResource
@@ -140,5 +157,5 @@ async function resourceScreen(i){
 }
 
 function explanation(q){
- return `<div class="explain"><h3>${ic('book-open',19)}${esc(q.topic)}</h3>${q.steps?.length?'<ol class="worked">'+q.steps.map(step=>'<li>'+esc(step)+'</li>').join('')+'</ol>':'<p>'+esc(q.exp)+'</p>'}</div>`
+ return `<div class="explain"><h3>${ic('book-open',19)}${esc(q.topic)}</h3>${q.steps?.length?'<ol class="worked">'+q.steps.map(step=>'<li>'+mate(step)+'</li>').join('')+'</ol>':'<p>'+mate(q.exp)+'</p>'}</div>`
 }
