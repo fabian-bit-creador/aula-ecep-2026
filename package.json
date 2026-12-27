@@ -1,7 +1,7 @@
 {
   "name": "aula-ecep-2026",
   "version": "1.0.0",
-  "description": "Práctica ECEP 2026 · Administración y Recursos Humanos",
+  "description": "Práctica ECEP 2026 · Asignaturas y especialidades",
   "scripts": {
     "test": "node --test"
   },

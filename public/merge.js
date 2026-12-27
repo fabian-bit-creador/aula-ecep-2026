@@ -49,6 +49,28 @@ function mergeProgress(local,remote,base){
  }else s=sa||sb
 
  runs.sort((x,y)=>y.date-x.date)
- return {...b,...a,marks,log,runs,s}
+ const merged={...b,...a,marks,log,runs,s}
+ if(a.sheets||b.sheets){
+  merged.sheets={}
+  for(const id of new Set([...Object.keys(a.sheets||{}),...Object.keys(b.sheets||{})])){
+   const x=a.sheets?.[id],y=b.sheets?.[id],z=o.sheets?.[id]
+   if(!x||!y){
+    if(!z||JSON.stringify(x||y)!==JSON.stringify(z))merged.sheets[id]=x||y
+    continue
+   }
+   // Una entrega congela la hoja. La revisión y el puntaje deben corresponder al mismo intento.
+   const k=v=>JSON.stringify(v)
+   const history=[...new Map([...x.history,...y.history].map(r=>[k(r),r])).values()].sort((m,n)=>m[0]-n[0])
+   const winner=x.started!==y.started?(x.started>y.started?x:y):(x.closed>y.closed?x:y)
+   const cells={...winner.cells}
+   if(x.started===y.started&&!winner.closed){
+    for(const [j,value] of Object.entries(x.cells)){
+     if(!cells[j]||value[1]>cells[j][1]||value[1]===cells[j][1]&&value[0]>cells[j][0])cells[j]=value
+    }
+   }
+   merged.sheets[id]={...winner,cells,history}
+  }
+ }
+ return merged
 }
 if(typeof module!=='undefined')module.exports=mergeProgress

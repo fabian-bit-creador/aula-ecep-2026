@@ -1,0 +1,2705 @@
+{
+ "indice": "https://profeia.cl/pruebas-liberadas",
+ "campos": [
+  "sigla del índice",
+  "año",
+  "código de área en Aula",
+  "nombre",
+  "cuadernillo",
+  "id del PDF",
+  "pauta",
+  "id de pauta"
+ ],
+ "formas": {
+  "2024-61": [
+   "EB-GEN",
+   2024,
+   61,
+   "Generalista",
+   "EB-G(24).pdf",
+   "1mfTQEylO0_Qob9Op88oHX2v8D5I5aDjC",
+   "EB-G(24).xlsx",
+   "1u6f7Xu6pgyAEPqv0a9kZ8BT3LzBTiXIu"
+  ],
+  "2023-61": [
+   "EB-GEN",
+   2023,
+   61,
+   "Generalista",
+   "PC-G(23).pdf",
+   "1h7KJPBYPmwNukW9GErlET47biPeuMJJl",
+   "PC-G(23)_claves.pdf",
+   "1zZgeDY9OyLVqLRvgIFwTGMPde5NjVdAt"
+  ],
+  "2022-61": [
+   "EB-GEN",
+   2022,
+   61,
+   "Generalista",
+   "PC-G(22).pdf",
+   "1pRr_P0cpDwR6He2UmEjagyM0z9jLrvi3",
+   "PC-G(22)_claves.pdf",
+   "1dWkyouw82amcSnEZXYSdEN8GBeYIl7L9"
+  ],
+  "2021-61": [
+   "EB-GEN",
+   2021,
+   61,
+   "Generalista",
+   "PC-G(21).pdf",
+   "1qEpl35lz7sSHlGp309AIzS2kPqx7y7kh",
+   "Planilla PC-G(21).pdf",
+   "1eimuiyxpkHBvPNVROv30mreHRT90hmgM"
+  ],
+  "2024-63": [
+   "EB-LEN",
+   2024,
+   63,
+   "Lenguaje y Comunicación",
+   "EB-L(24).pdf",
+   "15_AOpkxBJZwfVg3h3NpdpoOYVdRRvHqB",
+   "EB-L(24).xlsx",
+   "1DZcAr7ZyXAx5sjUoueEjwZLF6vTJ-ZOt"
+  ],
+  "2023-63": [
+   "EB-LEN",
+   2023,
+   63,
+   "Lenguaje y Comunicación",
+   "SC-L(23).pdf",
+   "14vVEUNeKBL1aUrxtd0jDtzAXwzwDzNzN",
+   "SC-L(23)_claves.pdf",
+   "1LJl8hF9K-31RNcFc3Q2yNfO5sPXe7f2M"
+  ],
+  "2021-63": [
+   "EB-LEN",
+   2021,
+   63,
+   "Lenguaje y Comunicación",
+   "SC-L(21).pdf",
+   "16RFcj56AbhjtWGPbZpZHi8EwbXKtBg7f",
+   "Planilla SC-L(21).pdf",
+   "1wdtvVX_Rwo0cbmKTMAwIO2GFw0IAML6c"
+  ],
+  "2024-66": [
+   "EB-MAT",
+   2024,
+   66,
+   "Matemática",
+   "EB-M(24).pdf",
+   "1u-QI8-sddrnrlEQv7Zn7eO0akWs0SRtx",
+   "EB-M(24).xlsx",
+   "1nWoMvFdugRczdChirbblpNOiNVkqV0VS"
+  ],
+  "2023-66": [
+   "EB-MAT",
+   2023,
+   66,
+   "Matemática",
+   "PC-M(23).pdf",
+   "1mhtMUqQgI_GpKJPgcAvrBDlBD-ig1DL9",
+   "PC-M(23)_claves.pdf",
+   "1RNZHGKGzosHdUy51JDZIjkNwaK2pbK0C"
+  ],
+  "2022-66": [
+   "EB-MAT",
+   2022,
+   66,
+   "Matemática",
+   "SC-M(22).pdf",
+   "1UBJYrcNPFHfzbE2aZJlX3DJijeeTPZ0_",
+   "SC-M(22)_claves.pdf",
+   "1oUg73vpBcdaqzlFRHxz7rKHlNYkUTpx4"
+  ],
+  "2021-66": [
+   "EB-MAT",
+   2021,
+   66,
+   "Matemática",
+   "SC-M.pdf",
+   "1U19rtkFwU0J8l1WZW3Wt0707Ok30Scj0",
+   "Planilla SC-M(21).pdf",
+   "11zK8keU-8oErJ57lhRIdLjsBSCpJKUrx"
+  ],
+  "2024-71": [
+   "EB-HIS",
+   2024,
+   71,
+   "Historia y Geografía",
+   "EB-CS(24).pdf",
+   "1gw-6-ICWvoyJl-0ew2fLBL4y6Kl2E2Vj",
+   "EB-CS(24).xlsx",
+   "1wpZh3P8uYTPVwROJwYjs-JI97P2Skw7I"
+  ],
+  "2023-71": [
+   "EB-HIS",
+   2023,
+   71,
+   "Historia y Geografía",
+   "SC-CS(23).pdf",
+   "1UqA1AjbNPIit2UW6fLqRGucJgodjKtLo",
+   "SC-CS(23)_claves.pdf",
+   "1Ntqal9SOz69w1HojuigUTRN8jGbLYxfr"
+  ],
+  "2022-71": [
+   "EB-HIS",
+   2022,
+   71,
+   "Historia y Geografía",
+   "SC-CS(22).pdf",
+   "1d8Hr4UnPJP_wH-NCLwmxtxt4i8qmHkps",
+   "SC-CS(22)_claves.pdf",
+   "1-9QBxYzbCnMRDAcsAtgxGANACbgOTx5J"
+  ],
+  "2021-71": [
+   "EB-HIS",
+   2021,
+   71,
+   "Historia y Geografía",
+   "SC-CS(21).pdf",
+   "1Fog8Uz3Ju4UetBVHxsfHkENB6SfRHUBS",
+   "Planilla SC-CS(21).pdf",
+   "1PdebXves9zY1s2nWvcXeWU1FYBJ-ZzZz"
+  ],
+  "2023-65": [
+   "EB-CIE",
+   2023,
+   65,
+   "Ciencias Naturales",
+   "SC-CN(23).pdf",
+   "1sMRLZgHp2is1NJVGRKKECIGJ59JOYFd9",
+   "SC-CN(23)_claves.pdf",
+   "1Jed-VWyAEgUr3WjtLdnj8My3A_TnffVF"
+  ],
+  "2022-65": [
+   "EB-CIE",
+   2022,
+   65,
+   "Ciencias Naturales",
+   "SC-CN(22).pdf",
+   "13LJznQMAulwUyJVCT6ws8saXFvEkb7pg",
+   "SC-CN(22)_claves.pdf",
+   "1UZo6RjG9w0Tm5UrJrwIeficV-2rZ6mMJ"
+  ],
+  "2024-65": [
+   "EB-CIE",
+   2024,
+   65,
+   "Ciencias Naturales",
+   "EB-CN(24).pdf",
+   "1x4wlQDFElY-3ct0hFLP6gEztqlD_7eWw",
+   "EB-CN(24).xlsx",
+   "1xwqM7h2FDbVOarvlU7uj0Zdz3aI-e9uS"
+  ],
+  "2021-65": [
+   "EB-CIE",
+   2021,
+   65,
+   "Ciencias Naturales",
+   "SC-CN(21).pdf",
+   "1sDBNr1wwkOafdH1VNYOJCqOJsGpNrToB",
+   "Planilla SC-CN(21).pdf",
+   "1VJTl5_eVA8GjlSvtTyhIsMo_4ykB5l2l"
+  ],
+  "2022-72": [
+   "EB-ING",
+   2022,
+   72,
+   "Inglés",
+   "SC-I(22).pdf",
+   "1AKyld4b6L3nEOpUJWCn3fsp6m0IJzorF",
+   "SC-I(22)_claves.pdf",
+   "14JeGjr77F72O5F8dKygwsiHb9zazfMgE"
+  ],
+  "2021-72": [
+   "EB-ING",
+   2021,
+   72,
+   "Inglés",
+   "SC-I(21).pdf",
+   "1zX2wRNvqdPuSY0MevdY4VCFlbjI7jYPl",
+   "Planilla SC-I(21).pdf",
+   "1D358HehQs7DtFZoiOCOI7z25B-7ss5xl"
+  ],
+  "2024-72": [
+   "EB-ING",
+   2024,
+   72,
+   "Inglés",
+   "EB-I(24).pdf",
+   "1Wxa-3CsX6kl_tUuO-axzI0N5AX6Bo6qG",
+   "EB-I(24).xlsx",
+   "1Bysksfk7FxM2g4QGy9tlEeh1Jchzz1oF"
+  ],
+  "2023-72": [
+   "EB-ING",
+   2023,
+   72,
+   "Inglés",
+   "SC-I(23).pdf",
+   "1G6QH8UBod9ctVn3OzdNhT1j48r5110Ku",
+   "SC-I(23)_claves.pdf",
+   "1gCWK9LRP2Y9hz7P3NKBsudUm7UEmWqIJ"
+  ],
+  "2024-68": [
+   "EB-ART",
+   2024,
+   68,
+   "Artes Visuales",
+   "EB-AV(24).pdf",
+   "1XQJjgiJuym1BBTY5zG-5FUzuTG0HcWqu",
+   "EB-AV(24).xlsx",
+   "1zrnFdaeWsoxum2sSeXDh86M4bZFNJ4h2"
+  ],
+  "2023-68": [
+   "EB-ART",
+   2023,
+   68,
+   "Artes Visuales",
+   "SC-AV(23).pdf",
+   "1GSW_kMV3C7TdLtGH2NRfsf34dCQxWNeQ",
+   "SC-AV(23)_claves.pdf",
+   "10pCvIFQi36m9HNJLO7ywruAR5gZR-iJM"
+  ],
+  "2021-68": [
+   "EB-ART",
+   2021,
+   68,
+   "Artes Visuales",
+   "SC-AV(21).pdf",
+   "1scFqTrUkGmD9xoO6PBNX4_i4RbfDB122",
+   "Planilla SC-AV(21).pdf",
+   "1Qk-QYIBxOoaxUec53krWbvHr4DXxMuQQ"
+  ],
+  "2024-64": [
+   "EB-EFI",
+   2024,
+   64,
+   "Educación Física",
+   "EB-EF(24).pdf",
+   "1six64x_A9oH3JJkMv1dFjlrtkQlKsu-8",
+   "EB-EF(24).xlsx",
+   "1GjtA0OqsUCZGykSyshE7LdpG9EU7mGoe"
+  ],
+  "2023-64": [
+   "EB-EFI",
+   2023,
+   64,
+   "Educación Física",
+   "SC-EF(23).pdf",
+   "1HVL4DWmYtLReyzvW448W052fL6x4K3ey",
+   "SC-EF(23)_claves.pdf",
+   "11AT6fY-TSwfjg4bk_V4kUD2ESfiHh8cI"
+  ],
+  "2022-64": [
+   "EB-EFI",
+   2022,
+   64,
+   "Educación Física",
+   "SC-EF(22).pdf",
+   "1VDS6Jfw2TSCFRu27LFJhjZtob9xdWVfk",
+   "SC-EF(22)_claves.pdf",
+   "1uZl7nj5aNKVoyMhQ1Chgut6N_j7K5hc_"
+  ],
+  "2021-64": [
+   "EB-EFI",
+   2021,
+   64,
+   "Educación Física",
+   "SC-EF(21).pdf",
+   "1yMP-hrVqJzKmF6LyAM86qI6yJw_ghD-I",
+   "Planilla SC-EF(21).pdf",
+   "1VMg1_vQo1ulj6olK2IgD65EQVtaCZ0UC"
+  ],
+  "2024-103": [
+   "EB-FRA",
+   2024,
+   103,
+   "Francés",
+   "EB-FR(24).pdf",
+   "1c06yPm0G6XT0W8aWJikqwM8GDB5C1agN",
+   "EB-FR(24).xlsx",
+   "1BkW5ydKWUMfmRFML-SGfTXyybUwvKF55"
+  ],
+  "2021-69": [
+   "EB-MUS",
+   2021,
+   69,
+   "Música",
+   "SC-AM(21).pdf",
+   "15FqltwNTzTIBhPtQMm_at64HiprQsvkt",
+   "Planilla SC-AM(21).pdf",
+   "1XoHQVAVKCGa6XmqsFl-8ILvntbdnaww4"
+  ],
+  "2024-69": [
+   "EB-MUS",
+   2024,
+   69,
+   "Música",
+   "EB-AM(24).pdf",
+   "1sXwqUyxlnLU66r2IZsMIXxfJmvkoI92g",
+   "EB-AM(24).xlsx",
+   "1dZxXBb7l5o2OwG0Pn_Gfsk5PHoIsUP7M"
+  ],
+  "2023-69": [
+   "EB-MUS",
+   2023,
+   69,
+   "Música",
+   "SC-AM(23).pdf",
+   "1riEZV2tu88LagWDw2hc8-iiyzTeCAS5u",
+   "SC-AM(23)_claves.pdf",
+   "1wG3oJxVCOEuGlog5Tm0-95PXUn5WtwKC"
+  ],
+  "2024-67": [
+   "EB-REL-CAT",
+   2024,
+   67,
+   "Religión Católica",
+   "EB-RC(24).pdf",
+   "1VKDloNDCFtq7hePIu94EwyjRPQNmuoAB",
+   "EB-RC(24).xlsx",
+   "1vnA-93PY5AJwEL-bjsoTgANC-xVmMBEL"
+  ],
+  "2023-67": [
+   "EB-REL-CAT",
+   2023,
+   67,
+   "Religión Católica",
+   "SC-RC(23).pdf",
+   "1F65Xe7AZ-XU2jR7GA6EvPu6AJz86of5t",
+   "SC-RC(23)_claves.pdf",
+   "1NGMRX36yrh74KZ90Wi2h_oA2OI-81NN4"
+  ],
+  "2021-67": [
+   "EB-REL-CAT",
+   2021,
+   67,
+   "Religión Católica",
+   "SC-RC(21).pdf",
+   "16WkykGZ39_y_6yg7at7k9SY-TEsXWpoj",
+   "Planilla SC-RC(21).pdf",
+   "1U7cNiTRHv2O8YxPvB59UTTSkYQ3dINNV"
+  ],
+  "2024-70": [
+   "EB-REL-EVA",
+   2024,
+   70,
+   "Religión Evangélica",
+   "EB-RE(24).pdf",
+   "1HuAdmMorE4ge21NhS__Z0RqRlWmUa68n",
+   "EB-RE(24).xlsx",
+   "1DSlRO9EMgPBpgyNMnrJqJOuFl4LyPfWX"
+  ],
+  "2023-70": [
+   "EB-REL-EVA",
+   2023,
+   70,
+   "Religión Evangélica",
+   "SC-RE(23).pdf",
+   "1Vh5jLVCizCFnfvCslt0NzcQ96B10cJzt",
+   "SC-RE(23)_claves.pdf",
+   "157Z7u3a1y_UzeSBfhwIy9POnA2V764ad"
+  ],
+  "2024-62": [
+   "EB-TEC",
+   2024,
+   62,
+   "Tecnología",
+   "EB-ET(24).pdf",
+   "1kTQ43_5Mt3LpAPtT2F2E5fu8YGRLcwf5",
+   "EB-ET(24).xlsx",
+   "1pvO1IzFn1pYEjpADeZO5gYDWVoWFSGVS"
+  ],
+  "2024-11": [
+   "EM-LEN",
+   2024,
+   11,
+   "Lengua y Literatura",
+   "EM-L(24).pdf",
+   "1m0RZd94kJqnCeVvKrRaOE4mjdsyGTaOZ",
+   "EM-L(24).xlsx",
+   "1nbAmb4URQkoPL0PpFgp0XuXe44ZIJKRR"
+  ],
+  "2023-11": [
+   "EM-LEN",
+   2023,
+   11,
+   "Lengua y Literatura",
+   "EM-L(23).pdf",
+   "13m_UX8e7m-4b6b8EVli5gMyTx0hqECzK",
+   "EM-L(23)_claves.pdf",
+   "1LOUs-mSIg_n0eCM1xOWcHkdrpiaKc_Lc"
+  ],
+  "2021-11": [
+   "EM-LEN",
+   2021,
+   11,
+   "Lengua y Literatura",
+   "EM-L(21).pdf",
+   "1nGNZO43Gpn5aFsMTLDSIl4NxDRKq_tHZ",
+   "EM-L(21).pdf",
+   "1djpydNqA7qKGXj5BeJs_cgbhZf1ycZjQ"
+  ],
+  "2024-12": [
+   "EM-MAT",
+   2024,
+   12,
+   "Matemática",
+   "EM-M(24).pdf",
+   "1V6MsJVVP7v0YNtIEY-oy2qeBsul5nzLn",
+   "EM-M(24).xlsx",
+   "1NwaB1QOmhputMITYfMA9x2Ocj18iWnom"
+  ],
+  "2023-12": [
+   "EM-MAT",
+   2023,
+   12,
+   "Matemática",
+   "EM-M(23).pdf",
+   "1CRxvtoIPLjpPx5HVO_5Q5VoQ0N3F2poI",
+   "EM-M(23)_claves.pdf",
+   "1iXHJbCXdJvnJQWIRhzEoXB2kTvs2Sqxl"
+  ],
+  "2022-12": [
+   "EM-MAT",
+   2022,
+   12,
+   "Matemática",
+   "EM-M(22).pdf",
+   "1IyDXypWQe48YH-5xgU-D1Ikn7dPyRU5q",
+   "EM-M(22)_claves.pdf",
+   "1F5IQBTU4FiObPDWdgWT3oxnLyD_xyNGg"
+  ],
+  "2021-12": [
+   "EM-MAT",
+   2021,
+   12,
+   "Matemática",
+   "EM-M(21).pdf",
+   "1l2xHEVnyCkiTbPEWvwKQhhLXwuYwUD1V",
+   "EM-M(21).pdf",
+   "1jelZsC2zW2H6GUMw2xn-S9d-7pnY2VQ2"
+  ],
+  "2024-17": [
+   "EM-HIS",
+   2024,
+   17,
+   "Historia y Geografía",
+   "EM-H(24).pdf",
+   "1xGt5qwq1ImEaD9eA19qMtJ3rTZFTWPzZ",
+   "EM-H(24).xlsx",
+   "1g_SV8CDpIhIglwYYXAFEiBMPvIpB5cFC"
+  ],
+  "2023-17": [
+   "EM-HIS",
+   2023,
+   17,
+   "Historia y Geografía",
+   "EM-H(23).pdf",
+   "1L1t_IZx6i8Kvm4bPfoRLAWq_rGFtzmdi",
+   "EM-H(23)_claves.pdf",
+   "1nnsz6astrJ8XhoseB71fsjDMbFK-HHSl"
+  ],
+  "2021-17": [
+   "EM-HIS",
+   2021,
+   17,
+   "Historia y Geografía",
+   "EM-H(21).pdf",
+   "1EOV371ijJX2kjuT8tStNACNbROwRjOGN",
+   "EM-H(21).pdf",
+   "1bqUH4chruEO6WYZUKT55Y6bGrTmtrFrr"
+  ],
+  "2022-16": [
+   "EM-BIO",
+   2022,
+   16,
+   "Biología",
+   "EM-B(22).pdf",
+   "1bWVuzO8IbyJybtQeK1yd9r76iQW1Ngy2",
+   "EM-B(22)_claves.pdf",
+   "1rswXU_dCCfjenDXEfMWzVBqs-7KbHvjG"
+  ],
+  "2024-16": [
+   "EM-BIO",
+   2024,
+   16,
+   "Biología",
+   "EM-B(24).pdf",
+   "1utZNtblUMSMVFk4So0QNyHwvxvG7GZ9v",
+   "EM-B(24).xlsx",
+   "1EO8PrvxurrvcpJp2mkj4j9WF-z1s8TpI"
+  ],
+  "2023-16": [
+   "EM-BIO",
+   2023,
+   16,
+   "Biología",
+   "EM-B(23).pdf",
+   "1P6GYSQGD2BgWXYJ4EHbcRvB6vqzSwlVJ",
+   "EM-B(23)_claves.pdf",
+   "1NeZiljjKGzrcJCjt9nCJ6m7yCiE73KHH"
+  ],
+  "2021-16": [
+   "EM-BIO",
+   2021,
+   16,
+   "Biología",
+   "EM-B(21).pdf",
+   "1RO5KhoPoewZtg44JSJzkKpiMc9WW3ArI",
+   "EM-B(21).pdf",
+   "1uHHDe02D8pxRx3IYOVSXPfqZ_lK8t1xH"
+  ],
+  "2024-20": [
+   "EM-FIS",
+   2024,
+   20,
+   "Física",
+   "EM-F(24).pdf",
+   "1z0jTmZHwyCsPXa1vcr3AySonqDnIsXFT",
+   "EM-F(24).xlsx",
+   "11J3gPjNJ35uEbP-fyn7zxcHxUXEf2kOb"
+  ],
+  "2023-20": [
+   "EM-FIS",
+   2023,
+   20,
+   "Física",
+   "EM-F(23).pdf",
+   "1zU_Ih-18ftgNB-c8_goevzBqabI_NZhQ",
+   "EM-F(23)_claves.pdf",
+   "1sRaVYKyUtCJSDtdGS0YcH7DN8fxs9pyx"
+  ],
+  "2021-20": [
+   "EM-FIS",
+   2021,
+   20,
+   "Física",
+   "EM-F(21).pdf",
+   "1Rg9VFIKr-kCOkU5NBZwijPogM8TTcU76",
+   "EM-F(21).pdf",
+   "1Z4UdsJBG_jrX18_oNiJaXQR5VyYolCbN"
+  ],
+  "2024-14": [
+   "EM-QUI",
+   2024,
+   14,
+   "Química",
+   "EM-Q(24).pdf",
+   "1BuB0RVUpSjb-J3AgxS7BXfjUqax60hBu",
+   "EM-Q(24).xlsx",
+   "1SuTlrHGPM8z2kRTK9yHBRTg9saFTXHAY"
+  ],
+  "2023-14": [
+   "EM-QUI",
+   2023,
+   14,
+   "Química",
+   "EM-Q(23).pdf",
+   "1SLn4h5a3g1ikCRq3bGGJsCSvB3Vnam-s",
+   "EM-Q(23)_claves.pdf",
+   "1TJS0zDcWHs64dFvVEcE_g-Kc3ftRFwi9"
+  ],
+  "2021-14": [
+   "EM-QUI",
+   2021,
+   14,
+   "Química",
+   "EM-Q(21).pdf",
+   "1-wF_D8uTfFxjqCc3slYZ4i7x5Y2SjBC8",
+   "EM-Q(21).pdf",
+   "1b5Ngf56JP-qtFFDElgvSbX4nhdfThlRt"
+  ],
+  "2024-13": [
+   "EM-ING",
+   2024,
+   13,
+   "Inglés",
+   "EM-I(24).pdf",
+   "12quIXBA4Zhm3nPT8vVv5B1WQnxYVMYmp",
+   "EM-I(24).xlsx",
+   "1-3-efZgLp0kWEgwQfsQWMS7GOs2PASnM"
+  ],
+  "2021-13": [
+   "EM-ING",
+   2021,
+   13,
+   "Inglés",
+   "EM-I(21).pdf",
+   "1IKRetKqvHwShKm4BKGupCsd6s2ZZruRj",
+   "EM-I(21).pdf",
+   "1KWcs1VArcHN-gSyb6tSDz_VIyYzfXpwj"
+  ],
+  "2024-120": [
+   "EM-FRA",
+   2024,
+   120,
+   "Francés",
+   "EM-FR(24).pdf",
+   "1AYx1RUnKYcAEfk1J7r65Pd3eyasrxQ_Q",
+   "EM-FR(24).xlsx",
+   "1MXxYPXJl0VR1dmNPRT18fT85T2qN_lwR"
+  ],
+  "2024-21": [
+   "EM-FIL",
+   2024,
+   21,
+   "Filosofía",
+   "EM-FP(24).pdf",
+   "1SAoUfNnGQs83OSTK_9w8pAJzwmA2xNM-",
+   "EM-FP(24).xlsx",
+   "1z4qJ7rkJ9BZCG44gsEsk9CTAt3aDfPdb"
+  ],
+  "2023-21": [
+   "EM-FIL",
+   2023,
+   21,
+   "Filosofía",
+   "EM-FP(23).pdf",
+   "1FhxPpeoKVy7Y4NnLlNVcVEG8Vt4YYh_4",
+   "EM-FP(23)_claves.pdf",
+   "1hzxGbOM37QQItTAwKINdGE4xUve1tPl_"
+  ],
+  "2022-21": [
+   "EM-FIL",
+   2022,
+   21,
+   "Filosofía",
+   "EM-FP(22).pdf",
+   "1hbvzm7rHWH9tuM00lzludd9fLr28vh_Q",
+   "EM-FP(22)_claves.pdf",
+   "1C5Tf26xxtCnlzWAMMZy9-xIFJNHMZ9Mr"
+  ],
+  "2021-21": [
+   "EM-FIL",
+   2021,
+   21,
+   "Filosofía",
+   "EM-FP(21).pdf",
+   "1eF5RKUlyh5hbrP1izUFAIainhVFCQjEC",
+   "EM-FP(21).pdf",
+   "1KTTpXxH_aoTbat0mAxQRYPyr-fbDN7-O"
+  ],
+  "2021-19": [
+   "EM-ART",
+   2021,
+   19,
+   "Artes Visuales",
+   "EM-AV(21).pdf",
+   "1hmkOaJruDp0eESfoF_ZxhxUmv57cCYhN",
+   "EM-AV(21).pdf",
+   "1bTblnbP5IWqYdwW1d4jdkCCpJQdtA61t"
+  ],
+  "2024-19": [
+   "EM-ART",
+   2024,
+   19,
+   "Artes Visuales",
+   "EM-AV(24).pdf",
+   "1b7lI8E8uu7uS7oxCMWmnO3bn86Niq84y",
+   "EM-AV(24).xlsx",
+   "12ZJK2RN3YNbq8LvJlvkCrDkPx9SvPuQM"
+  ],
+  "2023-19": [
+   "EM-ART",
+   2023,
+   19,
+   "Artes Visuales",
+   "EM-AV(23).pdf",
+   "1BwMxWYKCw1k9ONu_YnmCmgGZOwjeczMt",
+   "EM-AV(23)_claves.pdf",
+   "1M-61pOSANttyou74I2vafw1zNaV9CX2P"
+  ],
+  "2022-19": [
+   "EM-ART",
+   2022,
+   19,
+   "Artes Visuales",
+   "EM-AV(22).pdf",
+   "1eZC_76zvupGf9u1ujh30QA294iJpTwrw",
+   "EM-AV(22)_claves.pdf",
+   "1XkDUFSgVsC8ubajDWmdjClx9Us7KNWsl"
+  ],
+  "2024-22": [
+   "EM-MUS",
+   2024,
+   22,
+   "Música",
+   "EM-AM(24).pdf",
+   "1xjuOplpx6LEwHZab-7NZapqUBj9DgolH",
+   "EM-AM(24).xlsx",
+   "1YhXZkzBfDVEaUYxmAa9f4Y4qAK5ipwdg"
+  ],
+  "2023-22": [
+   "EM-MUS",
+   2023,
+   22,
+   "Música",
+   "EM-AM(23).pdf",
+   "1ptAsImtpqdQ3dcwFoaPlBkHYZ-7DW8it",
+   "EM-AM(23)_claves.pdf",
+   "11i7EOMzeEnOKp8XylgRhvCwctZVJgikW"
+  ],
+  "2022-22": [
+   "EM-MUS",
+   2022,
+   22,
+   "Música",
+   "EM-AM(22).pdf",
+   "1dTKwOSvUfYto-Eu9AKIu0joduLAeU49n",
+   "EM-AM(22)_claves.pdf",
+   "12ncfS1_2vDubryAZPMo_OcrM75ecmOeA"
+  ],
+  "2021-22": [
+   "EM-MUS",
+   2021,
+   22,
+   "Música",
+   "EM-AM(21).pdf",
+   "1DhR82dEcWo0ssCpQalwzTnkObz-B5E2a",
+   "EM-AM(21).pdf",
+   "1DZ4GdDE2aCngLyiD5HW3wyCiuEzdeIr6"
+  ],
+  "2022-18": [
+   "EM-EFI",
+   2022,
+   18,
+   "Educación Física",
+   "EM-EF(22).pdf",
+   "1NkK0F3krK6gjv4nvIWl2TyArZE5O0X30",
+   "EM-EF(22)_claves.pdf",
+   "1HZqUxaCMkxk58sqXhnrbex7GdPMv3VFo"
+  ],
+  "2021-18": [
+   "EM-EFI",
+   2021,
+   18,
+   "Educación Física",
+   "EM-EF(21).pdf",
+   "13vlBw6oxPtX5sW2WJWVlMbm7lhUrm-Ym",
+   "EM-EF(21).pdf",
+   "1-FoYwPXfeoVpVLwkedWC1kp4anRO-Fgv"
+  ],
+  "2024-18": [
+   "EM-EFI",
+   2024,
+   18,
+   "Educación Física",
+   "EM-EF(24).pdf",
+   "1PyeKGmNPtfUXf5tSXEK9PzRnmSjRnbvb",
+   "EM-EF(24).xlsx",
+   "1b9KqPlniJoZEUycApYxQHSpAzNsqXMDE"
+  ],
+  "2023-18": [
+   "EM-EFI",
+   2023,
+   18,
+   "Educación Física",
+   "EM-EF(23).pdf",
+   "1NM3YFEhW5GCU-X_ZGtI-arPSMDnYkA9z",
+   "EM-EF(23)_claves.pdf",
+   "17iPzGXgbHXvyhu8lQiLv_u16VmLBnOEa"
+  ],
+  "2023-23": [
+   "EM-TEC",
+   2023,
+   23,
+   "Tecnología",
+   "EM-ET(23).pdf",
+   "1s89EAH7b606XLxkgEgAxZPvUbfttpHaN",
+   "EM-ET(23)_claves.pdf",
+   "11QZCKyNfdRry6JKkaz7B9sPScUhkmqJJ"
+  ],
+  "2024-115": [
+   "EM-CIU",
+   2024,
+   115,
+   "Ciencias para la Ciudadanía",
+   "EM-CC(24).pdf",
+   "1RFbaZEH148B4Q_sny3zD-zzGk0KxOS4c",
+   "EM-CC(24).xlsx",
+   "13SWXhjDHrKMN0rdTjk9C8syQQmPGthNG"
+  ],
+  "2024-116": [
+   "EM-EDC",
+   2024,
+   116,
+   "Educación Ciudadana",
+   "EM-EC(24).pdf",
+   "1jV_ilVad8ZPDZHlYJXGZlpFpRytIjbO2",
+   "EM-EC(24).xlsx",
+   "1CQlUZogVwR3o6bsGPFuL50k9JwECez5x"
+  ],
+  "2024-15": [
+   "EM-REL-CAT",
+   2024,
+   15,
+   "Religión Católica",
+   "EM-RC(24).pdf",
+   "1qZmodbD01ccfxkkRM6HarqTEFI4LigdH",
+   "EM-RC(24).xlsx",
+   "1p47IUucHk7Y9QJWm1WLpx18tCM9uh6sj"
+  ],
+  "2023-15": [
+   "EM-REL-CAT",
+   2023,
+   15,
+   "Religión Católica",
+   "EM-RC(23).pdf",
+   "1_cLKBNbwiILLkETbOMT7InswR2W1NoIg",
+   "EM-RC(23)_claves.pdf",
+   "18oTZw6RT6cRTVMamTbYEMcpSNy13aQ7Q"
+  ],
+  "2021-15": [
+   "EM-REL-CAT",
+   2021,
+   15,
+   "Religión Católica",
+   "EM-RC(21).pdf",
+   "1Y3x03bS1IA93tMC9K1mMewpttAlCutii",
+   "EM-RC(21).pdf",
+   "1ncVPWpqR0J5_xcFgoXXBE2EcMW2FzADE"
+  ],
+  "2021-24": [
+   "EM-REL-EVA",
+   2021,
+   24,
+   "Religión Evangélica",
+   "EM-RE(21).pdf",
+   "1kmFA2MwgneGKuWJUjG48B3gu_EXACFPO",
+   "EM-RE(21).pdf",
+   "1K44_FYHVWOEioZdSRcsXNpzgU81foMHR"
+  ],
+  "2024-24": [
+   "EM-REL-EVA",
+   2024,
+   24,
+   "Religión Evangélica",
+   "EM-RE(24).pdf",
+   "1SRrON4zgu_-EznCqiFI6g9Yi5QLrVGEg",
+   "EM-RE(24).xlsx",
+   "1t0Ci2sMk3WkzrTj7XnELOlvKc1GiKtW_"
+  ],
+  "2023-24": [
+   "EM-REL-EVA",
+   2023,
+   24,
+   "Religión Evangélica",
+   "EM-RE(23).pdf",
+   "1_ORwtYHWZe-iO4dffly0j72RUEjj7aOt",
+   "EM-RE(23)_claves.pdf",
+   "15fkmNQ-L0hJ7-JNXjJlkj9yKUovgqW1q"
+  ],
+  "2024-80": [
+   "EE-DI",
+   2024,
+   80,
+   "Discapacidad intelectual",
+   "EE-DEFINT(24).pdf",
+   "1FQrNntGupSkOaeg2Sct2F4bQqr8bmp0R",
+   "EE-DEFINT(24).xlsx",
+   "1-OvnXEav0WhAWlCv_zs1HS8hp5MkAycl"
+  ],
+  "2023-80": [
+   "EE-DI",
+   2023,
+   80,
+   "Discapacidad intelectual",
+   "EE-DEFINT(23).pdf",
+   "1GCAIOHINSLAA_kw8iJ_aSxmAc-oVrv3D",
+   "EE-DEFINT(23)_claves.pdf",
+   "19QRHk49LHLXnxnLueRP_Aef3MqFkXpZ0"
+  ],
+  "2021-80": [
+   "EE-DI",
+   2021,
+   80,
+   "Discapacidad intelectual",
+   "EE-DEFINT(21).pdf",
+   "1P_i1ZCcGoD6iE_x6t-DsE8y8pFAvabG6",
+   "Planilla EE-DEFINT(21).pdf",
+   "1pRcXP9pba8mPQ0TrafEIdeNi3hNFMZdn"
+  ],
+  "2023-82": [
+   "EE-AUD",
+   2023,
+   82,
+   "Discapacidad auditiva",
+   "EE-DEFAUD(23).pdf",
+   "1ZyI1Wh837JQR33EObyAcQAcoks4hLHc7",
+   "EE-DEFAUD(23)_claves.pdf",
+   "1xCGkhMu9giM35y2L7bT5Np1a5QVgeG_y"
+  ],
+  "2022-82": [
+   "EE-AUD",
+   2022,
+   82,
+   "Discapacidad auditiva",
+   "EE-DEFAUD(22).pdf",
+   "1kZT_ebJPJutBrJga07MrHJ7yiGjLcVpj",
+   "EE-DEFAUD(22)_claves.pdf",
+   "1rPtWq6Gw7LoHX4L3VsV3Nt21lm1DWFMB"
+  ],
+  "2021-82": [
+   "EE-AUD",
+   2021,
+   82,
+   "Discapacidad auditiva",
+   "EE-DEFAUD(21).pdf",
+   "1LmKbo5BzrhQHalW3WQZixVPLmJUE-v0-",
+   "Planilla EE-DEFAUD(21).pdf",
+   "1Uvj8Pa4HuHn_GXHQguUq82irP7FILpW1"
+  ],
+  "2024-82": [
+   "EE-AUD",
+   2024,
+   82,
+   "Discapacidad auditiva",
+   "EE-DEFAUD(24).pdf",
+   "12TQcCcermNZfG9A4zSJCiI4ikO5KpBgv",
+   "EE-DEFAUD(24).xlsx",
+   "12VfOY1Fj5ccF4O_FSghSYiTaBenIx7uB"
+  ],
+  "2023-81": [
+   "EE-VIS",
+   2023,
+   81,
+   "Discapacidad visual",
+   "EE-DEFVIS(23).pdf",
+   "1zu0dkLiIgH-DeyChrLJMhtYsev3uStbF",
+   "EE-DEFVIS(23)_claves.pdf",
+   "1XzSnTlhZSE7dxn8o31GjDju3R9N9yU4C"
+  ],
+  "2022-81": [
+   "EE-VIS",
+   2022,
+   81,
+   "Discapacidad visual",
+   "EE-DEFVIS(22).pdf",
+   "1zCbAvvNAHelfJ-jurO079CXGhvRp9ZIO",
+   "EE-DEFVIS(22)_claves.pdf",
+   "1s3KyjvIY76wnAMSSaMwlv1d4DKjDY4Dj"
+  ],
+  "2021-81": [
+   "EE-VIS",
+   2021,
+   81,
+   "Discapacidad visual",
+   "EE-DEFVIS(21).pdf",
+   "1VzvELmebzxQN4KwnhbZE134nO60SHiKP",
+   "Planilla EE-DEFVIS(21).pdf",
+   "1FM9mU1B6Nkpj5JPjOC5ieD9FPeVhHms3"
+  ],
+  "2024-81": [
+   "EE-VIS",
+   2024,
+   81,
+   "Discapacidad visual",
+   "EE-DEFVIS(24).pdf",
+   "1iKNxJXDem8w9NEse-il6QiWiR30pzrkE",
+   "EE-DEFVIS(24).xlsx",
+   "1EEdaDQe96Yg3AE052Za54qXGTBYDBScm"
+  ],
+  "2023-171": [
+   "EE-MUL",
+   2023,
+   171,
+   "Discapacidad múltiple",
+   "EE-DISMULT(23).pdf",
+   "1osdsEwBkkT8ctWNWj1SeBPpkRmqSitYI",
+   "EE-DISMULT(23)_claves.pdf",
+   "1qnga1f454DsdfUsUCZkbAhr8vksmIxlE"
+  ],
+  "2022-171": [
+   "EE-MUL",
+   2022,
+   171,
+   "Discapacidad múltiple",
+   "EE-DISMULT(22).pdf",
+   "1NbZYYIRsCjn6TEYOed_-LqJOCwLYtwgy",
+   "EE-DISMULT(22)_claves.pdf",
+   "1LQJdpq8GKConLaUaDMToFS6tyZYXEb3K"
+  ],
+  "2021-171": [
+   "EE-MUL",
+   2021,
+   171,
+   "Discapacidad múltiple",
+   "EE-DISMULT(21).pdf",
+   "1xbgiUps6FZ8Pye7r4b7TyQx5-Z5jnYS8",
+   "Planilla EE-DISMULT(21).pdf",
+   "1CpZjrb8CSEjgeKiRtWHaeyQ59O6d9xKM"
+  ],
+  "2024-171": [
+   "EE-MUL",
+   2024,
+   171,
+   "Discapacidad múltiple",
+   "EE-DISMULT(24).pdf",
+   "1Nxl5NTqoBlMTLgxlsAQ3UX90HBaufkl8",
+   "EE-DISMULT(24).xlsx",
+   "1sqC0UC65oJrXyMY8NEmYGV-14Nds-_kg"
+  ],
+  "2024-10": [
+   "EE-LEN",
+   2024,
+   10,
+   "Trastorno del lenguaje",
+   "EE-TEL(24).pdf",
+   "1giHf8vXkp6AlSifHTSF-QpghaETzdaiD",
+   "EE-TEL(24).xlsx",
+   "1RjDjQ0oW7nZI0fC79sWFLYxlfQWI6Bj6"
+  ],
+  "2023-10": [
+   "EE-LEN",
+   2023,
+   10,
+   "Trastorno del lenguaje",
+   "EE-TEL(23).pdf",
+   "1Rmzl_qguKce7ce2fhgtY_bAnUM4PQKzf",
+   "EE-TEL(23)_claves.pdf",
+   "1uN9EuYvOFSs0IwXBMdpx2LQG9O2-JxFU"
+  ],
+  "2022-10": [
+   "EE-LEN",
+   2022,
+   10,
+   "Trastorno del lenguaje",
+   "EE-TEL(22).pdf",
+   "1JGU6uLYSNB-4dR3CUtfb3MA_QdG7rIUj",
+   "EE-TEL(22)_claves.pdf",
+   "1dvryupYpKv7KhC4N79VVGUEVPM0NZNQp"
+  ],
+  "2021-10": [
+   "EE-LEN",
+   2021,
+   10,
+   "Trastorno del lenguaje",
+   "EE-TEL(21).pdf",
+   "1eym4HkrgmSIJFmSrejgzYZp8SyQ416fp",
+   "Planilla EE-TEL(21).pdf",
+   "1i99-tq_W-Ro5kfYNB0lh6yBGct0kvtgj"
+  ],
+  "2021-9": [
+   "EE-DEA",
+   2021,
+   9,
+   "Dificultades específicas del aprendizaje",
+   "EE-DEA(21).pdf",
+   "1gH794cmVEIv2QybJ4u0aq_Vp9O7-Jm4Q",
+   "Planilla EE-DEA(21).pdf",
+   "1nbve8yXzd4Xh8j82g0ZIHGl9yQEgkLbo"
+  ],
+  "2024-9": [
+   "EE-DEA",
+   2024,
+   9,
+   "Dificultades específicas del aprendizaje",
+   "EE-DEA(24).pdf",
+   "1I1VzxjVr4yBxCDM-HUsYYiUICexa21LM",
+   "EE-DEA(24).xlsx",
+   "1bOsnIoBolxVgjxT76FB5SvxvZ_54zU-4"
+  ],
+  "2023-9": [
+   "EE-DEA",
+   2023,
+   9,
+   "Dificultades específicas del aprendizaje",
+   "EE-DEA(23).pdf",
+   "1KSdfBqnYLEx6CgWMh6OPmaq2PqRtwlqz",
+   "EE-DEA(23)_claves.pdf",
+   "1iOBE_W0qGSqhXKucghjjrm0H-k-7pqdi"
+  ],
+  "2022-9": [
+   "EE-DEA",
+   2022,
+   9,
+   "Dificultades específicas del aprendizaje",
+   "EE-DEA(22).pdf",
+   "1vhowwUQ6FB8EC0g2MNL58GsjpG_gGP9H",
+   "EE-DEA(22)_claves.pdf",
+   "1J22fkIAEHcg2w9uovT_ZWnBMuS4eLJdl"
+  ],
+  "2021-84": [
+   "EE-TEA",
+   2021,
+   84,
+   "Trastorno del espectro autista",
+   "EE-DEFTEA(21).pdf",
+   "1L9wuOWbEBc0PRWjQXWJXuQDeJxjDQUm9",
+   "Planilla EE-DEFTEA(21).pdf",
+   "19AakWDp-ta1h9H62t7Rrl0GTk9_uL06d"
+  ],
+  "2024-84": [
+   "EE-TEA",
+   2024,
+   84,
+   "Trastorno del espectro autista",
+   "EE-DEFTEA(24).pdf",
+   "1OdLM1XgfVYu7fbI9EjJ5WhmqX6LdrPOB",
+   "EE-DEFTEA(24).xlsx",
+   "1_x153wJ17ZrYZGhEMi_ODhQdf2h8wTLz"
+  ],
+  "2023-84": [
+   "EE-TEA",
+   2023,
+   84,
+   "Trastorno del espectro autista",
+   "EE-DEFTEA(23).pdf",
+   "1wpprhyPWRkwkHrYHIaM7q1YMf-56gGTC",
+   "EE-DEFTEA(23)_claves.pdf",
+   "1OC1rIc4IQAj9-ZdMyqvJnkEIapcB3igq"
+  ],
+  "2024-60": [
+   "EP-GEN",
+   2024,
+   60,
+   "Educación Parvularia",
+   "EP-N123(24).pdf",
+   "1AkEAVjf_CSbSxrwUYX5AMWrSFv_91leu",
+   "EP-N123(24).xlsx",
+   "15ZtfIBgrt1CbeF1G3u21_hQlXEIhi_Zg"
+  ],
+  "2023-60": [
+   "EP-GEN",
+   2023,
+   60,
+   "Educación Parvularia",
+   "EP 2023.pdf",
+   "12Fjj0qwQLkMOP7ihBxYODZQ4t5t_hYQZ",
+   "EP-123(23) Claves.pdf",
+   "1-gafNZgLjpgxQWubNpWEm67WceaYgmZ2"
+  ],
+  "2022-60": [
+   "EP-GEN",
+   2022,
+   60,
+   "Educación Parvularia",
+   "EP 2022.pdf",
+   "1zW8hUxZ2j1Vq1Ef3n_lbIP5IOgex8ETh",
+   "EP-123(22)Claves.pdf",
+   "1HgXVJwRMN52rbsRGgy_Cn4bpVj3kPDfK"
+  ],
+  "2021-60": [
+   "EP-GEN",
+   2021,
+   60,
+   "Educación Parvularia",
+   "EP 2021.pdf",
+   "1uBsXsDEO8aWVCxk8kYFleas3Ty4XRtKm",
+   "EP-N123(21)Claves.pdf",
+   "1JO1I9n2zJg3pAFaRZOIAOcl4hvessp_H"
+  ],
+  "2022-187": [
+   "LI-AYM",
+   2022,
+   187,
+   "Lengua indígena · Aymara",
+   "EBLI-AYM(22).pdf",
+   "12wxIUw6CanDgf6OxcasZCmGbqqSW5WN6",
+   "EBLI-AYM(22)_claves.pdf",
+   "1Oz_zdXzOI0uR7Rio7IaU5mHFviSAe-Pt"
+  ],
+  "2021-187": [
+   "LI-AYM",
+   2021,
+   187,
+   "Lengua indígena · Aymara",
+   "EBLI-AYM(21).pdf",
+   "1LLUBRa5XK-yMO_VzgXfHGsAt73l33Aiw",
+   "Planilla EBLI-AYM(21).pdf",
+   "16Fn0qy_G4dQaRp7eEihppj7mVgBTXqU_"
+  ],
+  "2023-187": [
+   "LI-AYM",
+   2023,
+   187,
+   "Lengua indígena · Aymara",
+   "EBLI-AYM(23).pdf",
+   "1NEocmWyXHcgipWc2Y85PyacC5BuYVi4Y",
+   "EBLI-AYM(23)_claves.pdf",
+   "1UhKbC11txodc6a4Mn5BPZbhK2OjDtinm"
+  ],
+  "2021-188": [
+   "LI-MAP",
+   2021,
+   188,
+   "Lengua indígena · Mapuzungun",
+   "EBLI-MAPU(21).pdf",
+   "1iBlhe-CfZS9d1kmbauO9PMXzadl1tfdl",
+   "Planilla EBLI-MAPU(21).pdf",
+   "1bErQTN27dtcvyzcaoXslyOqFbLfXucK6"
+  ],
+  "2024-188": [
+   "LI-MAP",
+   2024,
+   188,
+   "Lengua indígena · Mapuzungun",
+   "EBLI-MAPU(24).pdf",
+   "1eYbEYlyKcSUNvIIL1Z0AGjOE5RYpXblI",
+   "EBLI-MAPU(24).xlsx",
+   "1ApUk8YE-IlyEg__t749_UAYTZtjKl0qH"
+  ],
+  "2023-188": [
+   "LI-MAP",
+   2023,
+   188,
+   "Lengua indígena · Mapuzungun",
+   "EBLI-MAPU(23).pdf",
+   "1yeWKHpCa_7lkJM2JNdUIvphUivWSdOTS",
+   "EBLI-MAPU(23)_claves.pdf",
+   "1PdF9WitEZLqjGco-iMKyFVkwQN5iY63-"
+  ],
+  "2024-4": [
+   "EPJA-LEN-EB",
+   2024,
+   4,
+   "Lenguaje y Comunicación · Básica",
+   "EA-EAEBL(24).pdf",
+   "1Uuyy3WleLGga7jGCIYUCHMJ_5dwU5K-2",
+   "EA-EAEBL(24).xlsx",
+   "12upJFqat4Vnm42alpJKc4uVnAaQDxGI5"
+  ],
+  "2023-4": [
+   "EPJA-LEN-EB",
+   2023,
+   4,
+   "Lenguaje y Comunicación · Básica",
+   "EA-EAEBL(23).pdf",
+   "1r7CSjPdBN1aDZeWT2J2qJDMooxwOOmYw",
+   "PLANILLA EA-EAEBL(23).pdf",
+   "1l-igoJ7pTRwJKqRB9_tf6S6uVylRwfCv"
+  ],
+  "2021-4": [
+   "EPJA-LEN-EB",
+   2021,
+   4,
+   "Lenguaje y Comunicación · Básica",
+   "EA-EAEBL(21).pdf",
+   "1Sinv_4sqxgycWqEpvB027Grc1yp1Zlwk",
+   "EA-EAEBL(21).pdf",
+   "1enRPyRa-bP3wrTrDdUWEEOanWfA-Mi3b"
+  ],
+  "2024-8": [
+   "EPJA-MAT-EB",
+   2024,
+   8,
+   "Matemática · Básica",
+   "EA-EAEBM(24).pdf",
+   "1PEJfvmmz3aqkiMdpqHgrCsmB0p1JdHM9",
+   "EA-EAEBM(24).xlsx",
+   "1zXYfxkVyYsGAhQhXk2k181yHFsrHTTrr"
+  ],
+  "2023-8": [
+   "EPJA-MAT-EB",
+   2023,
+   8,
+   "Matemática · Básica",
+   "EA-EAEBM(23).pdf",
+   "1AEx7E-_MH5lwMFXBSt-6ysV5f4-4Yvut",
+   "PLANILLA EA-EAEBM(23).pdf",
+   "1EMN7ZqV3Wg23c5WGjfjlmX4U7HWr3ViJ"
+  ],
+  "2022-8": [
+   "EPJA-MAT-EB",
+   2022,
+   8,
+   "Matemática · Básica",
+   "EA-EAEBM(22).pdf",
+   "1TX5kTa6W1ZXCJe8xEP6qogcRYygtwJab",
+   "PLANILLA EA-EAEBM(22).pdf",
+   "1PltPG1F3GzBd9ucTrJikeO-1t0DDn-a4"
+  ],
+  "2021-8": [
+   "EPJA-MAT-EB",
+   2021,
+   8,
+   "Matemática · Básica",
+   "EA-EAEBM(21).pdf",
+   "1iXbfwslN0uQ2Qf4xWwoQ4OgTroiUQEbJ",
+   "EA-EAEBM(21).pdf",
+   "1jXHH0olBd080GGpPypYGrsnxxQQeeO2A"
+  ],
+  "2023-7": [
+   "EPJA-CIE-EB",
+   2023,
+   7,
+   "Ciencias Naturales · Básica",
+   "EA-EAEBCN(23).pdf",
+   "1In0QlbU_kNU9sz0ZZnVlkm2Ri4FCru8H",
+   "PLANILLA EA-EAEBCN(23).pdf",
+   "1rDt7owW6KF1Lo7CyzK-VpjREuUbmusPe"
+  ],
+  "2022-7": [
+   "EPJA-CIE-EB",
+   2022,
+   7,
+   "Ciencias Naturales · Básica",
+   "EA-EAEBCN(22).pdf",
+   "1TMUg61qKnHfJjia4d9-RwWYZ4dqLf1cv",
+   "PLANILLA EA-EAEBCN(22).pdf",
+   "1a37wofyK4o1Bpc_pOMsydf6dd5b-tjkF"
+  ],
+  "2024-7": [
+   "EPJA-CIE-EB",
+   2024,
+   7,
+   "Ciencias Naturales · Básica",
+   "EA-EAEBCN(24).pdf",
+   "1CQ9j6ERi1842AZmSWGCgSSQDsoE8pked",
+   "EA-EAEBCN(24).xlsx",
+   "1yKCfukOczN0_IIks4nrvbLJn2-KAwm9v"
+  ],
+  "2021-7": [
+   "EPJA-CIE-EB",
+   2021,
+   7,
+   "Ciencias Naturales · Básica",
+   "EA-EAEBCN(21).pdf",
+   "1440l7k-Nlw2wZHUD7aeTB28aI6OAEvZW",
+   "EA-EAEBCN(21).pdf",
+   "1IDgmLB_HgGnnV_UpwVhZ-gxP2NmEyKK1"
+  ],
+  "2022-6": [
+   "EPJA-HIS-EB",
+   2022,
+   6,
+   "Historia, Geografía y Ciencias Sociales · Básica",
+   "EA-EAEBCS(22).pdf",
+   "1P6LxuEcbSWaxMlYhao0w1D5l6wofgfzs",
+   "PLANILLA EA-EAEBCS(22).pdf",
+   "1aMxsZHgc6xjjNgAlPtccGgshCIe9cEkO"
+  ],
+  "2021-6": [
+   "EPJA-HIS-EB",
+   2021,
+   6,
+   "Historia, Geografía y Ciencias Sociales · Básica",
+   "EA-EAEBCS(21).pdf",
+   "1E4OQo8iDvZKf7WoSoqyDSNVICo6IZp-8",
+   "EA-EAEBCS(21).pdf",
+   "15Ri5c8SUYGrTXZjPLymp6emUWOJlUfhI"
+  ],
+  "2024-6": [
+   "EPJA-HIS-EB",
+   2024,
+   6,
+   "Historia, Geografía y Ciencias Sociales · Básica",
+   "EA-EAEBCS(24).pdf",
+   "1b6Wq2A3GahwpMLJfGv95EHrbnZcFZnG0",
+   "EA-EAEBCS(24).xlsx",
+   "1upgNb3J244sscEILUu7oxKaprfo-mG2u"
+  ],
+  "2023-6": [
+   "EPJA-HIS-EB",
+   2023,
+   6,
+   "Historia, Geografía y Ciencias Sociales · Básica",
+   "EA-EAEBCS(23).pdf",
+   "1Hn-Gj0uIPVWNqFoEY27zhry2daHcRe6z",
+   "PLANILLA EA-EAEBCS(23).pdf",
+   "14mVSESGKSvzoTjWmePYMIkwWqC6jtPBn"
+  ],
+  "2024-3": [
+   "EPJA-LIT",
+   2024,
+   3,
+   "Lengua y Literatura · Media",
+   "EA-EAEML(24).pdf",
+   "19ClFjvKA0x9rSt_qQFyGU4A2BBrRDBbe",
+   "EA-EAEML(24).xlsx",
+   "1r-L111yA4b_j74CqT_axdw59q7FtWbUc"
+  ],
+  "2023-3": [
+   "EPJA-LIT",
+   2023,
+   3,
+   "Lengua y Literatura · Media",
+   "EA-EAEML(23).pdf",
+   "1BlpOyniwKUZXiJ7mmv_h4NZku97kzE0r",
+   "PLANILLA EA-EAEML(23).pdf",
+   "1ZMCw4JdI1TWUuoj-DVmbbHUS_vyHH2Mc"
+  ],
+  "2022-3": [
+   "EPJA-LIT",
+   2022,
+   3,
+   "Lengua y Literatura · Media",
+   "EA-EAEML(22).pdf",
+   "1Cnjo8AmKyG1Cn4z_-vqvVegzAlSGLefV",
+   "PLANILLA EA-EAEML(22).pdf",
+   "1ZYIWsb5ysFtOtTe2j_gqxJaRRjUJiy-J"
+  ],
+  "2021-3": [
+   "EPJA-LIT",
+   2021,
+   3,
+   "Lengua y Literatura · Media",
+   "EA-EAEML(21).pdf",
+   "1BvDZpv_EPnHDhH7TxpKEK-FZoeqbLHyj",
+   "EA-EAEML(21).pdf",
+   "1X5PHTez2XFzxb22rqxj4LgQ7gfMFMQBd"
+  ],
+  "2023-1": [
+   "EPJA-MAT-EM",
+   2023,
+   1,
+   "Matemática · Media",
+   "EA-EAEMM(23).pdf",
+   "1YA8MpwSbO6XoFa8ePpoIJFfyfleIhmz-",
+   "PLANILLA EAEMM(23).pdf",
+   "18jCqCzPfASGzyoi9dGdMCPL9QqUbutK0"
+  ],
+  "2022-1": [
+   "EPJA-MAT-EM",
+   2022,
+   1,
+   "Matemática · Media",
+   "EA-EAEMM(22).pdf",
+   "1esEd835R44kegLEyUTvYwEzVh4Am4ZHD",
+   "PLANILLA EAEMM(22).pdf",
+   "1vDlyZlGtCH634CQIeXNSnESQYRxKZBEn"
+  ],
+  "2021-1": [
+   "EPJA-MAT-EM",
+   2021,
+   1,
+   "Matemática · Media",
+   "EA-EAEMM(21)).pdf",
+   "1rHBTQLPSOg5Ys_YTiCvce1e8KTBGVieU",
+   "EA-EAEMM(21).pdf",
+   "1DfLC0z5AvRC6PrTW9Yo9I1VmzrlObLgN"
+  ],
+  "2024-1": [
+   "EPJA-MAT-EM",
+   2024,
+   1,
+   "Matemática · Media",
+   "EA-EAEMM(24).pdf",
+   "1KBEUar9TaPxWstlnzekh32nW-3jdh2nP",
+   "EA-EAEMM(24).xlsx",
+   "11lVKmXnXUqFMly8c54PlleXr6ZVnfJP4"
+  ],
+  "2024-5": [
+   "EPJA-HIS-EM",
+   2024,
+   5,
+   "Historia, Geografía y Ciencias Sociales · Media",
+   "EA-EAEMCS(24).pdf",
+   "1G3-RRN6XLbejkZP66xqpgdt0QiXXAqQj",
+   "EA-EAEMCS(24).xlsx",
+   "1NPJTvyy2qtSwNqe8APN7eAZ4g4IupJLc"
+  ],
+  "2023-5": [
+   "EPJA-HIS-EM",
+   2023,
+   5,
+   "Historia, Geografía y Ciencias Sociales · Media",
+   "EA-EAEMCS(23).pdf",
+   "1r2xFrRYA2R9TYsmHNs6lTccYBDUSDDjQ",
+   "PLANILLA EA-EAEMCS(23).pdf",
+   "1PSW7-H5lQvJFk6Z8jZII810RSeFvKntJ"
+  ],
+  "2021-5": [
+   "EPJA-HIS-EM",
+   2021,
+   5,
+   "Historia, Geografía y Ciencias Sociales · Media",
+   "EA-EAEMCS(21).pdf",
+   "1Vg2ijzby3kfY5TqtWem4K5y79wILmjiG",
+   "EA-EAEMCS(21).pdf",
+   "1eBSgmuEbOLsLdfdLCCBbiG2DGh1120R2"
+  ],
+  "2022-2": [
+   "EPJA-ING",
+   2022,
+   2,
+   "Inglés · Media",
+   "EA-EAEMI(22).pdf",
+   "1CZKcGtW7DnckNIqSXQdFlUC5LNIloNzf",
+   "PLANILLA EA-EAEMI(22).pdf",
+   "11Nx7r2MEzi1D0czTd4TgJMB3723TTSRw"
+  ],
+  "2024-2": [
+   "EPJA-ING",
+   2024,
+   2,
+   "Inglés · Media",
+   "EA-EAEMI(24).pdf",
+   "145w1sLqIftzUZZjZQFMGLUvJVtSc-3sQ",
+   "EA-EAEMI(24).xlsx",
+   "1TpRP_KJGTLHppH-rXnWYlADy_cPZv79u"
+  ],
+  "2024-85": [
+   "EPJA-BIO",
+   2024,
+   85,
+   "Biología · Media",
+   "EA-EAEMB(24).pdf",
+   "1fsBLJnDpmMW1r6GnfaBOKahwfFTiOMn6",
+   "EA-EAEMB(24).xlsx",
+   "1EUY3oQDgZPZ7vqQMf5uV6WzdAnCux0-i"
+  ],
+  "2021-85": [
+   "EPJA-BIO",
+   2021,
+   85,
+   "Biología · Media",
+   "EA-EAEMB(21).pdf",
+   "1BzOCtfXGuW0oYH-igrPYSQCieQtbo9I8",
+   "EA-EAEMB(21).pdf",
+   "15JxDSITXhlodvSwkyt5WT_IUG1rD1jRe"
+  ],
+  "2021-86": [
+   "EPJA-FIS",
+   2021,
+   86,
+   "Física · Media",
+   "EA-EAEMF(21).pdf",
+   "1cN2UqkoHaNH8xovHRHpAwAnoFm_DtQa4",
+   "EA-EAEMF(21).pdf",
+   "13YZ7bZCUMW-BJRp-pSkNdgPgkw8vtQJh"
+  ],
+  "2024-86": [
+   "EPJA-FIS",
+   2024,
+   86,
+   "Física · Media",
+   "EA-EAEMF(24).pdf",
+   "1JkrpwAaHtPHwaj1buZx8BJ2rl88tbobC",
+   "EA-EAEMF(24).xlsx",
+   "1H67mOMBTP4wqu82sJG4xK5JoPZV78l4E"
+  ],
+  "2021-87": [
+   "EPJA-QUI",
+   2021,
+   87,
+   "Química · Media",
+   "EA-EAEMQ(21).pdf",
+   "1-aE12beJz5MdSpRlmPrwqlLp_do9xsz-",
+   "EA-EAEMQ(21).pdf",
+   "1eds1hN3oEi3gvIvdXOaliGtK71EBYPDp"
+  ],
+  "2024-87": [
+   "EPJA-QUI",
+   2024,
+   87,
+   "Química · Media",
+   "EA-EAEMQ(24).pdf",
+   "170g-Ag2p4KmSSCSeNz-_bXEDGoxEpW0e",
+   "EA-EAEMQ(24).xlsx",
+   "1k00ykWvbug6jGUif53MpsaXZroRaHT9G"
+  ],
+  "2023-52": [
+   "TP-ACU",
+   2023,
+   52,
+   "Acuicultura",
+   "EMTP-ACUICUL(23).pdf",
+   "1Rd4Cz1kkqa1vpdEfHPlcRueVMaRuuvBo",
+   "PLANILLA EMTP-ACUICUL(23).pdf",
+   "1AfLllAPirfGgEjiGUOLWGslnmU7MSkZX"
+  ],
+  "2022-52": [
+   "TP-ACU",
+   2022,
+   52,
+   "Acuicultura",
+   "EMTP-ACUICUL(22).pdf",
+   "1Uzr047OAWONv6J8H7B1Z0kXoC-jzqDdI",
+   "EMTP-ACUICUL(22)_claves.pdf",
+   "1DLbPImZNUh5gL2g8Iv8lYw3UqOwgzXF5"
+  ],
+  "2021-52": [
+   "TP-ACU",
+   2021,
+   52,
+   "Acuicultura",
+   "EMTP-ACUICUL(21).pdf",
+   "1piqO3FJ4dozL54CeXd2AtGWeEP53sLoJ",
+   "EMTP-ACUICUL(21).pdf",
+   "1_6URYZmCbTS8Jpn85gO5eBp_K33tgfj6"
+  ],
+  "2024-52": [
+   "TP-ACU",
+   2024,
+   52,
+   "Acuicultura",
+   "EMTP-ACUICUL(24).pdf",
+   "14Q0_fUM3etY8ebgiFN1ukvIi2v_Q-MgY",
+   "EMTP-ACUICUL(24).xlsx",
+   "1kk-G17teWikGy40iYNrxnfHk0hYkvgpU"
+  ],
+  "2024-88": [
+   "TP-LOG",
+   2024,
+   88,
+   "Administración · Logística",
+   "EMTP-ADMIN_LOG(24).pdf",
+   "1mfzfXKWAIbbMCdfoeMQOfpyxweHAZnXq",
+   "EMTP-ADMIN_LOG(24).xlsx",
+   "1uYk5guKvUD_Js0Pf7j_dlGkQIhR80GOD"
+  ],
+  "2023-88": [
+   "TP-LOG",
+   2023,
+   88,
+   "Administración · Logística",
+   "EMTP-ADMIN_LOG(23).pdf",
+   "1yDIJHiO3SV-q9lTXHAmUy9ryUsS5WKrH",
+   "PLANILLA EMTP-ADMIN_LOG(23).pdf",
+   "1Qu2uQThwM_zilGEF3R4Xn-dR0Tw9Yedl"
+  ],
+  "2024-89": [
+   "TP-RRHH",
+   2024,
+   89,
+   "Administración · Recursos Humanos",
+   "EMTP-ADMIN_RH(24).pdf",
+   "110jAdv-lWDbSnbsQgmxHbSEryP13e_Ud",
+   "EMTP-ADMIN_RH(24).xlsx",
+   "1cQhNmUDuiUUYc8KNYRXkWdrK-snVaHbc"
+  ],
+  "2023-89": [
+   "TP-RRHH",
+   2023,
+   89,
+   "Administración · Recursos Humanos",
+   "EMTP-ADMIN_RH(23).pdf",
+   "1k9ohWFAjQysfTNYeifH29UMey-LtVnpg",
+   "PLANILLA EMTP-ADMIN_RH(23).pdf",
+   "1vsc3GPROiHt5HZGQES8gHmuFNj7Y8Ka3"
+  ],
+  "2022-89": [
+   "TP-RRHH",
+   2022,
+   89,
+   "Administración · Recursos Humanos",
+   "EMTP-ADMIN_RH(22).pdf",
+   "1tSaXdmat4ZwRmVzMWZlEoXTI-s50IIBJ",
+   "EMTP-ADMIN_RH(22)_claves.pdf",
+   "18tdqSANRB5seHqtrpW4v3QINT7JY1hwi"
+  ],
+  "2021-89": [
+   "TP-RRHH",
+   2021,
+   89,
+   "Administración · Recursos Humanos",
+   "EMTP-ADMIN_RH(21).pdf",
+   "1hzyPtdYTuZwFSkV9d18RC_h17WMLxCib",
+   "EMTP-ADMIN_RH(21).pdf",
+   "19GUXP2tjT5ZxRPac1D3OXPH0V9n6SCwZ"
+  ],
+  "2024-74": [
+   "TP-AGR",
+   2024,
+   74,
+   "Agropecuaria · Agricultura",
+   "EMTP-AGRO_AGRI(24).pdf",
+   "15DYL_XFOdK2m0uj28wvvSK0QbVdvGtQs",
+   "EMTP-AGRO_AGRI(24).xlsx",
+   "1zXqxXA0HenY51rV9OtH7hbCdCIOv9S4_"
+  ],
+  "2023-74": [
+   "TP-AGR",
+   2023,
+   74,
+   "Agropecuaria · Agricultura",
+   "EMTP-AGRO_AGRI(23).pdf",
+   "1ENLWMsR0UZArbs29BrtyVLDC0elHmr56",
+   "PLANILLA EMTP-AGRO_AGRI(23).pdf",
+   "1r15MhhbAZQSiU9iMZjoSsbL2IjoP2owg"
+  ],
+  "2022-74": [
+   "TP-AGR",
+   2022,
+   74,
+   "Agropecuaria · Agricultura",
+   "EMTP-AGRO_AGRI(22).pdf",
+   "1D8f-dFnN8Ojll_EKoKWC5gjGet0RPcgC",
+   "EMTP-AGRO_AGRI(22)_claves.pdf",
+   "1L7iRjYllNBzgWxioKO6dDOIOF2WTNKWH"
+  ],
+  "2023-75": [
+   "TP-PEC",
+   2023,
+   75,
+   "Agropecuaria · Pecuaria",
+   "EMTP-AGRO_PECU(23).pdf",
+   "1EA3uT4hI8b5fRxISXjWHLdexu7SmJGgZ",
+   "PLANILLA EMTP-AGRO_PECU(23).pdf",
+   "1dW5yCyisWNmaoOjwaX7yLr7IXeV3F1Uv"
+  ],
+  "2022-75": [
+   "TP-PEC",
+   2022,
+   75,
+   "Agropecuaria · Pecuaria",
+   "EMTP-AGRO_PECU(22).pdf",
+   "1V9YrX93mKdhDFS8vEzR_WVpeEPj2S5ZH",
+   "EMTP-AGRO_PECU(22)_claves.pdf",
+   "1aqv6aLPByg450T9LlNdaT4gWbVAImhkL"
+  ],
+  "2021-75": [
+   "TP-PEC",
+   2021,
+   75,
+   "Agropecuaria · Pecuaria",
+   "EMTP-AGRO_PECU(21).pdf",
+   "1Kl07weylv7IJyWUjIGA_k1n8MOq87eEk",
+   "EMTP-AGRO_PECU(21).pdf",
+   "1lXyuOoODHnyu4fHKKVyI9lQcc1gJ32Nv"
+  ],
+  "2023-76": [
+   "TP-VIT",
+   2023,
+   76,
+   "Agropecuaria · Vitivinícola",
+   "EMTP-AGRO_VITIV(23).pdf",
+   "1QmsYewk7Jqlfo9eY9ARJBStEcTffirva",
+   "PLANILLA EMTP-AGRO_VITIV(23).pdf",
+   "1QApK8Pf1B2mRo6jhLtp071FLtc9XrubX"
+  ],
+  "2022-76": [
+   "TP-VIT",
+   2022,
+   76,
+   "Agropecuaria · Vitivinícola",
+   "EMTP-AGRO_VITIV(22).pdf",
+   "1ASSeCpT_pQwZxQ355orT_APNNF-ABcvh",
+   "EMTP-AGRO_VITIV(22)_claves.pdf",
+   "1lQnYh6BtJiX-UYAC_OkdwiaNrUOFc4Q4"
+  ],
+  "2021-76": [
+   "TP-VIT",
+   2021,
+   76,
+   "Agropecuaria · Vitivinícola",
+   "EMTP-AGRO_VITIV(21).pdf",
+   "1IOt-a7Hu5IW5WxTREgFlFHjOJ6u92nJw",
+   "EMTP-AGRO_VITIV(21).pdf",
+   "1Hr-l499X8alo-P65OfStnI3eydvc5Cm0"
+  ],
+  "2023-39": [
+   "TP-GEO",
+   2023,
+   39,
+   "Asistencia en Geología",
+   "EMTP-ASIS_GEOG(23).pdf",
+   "1lARPgc8c0hTJnqCgicUPOYr6P21rmO4S",
+   "PLANILLA EMTP-ASIS_GEOG(23).pdf",
+   "1j37dtmR-80_WxF-v3x0jM7N-jfGVvddz"
+  ],
+  "2022-39": [
+   "TP-GEO",
+   2022,
+   39,
+   "Asistencia en Geología",
+   "EMTP-ASIS_GEOG(22).pdf",
+   "150tApyFJCfEtTuIYKluuSsael_CnSbbl",
+   "EMTP-ASIS_GEOG(22)_claves.pdf",
+   "1QUPr5Wj4n-jPpipe1V2pAYh75qUE7dsr"
+  ],
+  "2021-39": [
+   "TP-GEO",
+   2021,
+   39,
+   "Asistencia en Geología",
+   "EMTP-ASIS_GEOG(21).pdf",
+   "1ByQmazglLF61QCdo6_WFfCZVnPn89hjW",
+   "EMTP-ASIS_GEOG(21).pdf",
+   "1UhNNR5gw7IzbGoBbuw1b3cFgaG03jL3A"
+  ],
+  "2024-39": [
+   "TP-GEO",
+   2024,
+   39,
+   "Asistencia en Geología",
+   "EMTP-ASIS_GEOG(24).pdf",
+   "15IKtO5pnTumZbPlLaz5QYQl1SGHLm2nS",
+   "EMTP-ASIS_GEOG(24).xlsx",
+   "1Rr_OEWRKNZJiJ7HXvj4lXD-M-3HeqDMW"
+  ],
+  "2024-31": [
+   "TP-ENF",
+   2024,
+   31,
+   "Atención de Enfermería",
+   "EMTP-ATEN_ENF(24).pdf",
+   "1FWkNrCoLgrqWL4JkXRXZscx5wlF6_H_q",
+   "EMTP-ATEN_ENF(24).xlsx",
+   "1TvpFvIipOs0a3oJ3b794ZKpEHkWu1Xiv"
+  ],
+  "2023-31": [
+   "TP-ENF",
+   2023,
+   31,
+   "Atención de Enfermería",
+   "EMTP-ATEN_ENF(23).pdf",
+   "1SFOcHofdWR4CFS_KLUVp5ZEp6D3qWg5h",
+   "PLANILLA EMTP-ATEN_ENF(23).pdf",
+   "1PqJnsOb2tiJfeD8Bd5CqZWVRXa9vPjHd"
+  ],
+  "2022-31": [
+   "TP-ENF",
+   2022,
+   31,
+   "Atención de Enfermería",
+   "EMTP-ATEN_ENF(22).pdf",
+   "1dEGQQzE4kXAPovq4UB8auPFFeUXTFisX",
+   "EMTP-ATEN_ENF(22)_claves.pdf",
+   "10t4_LV-w98DmLQvrlXxk0eEyl4aT9sXa"
+  ],
+  "2024-29": [
+   "TP-PAR",
+   2024,
+   29,
+   "Atención de Párvulos",
+   "EMTP-ATEN_PAR(24).pdf",
+   "1Uf_z7ApHtOjJRe7fqqiHWCuv6mpjEnjA",
+   "EMTP-ATEN_PAR(24).xlsx",
+   "14ftKc8U-dQiuBFBSO_Cvzn_eWX_bupRR"
+  ],
+  "2023-29": [
+   "TP-PAR",
+   2023,
+   29,
+   "Atención de Párvulos",
+   "EMTP-ATEN_PAR(23).pdf",
+   "1Qd5wP5VHc60ufbDO8JCywrZHbnCr1gOf",
+   "PLANILLA EMTP-ATEN_PAR(23).pdf",
+   "1J_0zmPsUVHfbX6avgK2FhYTy0BMHYqBe"
+  ],
+  "2022-29": [
+   "TP-PAR",
+   2022,
+   29,
+   "Atención de Párvulos",
+   "EMTP-ATEN_PAR(22).pdf",
+   "1v_lHW7FxLdkbu0uojFVd6ih_1RdJpszY",
+   "EMTP-ATEN_PAR(22)_claves.pdf",
+   "1jWPc6QkwHF4pCMT22FUXWia9nMOH36C3"
+  ],
+  "2022-51": [
+   "TP-RED",
+   2022,
+   51,
+   "Conectividad y Redes",
+   "EMTP-CONEC_RED(22).pdf",
+   "1rZAGnGK_MPLW612IwWwejrgaZ5ZpAZ1O",
+   "EMTP-CONEC_RED(22)_claves.pdf",
+   "1AU5JM1_eFsyaUgMtaEGnxnqRQ93js-nd"
+  ],
+  "2021-51": [
+   "TP-RED",
+   2021,
+   51,
+   "Conectividad y Redes",
+   "EMTP-CONEC_RED(21).pdf",
+   "1ZoGYkmCWhL6tswtKxPFdeB8DAUXpX6FE",
+   "EMTP-CONEC_RED(21).pdf",
+   "18eLjcI9QRNOINwBeKBZHi_VzHD8GoR_A"
+  ],
+  "2024-51": [
+   "TP-RED",
+   2024,
+   51,
+   "Conectividad y Redes",
+   "EMTP-CONEC_RED(24).pdf",
+   "1UgmLoMrKUtJSuJVyOFL2zk7csqz_I6Ad",
+   "EMTP-CONEC_RED(24).xlsx",
+   "1Kzn1_81_I1pChbb_a0hBekdxFBsAYbrh"
+  ],
+  "2021-45": [
+   "TP-CON",
+   2021,
+   45,
+   "Construcción",
+   "EMTP-CONSTR(21).pdf",
+   "15zdhGZZtLLd606ptC_7i9w5UFo-_hLg8",
+   "EMTP-CONSTR(21).pdf",
+   "1P5IuTIRe3KIJShVttdLP088s2j4lm9Sm"
+  ],
+  "2024-45": [
+   "TP-CON",
+   2024,
+   45,
+   "Construcción",
+   "EMTP-CONSTR(24).pdf",
+   "1SuTm7RYFiXjgL16ENjtoQ4VzC_4Kjce1",
+   "EMTP-CONSTR(24).xlsx",
+   "1uZSdnBDaF8-gJZIm_USuTqL5toPEtQyH"
+  ],
+  "2023-36": [
+   "TP-CME",
+   2023,
+   36,
+   "Construcciones Metálicas",
+   "EMTP-CONST_MET(23).pdf",
+   "1b5ZZjYlcXKqMBpQpAfYC1Uv4I4wyJnBc",
+   "PLANILLA EMTP-CONST_MET(23).pdf",
+   "1OAWoXtyF4pM-KJRilnYcItYIneStdVFg"
+  ],
+  "2022-36": [
+   "TP-CME",
+   2022,
+   36,
+   "Construcciones Metálicas",
+   "EMTP-CONST_MET(22).pdf",
+   "13Y5ZCAZDJWN36mGrn6c3h9R40hrOCY-k",
+   "EMTP-CONST_MET(22)_claves.pdf",
+   "1qTiTS2BODbl7CGoAPEac2V2lTIX9Ptlz"
+  ],
+  "2021-36": [
+   "TP-CME",
+   2021,
+   36,
+   "Construcciones Metálicas",
+   "EMTP-CONST_MET(21).pdf",
+   "1mpMRSDyeYDSa-l32Mk3DvCefgXVWgSKM",
+   "EMTP-CONST_MET(21).pdf",
+   "1gjZ9YDdIBm_FUm_WDUZxnjDfS82eMiGM"
+  ],
+  "2024-36": [
+   "TP-CME",
+   2024,
+   36,
+   "Construcciones Metálicas",
+   "EMTP-CONST_MET(24).pdf",
+   "18JavThBGzXlwcbz4zb7e2VgpRQPPA9vU",
+   "EMTP-CONST_MET(24).xlsx",
+   "1LEtUwhe31wWxEMwA5VpERSoVEHwYJ3n5"
+  ],
+  "2024-26": [
+   "TP-CTB",
+   2024,
+   26,
+   "Contabilidad",
+   "EMTP-CONT(24).pdf",
+   "1e-laC8gaeOM9c6MyFRuiEWbA_uYVQYCP",
+   "EMTP-CONT(24).xlsx",
+   "1naNFzO3dSeAqkSKOn5LJYryTrSx2zbSD"
+  ],
+  "2023-26": [
+   "TP-CTB",
+   2023,
+   26,
+   "Contabilidad",
+   "EMTP-CONT(23).pdf",
+   "1plYJQV9ugECKoPx7KETlgdkui4qQ1cTw",
+   "PLANILLA EMTP-CONT(23).pdf",
+   "1tT7flmRLW61gVsz7KuQW-aMQLpStPnBh"
+  ],
+  "2022-26": [
+   "TP-CTB",
+   2022,
+   26,
+   "Contabilidad",
+   "EMTP-CONT(22).pdf",
+   "1OiBW9xaDn6seTaipPuGAh5k5W7Hc2FSj",
+   "EMTP-CONT(22)_claves.pdf",
+   "1tz9Z6YOfo82vdb-j8Jc6_Q1ZGegbX0-j"
+  ],
+  "2024-47": [
+   "TP-DIB",
+   2024,
+   47,
+   "Dibujo Técnico",
+   "EMTP-DIB_TEC(24).pdf",
+   "1nxGspwYKEYXaaHOvIY3EvXS8aPpZvqaS",
+   "EMTP-DIB_TEC(24).xlsx",
+   "1vo8F6DcPjx7w_ka8-lTAjbNG81Ng4vW8"
+  ],
+  "2022-47": [
+   "TP-DIB",
+   2022,
+   47,
+   "Dibujo Técnico",
+   "EMTP-DIB_TEC(22).pdf",
+   "1YBTkE0rDZx0dxqukVh4Z5cjiYP-lpeUg",
+   "EMTP-DIB_TEC(22)_claves.pdf",
+   "18uJ-nOCAQyJ8RL2gc8G0BDbvGxsjYRCD"
+  ],
+  "2022-53": [
+   "TP-ALI",
+   2022,
+   53,
+   "Elaboración Industrial de Alimentos",
+   "EMTP-ELAB_IND_A(22).pdf",
+   "1MGcNxwa-hOZNr25Bg7LCBU9keViaTpao",
+   "EMTP-ELAB_IND_A(22)_claves.pdf",
+   "1A3dd0m8_72_8kd_Ul6AlMSnd8NKNDzfM"
+  ],
+  "2021-53": [
+   "TP-ALI",
+   2021,
+   53,
+   "Elaboración Industrial de Alimentos",
+   "EMTP-ELAB_IND_A(21).pdf",
+   "1iT2szzdGIeb5ICy8EEhj9NY5m_3dU4vr",
+   "EMTP-ELAB_IND_A(21).pdf",
+   "15FDlbGqCIugUaMc8y4PTYcwJhbDItXps"
+  ],
+  "2024-53": [
+   "TP-ALI",
+   2024,
+   53,
+   "Elaboración Industrial de Alimentos",
+   "EMTP-ELAB_IND_A(24).pdf",
+   "13r1fm-RCCtjN1ZEBCeik3errhfwF3AFd",
+   "EMTP-ELAB_IND_A(24).xlsx",
+   "1LLC5jxgaeRFJ0OZWlULAsuNhLEQk8EkR"
+  ],
+  "2022-35": [
+   "TP-ELE",
+   2022,
+   35,
+   "Electricidad",
+   "EMTP-ELECTRI(22).pdf",
+   "1UL7j1JMEYQnqKYhmmrx7TOd7k5UQeSW0",
+   "EMTP-ELECTRI(22)_claves.pdf",
+   "1bNPRuzXdEU4yM7i4a2SivTwXhUr7dzjl"
+  ],
+  "2021-35": [
+   "TP-ELE",
+   2021,
+   35,
+   "Electricidad",
+   "EMTP-ELECTRI(21).pdf",
+   "1s8hkmRcJVEpNukM32O8uoT-99hVB9Ng5",
+   "EMTP-ELECTRI(21).pdf",
+   "1jaRhabtNuixWyKn6h5ZViC33wf1bzHJH"
+  ],
+  "2024-35": [
+   "TP-ELE",
+   2024,
+   35,
+   "Electricidad",
+   "EMTP-ELECTRI(24).pdf",
+   "11NQc0GmfSmbO5XyQU0Ge1p7byYUWw21Q",
+   "EMTP-ELECTRI(24).xlsx",
+   "1YBTEYX0FnWbSHwkHCdKk7XiDax2WJJ7I"
+  ],
+  "2024-40": [
+   "TP-ETR",
+   2024,
+   40,
+   "Electrónica",
+   "EMTP-ELECTRO(24).pdf",
+   "1SgcfXqoLbVu6BrX3NOVsqnuJ4PW28SIz",
+   "EMTP-ELECTRO(24).xlsx",
+   "1bVLk4FiDKYB22brXAW26th6JYfXUukM-"
+  ],
+  "2022-40": [
+   "TP-ETR",
+   2022,
+   40,
+   "Electrónica",
+   "EMTP-ELECTRO(22).pdf",
+   "1kWLR9_0tPqVrR7_Vl5T4IaFWmAG7sMzB",
+   "EMTP-ELECTRO(22)_claves.pdf",
+   "1IZDlMt-l4rzOMVxAqqvR87gHQagqvh8P"
+  ],
+  "2022-46": [
+   "TP-MIN",
+   2022,
+   46,
+   "Explotación Minera",
+   "EMTP-EXPL_MIN(22).pdf",
+   "1GDrZ6KqNW9ybNZtMFSn-L2H6IK6GGzo6",
+   "EMTP-EXPL_MIN(22)_claves.pdf",
+   "1l-Bhk6nWXKPuTLyLNzvo7iq7FQ4JVT1Y"
+  ],
+  "2021-46": [
+   "TP-MIN",
+   2021,
+   46,
+   "Explotación Minera",
+   "EMTP-EXPL_MIN(21).pdf",
+   "1a5oa2UKcqFWLDUkvTItAK9_-H3704s8B",
+   "EMTP-EXPL_MIN(21).pdf",
+   "1YZhaQB_jq-S7Qo0jZm438hCu979yyG35"
+  ],
+  "2024-46": [
+   "TP-MIN",
+   2024,
+   46,
+   "Explotación Minera",
+   "EMTP-EXPL_MIN(24).pdf",
+   "1vaoRVT27ACe1qEMuJTB2AUS2gz4AF393",
+   "EMTP-EXPL_MIN(24).xlsx",
+   "1cd0q_GZBDB7F9LddeOthlKw4lJphusDi"
+  ],
+  "2023-57": [
+   "TP-FOR",
+   2023,
+   57,
+   "Forestal",
+   "EMTP-FOREST(23).pdf",
+   "10whDh_we38UJko58VGdaxa6mSN67UwRX",
+   "PLANILLA EMTP-FOREST(23).pdf",
+   "1tmvCPudjFWp045BxEL7JoH3jhCB3J_Ce"
+  ],
+  "2022-57": [
+   "TP-FOR",
+   2022,
+   57,
+   "Forestal",
+   "EMTP-FOREST(22).pdf",
+   "136QMOD91X3NhuMTGpDUo6PFhzJXninqs",
+   "EMTP-FOREST(22)_claves.pdf",
+   "1ucB7s2L_wPiSZh91Ohn8vSyBQWdsg1WA"
+  ],
+  "2021-57": [
+   "TP-FOR",
+   2021,
+   57,
+   "Forestal",
+   "EMTP-FOREST(21).pdf",
+   "1sdPWKef0zdlNAsmzz4FA6V5yjNbKQ8SN",
+   "EMTP-FOREST(21).pdf",
+   "1KWrsekYJ8gXcgvi-HkJ7j35prJpPPoZM"
+  ],
+  "2024-57": [
+   "TP-FOR",
+   2024,
+   57,
+   "Forestal",
+   "EMTP-FOREST(24).pdf",
+   "16l6kaBNejCFZRAtpDKOCpq4xNZ85TcQy",
+   "EMTP-FOREST(24).xlsx",
+   "1Fa_kUGPijvxdEj-2WDBpTy0lnuzFU5Ev"
+  ],
+  "2024-33": [
+   "TP-GAS",
+   2024,
+   33,
+   "Gastronomía",
+   "EMTP-GASTR(24).pdf",
+   "1kgmniJZmMPXCz7TiQw8c0ZkYi2KAezaU",
+   "EMTP-GASTR(24).xlsx",
+   "1_Uzxqcp11iZ8Fk0gcs7vthka1fKhGum4"
+  ],
+  "2023-33": [
+   "TP-GAS",
+   2023,
+   33,
+   "Gastronomía",
+   "EMTP-GASTR(23).pdf",
+   "17-vuo2_z7ZQjlMEzVb0MEJ8BGnG8aIjA",
+   "PLANILLA EMTP-GASTR(23).pdf",
+   "1kGonahzM4PsvrfCqzsBFsLqcl2xV4HRH"
+  ],
+  "2022-33": [
+   "TP-GAS",
+   2022,
+   33,
+   "Gastronomía",
+   "EMTP-GASTR(22).pdf",
+   "1IhWS1_bHgIktmktAbnWwZvTvyTqabIJj",
+   "EMTP-GASTR(22)_claves.pdf",
+   "1cB_YudV95htBzZ3EltVT_vKEK4PZNHqN"
+  ],
+  "2023-43": [
+   "TP-GRA",
+   2023,
+   43,
+   "Gráfica",
+   "EMTP-GRAF(23).pdf",
+   "16P5A6IFN1i28C4VyA45xI7GcocVaKNLx",
+   "PLANILLA EMTP-GRAF(23).pdf",
+   "1DN8DEHrOaVQtV2nGD7JllXfq5k30trCd"
+  ],
+  "2022-43": [
+   "TP-GRA",
+   2022,
+   43,
+   "Gráfica",
+   "EMTP-GRAF(22).pdf",
+   "1l1zRDQ0s6bTuHdp93oT6-1JoW2mFWbct",
+   "EMTP-GRAF(22)_claves.pdf",
+   "1GxSEFMnedDGIAETe8oKMHov-D50_Lr_Q"
+  ],
+  "2021-43": [
+   "TP-GRA",
+   2021,
+   43,
+   "Gráfica",
+   "EMTP-GRAF(21).pdf",
+   "1WFcuJITm0uTtOxk68Z3Xpqv0mxQpOcOS",
+   "EMTP-GRAF(21).pdf",
+   "12rA9vxaWY09xYVbmc8YndszwEt7HkeNd"
+  ],
+  "2024-43": [
+   "TP-GRA",
+   2024,
+   43,
+   "Gráfica",
+   "EMTP-GRAF(24).pdf",
+   "14crliDEvWkqffUWEaAlYDRlISBMzkMve",
+   "EMTP-GRAF(24).xlsx",
+   "173N76OF1A21f36w0ZNNsLnp65dUl2EEr"
+  ],
+  "2022-56": [
+   "TP-SAN",
+   2022,
+   56,
+   "Instalaciones Sanitarias",
+   "EMTP-INST_SAN(22).pdf",
+   "1NELsFX1qzjqwEX-hIb6xpYwjLm_lgS9d",
+   "EMTP-INST_SAN(22)_claves.pdf",
+   "1OiAm3PWdAtUHmsAcO192p4dk_rKbKEsm"
+  ],
+  "2021-56": [
+   "TP-SAN",
+   2021,
+   56,
+   "Instalaciones Sanitarias",
+   "EMTP-INST_SAN(21).pdf",
+   "1wb65GUC3s-Fp_fDN0FXXjXRLgKEGDepz",
+   "EMTP-INST_SAN(21).pdf",
+   "1KbMc9dKfvWPaMuGOp1o4Qj1Dc8P7TInF"
+  ],
+  "2024-56": [
+   "TP-SAN",
+   2024,
+   56,
+   "Instalaciones Sanitarias",
+   "EMTP-INST_SAN(24).pdf",
+   "1ibwABWfhsUjWeTc8s2KNbF_-sl9_tid6",
+   "EMTP-INST_SAN(24).xlsx",
+   "1RUNZWeQmMOvbcvJrSToGmc1DMEpxjVIq"
+  ],
+  "2023-30": [
+   "TP-AUT",
+   2023,
+   30,
+   "Mecánica Automotriz",
+   "EMTP-MEC_AUTO(23).pdf",
+   "1fsivKm8TOcYhpd-H1QFeC1ZLpeD8GhSS",
+   "PLANILLA EMTP-MEC_AUTO(23).pdf",
+   "1IaOqWiBPyWL51M5w9WP24RET23kjoPNE"
+  ],
+  "2022-30": [
+   "TP-AUT",
+   2022,
+   30,
+   "Mecánica Automotriz",
+   "EMTP-MEC_AUTO(22).pdf",
+   "1VKZ-CZegluZOq6WeyuwX00k1JmfAKpK4",
+   "EMTP-MEC_AUTO(22)_claves.pdf",
+   "1J9UOE6DyrFchFPmY41AOe9yRIMym1l8f"
+  ],
+  "2021-30": [
+   "TP-AUT",
+   2021,
+   30,
+   "Mecánica Automotriz",
+   "EMTP-MEC_AUTO(21).pdf",
+   "1GcnZBpdd56Glvct-8mYKX2s_dhmwbTb4",
+   "EMTP-MEC_AUTO(21).pdf",
+   "1k-zusEWNl1iyANagppCpLh2ue4ea29wt"
+  ],
+  "2024-30": [
+   "TP-AUT",
+   2024,
+   30,
+   "Mecánica Automotriz",
+   "EMTP-MEC_AUTO(24).pdf",
+   "10Jl2GVea-gwg8hpst5VRJyPK0gBNtKyw",
+   "EMTP-MEC_AUTO(24).xlsx",
+   "1a31_rDDl3QgUd4xEy_3Z1otyejnb8l2f"
+  ],
+  "2021-59": [
+   "TP-AER",
+   2021,
+   59,
+   "Mecánica de Aeronaves",
+   "EMTP-MEC_AERONA(21).pdf",
+   "1ZY2XYyUMkaTxvOGzyYCd7J4YXR_xc__K",
+   "EMTP-MEC_AERONA(21).pdf",
+   "1j7ZYNPqItxvS_WWry5ClyY5qvoq2VBBb"
+  ],
+  "2024-34": [
+   "TP-MEC",
+   2024,
+   34,
+   "Mecánica Industrial",
+   "EMTP-MEC_IND(24).pdf",
+   "1ULPYRPbwDOJF0CMoaeg508_rebCAteHt",
+   "EMTP-MEC_IND(24).xlsx",
+   "1MfzNfngMWFscrLJgHLMbSg9cCFYG3ZW7"
+  ],
+  "2023-38": [
+   "TP-MET",
+   2023,
+   38,
+   "Metalurgia Extractiva",
+   "EMTP-METAL_EXT(23).pdf",
+   "1K1i0_9iE1c3ymb6bbc5c9vW3AO7uj3SW",
+   "PLANILLA EMTP-METAL_EXT.pdf",
+   "1LE7J2crNV311kQELbKCgCC3SISchd2Mz"
+  ],
+  "2022-38": [
+   "TP-MET",
+   2022,
+   38,
+   "Metalurgia Extractiva",
+   "EMTP-METAL_EXT(22).pdf",
+   "1ilq9kk2CF61kyQEb56ShLXgpydbSO9-w",
+   "EMTP-METAL_EXT(22)_claves.pdf",
+   "1pBD5sDPwbwNl6akXxZhTuprAAk3SJocg"
+  ],
+  "2021-38": [
+   "TP-MET",
+   2021,
+   38,
+   "Metalurgia Extractiva",
+   "EMTP-METAL_ EXT(21).pdf",
+   "1dWE21SmrngB79Dj4KZ9Avmma6xcJhAdJ",
+   "EMTP-METAL_ EXT(21).pdf",
+   "1XdpBdiYcvFdMAyjaQUTe8bCAqjlZdiWP"
+  ],
+  "2024-38": [
+   "TP-MET",
+   2024,
+   38,
+   "Metalurgia Extractiva",
+   "EMTP-METAL_EXT(24).pdf",
+   "14mycokhkDBGzr69kF4W-7G6RvT-ljm9A",
+   "EMTP-METAL_EXT(24).xlsx",
+   "1iPczbLJtjGAxAlmb2LsIh-s4vv5MboVE"
+  ],
+  "2023-44": [
+   "TP-MON",
+   2023,
+   44,
+   "Montaje Industrial",
+   "EMTP-MONT_IND(23).pdf",
+   "1PlHCfFdWtS2sTOxgmWW2KMh4Ax2LMeXr",
+   "PLANILLA EMTP-MONT_IND(23).pdf",
+   "1GODq6C2cywnB6Y8G1hMxghvXd4dj2Xwh"
+  ],
+  "2022-44": [
+   "TP-MON",
+   2022,
+   44,
+   "Montaje Industrial",
+   "EMTP-MONT_IND(22).pdf",
+   "1ifOsTXEJvSBMgIjibhZn13-cwq9CDEzS",
+   "EMTP-MONT_IND(22)_claves.pdf",
+   "1TdkZGXA0DJplB_sgPKD2O21NGe_fcV2k"
+  ],
+  "2021-44": [
+   "TP-MON",
+   2021,
+   44,
+   "Montaje Industrial",
+   "EMTP-MONT_IND(21).pdf",
+   "1u3pqlHCMqGB65vFzzNdSxS_wK_3XQuf0",
+   "EMTP-MONT_IND(21).pdf",
+   "1OaVN48V8iJYTkRfUpdBqobxNT-M7kftF"
+  ],
+  "2021-55": [
+   "TP-MAD",
+   2021,
+   55,
+   "Muebles y Terminaciones en Madera",
+   "EMTP-MUEBLES(21).pdf",
+   "1AnrIcVLzBnc4qh05lkIJashZAyrtaot_",
+   "EMTP-MUEBLES(21).pdf",
+   "1rjNmC8KOp4CRFGwVSM_M6K2fQN6wRbOU"
+  ],
+  "2024-55": [
+   "TP-MAD",
+   2024,
+   55,
+   "Muebles y Terminaciones en Madera",
+   "EMTP-MUEBLES(24).pdf",
+   "1cqan6kem9mlmCl6YYpVHPQDwZ5TaLM6r",
+   "EMTP-MUEBLES(24).xlsx",
+   "1j6OhhsuCOBvcW_8UY7RuSGEdxeOTSo-v"
+  ],
+  "2024-32": [
+   "TP-POR",
+   2024,
+   32,
+   "Operaciones Portuarias",
+   "EMTP-OP_PORT(24).pdf",
+   "1Rof6aAa-2SOicY5MB9GTlvPb-XCg8NmZ",
+   "EMTP-OP_PORT(24).xlsx",
+   "1AEY3cpk9hF0XGboefPkjm9-09wevwWkk"
+  ],
+  "2024-159": [
+   "TP-PES",
+   2024,
+   159,
+   "Pesquería",
+   "EMTP-PESQ(24).pdf",
+   "1mK69IzS7fn2pEsv4BtiuLbeB2LohnxYX",
+   "EMTP-PESQ(24).xlsx",
+   "12JmM4uqe13d6Am3zU6K9gWexaKqcJkvz"
+  ],
+  "2023-50": [
+   "TP-PRO",
+   2023,
+   50,
+   "Programación",
+   "EMTP-PROGR(23).pdf",
+   "1EZvhPJSbpOyzAiSvi9CfyRm9Xe4Pm-m6",
+   "PLANILLA EMTP-PROGR(23).pdf",
+   "1oEiFYsUnG7D_SlOMpX6f05ZcJ5l9tamV"
+  ],
+  "2021-50": [
+   "TP-PRO",
+   2021,
+   50,
+   "Programación",
+   "EMTP-PROGR(21).pdf",
+   "19u9lnQ5Bi-hnvOBILcmp6knZBkyYoXvw",
+   "EMTP-PROGR(21).pdf",
+   "1I3umZT5XZ2GYsl2gc18-NcEqU8TaZHw1"
+  ],
+  "2024-50": [
+   "TP-PRO",
+   2024,
+   50,
+   "Programación",
+   "EMTP-PROGR(24).pdf",
+   "10kBa4oqCoRgUJr6r6cXhVdf7FdHHq8Py",
+   "EMTP-PROGR(24).xlsx",
+   "18j67RZyKeJBJhXOfFNhcuwvJKY6ao9ji"
+  ],
+  "2022-28": [
+   "TP-QUI",
+   2022,
+   28,
+   "Química Industrial",
+   "EMTP-QUIM_IND(22).pdf",
+   "1pRAZjRBsDbfaKQpOzgv-HtWKNalj3Zze",
+   "EMTP-QUIM_IND(22)_claves.pdf",
+   "12MnIdbYOH1GR8Q60xWeePA5PB0AjwVNv"
+  ],
+  "2021-28": [
+   "TP-QUI",
+   2021,
+   28,
+   "Química Industrial",
+   "EMTP-QUIM_IND(21).pdf",
+   "1_2d2K9lHOcnWR7LR2SY-nAkZIhe98RKf",
+   "EMTP-QUIM_IND(21).pdf",
+   "1FkUi2gBITVegwVZjFRc5JCJywQ4xNu9s"
+  ],
+  "2024-28": [
+   "TP-QUI",
+   2024,
+   28,
+   "Química Industrial",
+   "EMTP-QUIM_IND(24).pdf",
+   "17Pe7SPV7pK6lVgqYuQecZFDaYNpHa5JT",
+   "EMTP-QUIM_IND(24).xlsx",
+   "1bIVayntlQjLe-3qCuItebp9KN9a3dXvZ"
+  ],
+  "2023-28": [
+   "TP-QUI",
+   2023,
+   28,
+   "Química Industrial",
+   "EMTP-QUIM_IND(23).pdf",
+   "1ixgVGEsvwNotjKzbzi1lfIN1MkLd0rr6",
+   "PLANILLA EMTP-QUIM_IND(23).pdf",
+   "14Ls_NQXbndlTzd5njvge0sRUiOrwTPWB"
+  ],
+  "2021-48": [
+   "TP-REF",
+   2021,
+   48,
+   "Refrigeración y Climatización",
+   "EMTP-REFR_CLIM(21).pdf",
+   "14yHMmQQsNtmEB0fEN9bfIj_Kg0yORxbJ",
+   "EMTP-REFR_CLIM(21).pdf",
+   "1Ml3SgIR3ewu0swIn0XDrvZ_Y5IMa_gqs"
+  ],
+  "2024-48": [
+   "TP-REF",
+   2024,
+   48,
+   "Refrigeración y Climatización",
+   "EMTP-REFR_CLIM(24).pdf",
+   "1kJSUKpN3r567-LchospxZ5XtoViSJKrk",
+   "EMTP-REFR_CLIM(24).xlsx",
+   "1_PbT2NxLjR2ACt0D564j1h88wMgOwaup"
+  ],
+  "2023-49": [
+   "TP-HOT",
+   2023,
+   49,
+   "Servicios de Hotelería",
+   "EMTP-S_HOTEL(23).pdf",
+   "1iiOq7o9qIBrrMtU8DSGU50oWnOk5G9B4",
+   "PLANILLA EMTP-S_HOTEL(23).pdf",
+   "1VbfN3q1nF7gPtDsfGdxfIo_tuHAA8KSn"
+  ],
+  "2022-49": [
+   "TP-HOT",
+   2022,
+   49,
+   "Servicios de Hotelería",
+   "EMTP-S_HOTEL(22).pdf",
+   "1odGhnikc9WJsd03JlX6_p-lSr80GvX8P",
+   "EMTP-S_HOTEL(22)_claves.pdf",
+   "1Dqp2VgGfgvboLz4OVGjvKXaDDBPOivGH"
+  ],
+  "2021-49": [
+   "TP-HOT",
+   2021,
+   49,
+   "Servicios de Hotelería",
+   "EMTP-S_HOTEL(21).pdf",
+   "1aQOkkQ_UbtrgPrV3DWwUbK1hIn8WQcp0",
+   "EMTP-S_HOTEL(21).pdf",
+   "17bV6abgn9pGJwB9GhUFEFJpWDl5_K0g7"
+  ],
+  "2024-49": [
+   "TP-HOT",
+   2024,
+   49,
+   "Servicios de Hotelería",
+   "EMTP-S_HOTEL(24).pdf",
+   "1xu7IXOD6ZvPdsR5haj3YysopY7wC-uW_",
+   "EMTP-S_HOTEL(24).xlsx",
+   "109KEe3evX0fMBec976c6wBKlozOANJYs"
+  ],
+  "2023-42": [
+   "TP-TUR",
+   2023,
+   42,
+   "Servicios de Turismo",
+   "EMTP-S_TURISM(23).pdf",
+   "1cc9q17aUg5Gtzia50d04OruqdtrVnkV0",
+   "PLANILLAEMTP-S_TURISM(23) .pdf",
+   "1dd_xBeezBIO3fsFhyc6bdFp7DEiiyhDF"
+  ],
+  "2022-42": [
+   "TP-TUR",
+   2022,
+   42,
+   "Servicios de Turismo",
+   "EMTP-S_TURISM(22).pdf",
+   "1i1QetbHYlmdiraoI7NDgUftN6clDIiWK",
+   "EMTP-S_TURISM(22)_claves.pdf",
+   "1gH4F5fDbNmOt2Ikq1W5jeTcLfN8bYX_t"
+  ],
+  "2021-42": [
+   "TP-TUR",
+   2021,
+   42,
+   "Servicios de Turismo",
+   "EMTP-S_TURISM(21).pdf",
+   "10H2IVFsyO56VVBsA_scp7Q4yDylcI9gu",
+   "EMTP-S_TURISM(21).pdf",
+   "1wbxwY10DNXkIk1Lj-2DNmUpfjFQgHf09"
+  ],
+  "2024-42": [
+   "TP-TUR",
+   2024,
+   42,
+   "Servicios de Turismo",
+   "EMTP-S_TURISM(24).pdf",
+   "1us0U0hJbs-lXNgtuoH6v99JcklcZ2Fu4",
+   "EMTP-S_TURISM(24).xlsx",
+   "1ZnJAhis09_Lj1asie9e0qDvjjwlKk2mr"
+  ],
+  "2022-37": [
+   "TP-TEL",
+   2022,
+   37,
+   "Telecomunicaciones",
+   "EMTP-TELECOM(22).pdf",
+   "1AXx1Kd5m_jRYcocSKl48vNxvtUk9h44R",
+   "EMTP-TELECOM(22)_claves.pdf",
+   "1scHgfyJUf7OEdm-LacwGFi5L2rfev8Z-"
+  ],
+  "2021-37": [
+   "TP-TEL",
+   2021,
+   37,
+   "Telecomunicaciones",
+   "EMTP-TELECOM(21).pdf",
+   "1l0W7y9GkwUavlsYZpDgvFXbCSG4q6wtm",
+   "EMTP-TELECOM(21).pdf",
+   "1_F10tD87ZPPOPQlf4TlDMnxVmsdbQ5qc"
+  ],
+  "2024-37": [
+   "TP-TEL",
+   2024,
+   37,
+   "Telecomunicaciones",
+   "EMTP-TELECOM(24).pdf",
+   "1Mi-gpa1ebFn6i-LtnPwLOO31coixdn9g",
+   "EMTP-TELECOM(24).xlsx",
+   "1zqifPhiQyIIK0IfRulR8C9x2r3I-Oo8q"
+  ],
+  "2021-58": [
+   "TP-NAV",
+   2021,
+   58,
+   "Tripulante de Naves Mercantes",
+   "EMTP-TRIP_NAV(21).pdf",
+   "1y1R1HwvFchMxkdBTopv-DF-tH7tLHyIG",
+   "EMTP-TRIP_ NAV(21).pdf",
+   "1hj3B-elGcYZAAhpsRuDVFQ-CA4Em6Q_n"
+  ],
+  "2023-54": [
+   "TP-VES",
+   2023,
+   54,
+   "Vestuario y Confección Textil",
+   "EMTP-VEST_TEXT(23).pdf",
+   "1McVB4fMs_NpwRdvK5PSh8QwqzB7vzi4J",
+   "Planilla EMTP-VEST_TEXT(23).pdf",
+   "1ulXu3sXbaiR7cVyTLjjzjfd9uMKLG5qE"
+  ],
+  "2022-54": [
+   "TP-VES",
+   2022,
+   54,
+   "Vestuario y Confección Textil",
+   "EMTP-VEST_TEXT(22).pdf",
+   "1XCqVL7tpTSNYPD27hlNPNSQqXNM3NZ21",
+   "EMTP-VEST_TEXT(22)_claves.pdf",
+   "1-0V_PnK6XBYbprK9L9nQEn03aYI14QqT"
+  ],
+  "2021-54": [
+   "TP-VES",
+   2021,
+   54,
+   "Vestuario y Confección Textil",
+   "EMTP-VEST_TEXT(21).pdf",
+   "1H2xKa6uDpCdcUeBSKvEfAeNWhhal80CW",
+   "EMTP-VEST_TEXT(21).pdf",
+   "1Yr6lYUBoy-ngWBfSZjj2SpSiPpYhPBbj"
+  ],
+  "2024-54": [
+   "TP-VES",
+   2024,
+   54,
+   "Vestuario y Confección Textil",
+   "EMTP-VEST_TEXT(24).pdf",
+   "1k0LYnntbvSLs2tISVj0vqG5lP1gD_zfW",
+   "EMTP-VEST_TEXT(24).xlsx",
+   "12MlO64TNirz0w03iI_WX79aprGDwycfC"
+  ],
+  "2023-2": [
+   "EPJA-ING",
+   2023,
+   2,
+   "Inglés · Media",
+   "EA-EAEMI(23).pdf",
+   "1jgoMR5qOEPOcTnAo1M1SKaYubVUPDKRC",
+   null,
+   null
+  ]
+ }
+}
