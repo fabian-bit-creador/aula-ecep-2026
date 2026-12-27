@@ -61,7 +61,8 @@ Object.assign(archive, {
   "paper": "1UBJYrcNPFHfzbE2aZJlX3DJijeeTPZ0_",
   "key": "1oUg73vpBcdaqzlFRHxz7rKHlNYkUTpx4",
   "name": "SC-M(22).pdf",
-  "answers": null
+  "answers": null,
+  "review": "La pauta indica 2023 y el cuadernillo está catalogado en 2022."
  },
  "2021-66": {
   "paper": "1U19rtkFwU0J8l1WZW3Wt0707Ok30Scj0",
@@ -466,7 +467,8 @@ Object.assign(archive, {
   "paper": "1dTKwOSvUfYto-Eu9AKIu0joduLAeU49n",
   "key": "12ncfS1_2vDubryAZPMo_OcrM75ecmOeA",
   "name": "EM-AM(22).pdf",
-  "answers": null
+  "answers": null,
+  "review": "La pauta indica 2023 y el cuadernillo está catalogado en 2022."
  },
  "2021-22": {
   "paper": "1DhR82dEcWo0ssCpQalwzTnkObz-B5E2a",
@@ -574,7 +576,8 @@ Object.assign(archive, {
   "paper": "1P_i1ZCcGoD6iE_x6t-DsE8y8pFAvabG6",
   "key": "1pRcXP9pba8mPQ0TrafEIdeNi3hNFMZdn",
   "name": "EE-DEFINT(21).pdf",
-  "answers": "DCCCCBBBACAAACCCACBACDCCCADADADDCBADCCCDBDD"
+  "answers": null,
+  "review": "La pauta indica 2020 y el cuadernillo está catalogado en 2021."
  },
  "2023-82": {
   "paper": "1ZyI1Wh837JQR33EObyAcQAcoks4hLHc7",
@@ -592,7 +595,8 @@ Object.assign(archive, {
   "paper": "1LmKbo5BzrhQHalW3WQZixVPLmJUE-v0-",
   "key": "1Uvj8Pa4HuHn_GXHQguUq82irP7FILpW1",
   "name": "EE-DEFAUD(21).pdf",
-  "answers": "DACCCCBBBDAACACAACBCBCCCCBCCABAAADBCDDABADADCBCACDADABCCCCDD"
+  "answers": null,
+  "review": "La pauta indica 2020 y el cuadernillo está catalogado en 2021."
  },
  "2024-82": {
   "paper": "12TQcCcermNZfG9A4zSJCiI4ikO5KpBgv",
@@ -617,7 +621,8 @@ Object.assign(archive, {
   "paper": "1VzvELmebzxQN4KwnhbZE134nO60SHiKP",
   "key": "1FM9mU1B6Nkpj5JPjOC5ieD9FPeVhHms3",
   "name": "EE-DEFVIS(21).pdf",
-  "answers": null
+  "answers": null,
+  "review": "La pauta indica 2020 y el cuadernillo está catalogado en 2021."
  },
  "2024-81": {
   "paper": "1iKNxJXDem8w9NEse-il6QiWiR30pzrkE",
@@ -642,7 +647,8 @@ Object.assign(archive, {
   "paper": "1xbgiUps6FZ8Pye7r4b7TyQx5-Z5jnYS8",
   "key": "1CpZjrb8CSEjgeKiRtWHaeyQ59O6d9xKM",
   "name": "EE-DISMULT(21).pdf",
-  "answers": "DACCCCBBBDAACACAACAABCCCCCCCDBDCADBBBACDBAADDDBACBCADDACDDDC"
+  "answers": null,
+  "review": "La pauta indica 2020 y el cuadernillo está catalogado en 2021."
  },
  "2024-171": {
   "paper": "1Nxl5NTqoBlMTLgxlsAQ3UX90HBaufkl8",
@@ -674,13 +680,15 @@ Object.assign(archive, {
   "paper": "1eym4HkrgmSIJFmSrejgzYZp8SyQ416fp",
   "key": "1i99-tq_W-Ro5kfYNB0lh6yBGct0kvtgj",
   "name": "EE-TEL(21).pdf",
-  "answers": "DACCCCBBBDAACACAACCADDBBCBBBDBDCAABCDBDACDCCDDBBCBCBABBADBCB"
+  "answers": null,
+  "review": "La pauta indica 2020 y el cuadernillo está catalogado en 2021."
  },
  "2021-9": {
   "paper": "1gH794cmVEIv2QybJ4u0aq_Vp9O7-Jm4Q",
   "key": "1nbve8yXzd4Xh8j82g0ZIHGl9yQEgkLbo",
   "name": "EE-DEA(21).pdf",
-  "answers": "DACCCCBBBDAACACAACACCADDCDAAACCABCCDDCBACCCCDADBCCCCDDCAACDB"
+  "answers": null,
+  "review": "La pauta indica 2020 y el cuadernillo está catalogado en 2021."
  },
  "2024-9": {
   "paper": "1I1VzxjVr4yBxCDM-HUsYYiUICexa21LM",
@@ -705,7 +713,8 @@ Object.assign(archive, {
   "paper": "1L9wuOWbEBc0PRWjQXWJXuQDeJxjDQUm9",
   "key": "19AakWDp-ta1h9H62t7Rrl0GTk9_uL06d",
   "name": "EE-DEFTEA(21).pdf",
-  "answers": "DACCCCBBBDAACACAACABCBAAACDBBDAABCADDCBCACDBDACABDDDBDDDABBC"
+  "answers": null,
+  "review": "La pauta indica 2020 y el cuadernillo está catalogado en 2021."
  },
  "2024-84": {
   "paper": "1OdLM1XgfVYu7fbI9EjJ5WhmqX6LdrPOB",
@@ -887,13 +896,14 @@ Object.assign(archive, {
   "paper": "1BlpOyniwKUZXiJ7mmv_h4NZku97kzE0r",
   "key": "1ZMCw4JdI1TWUuoj-DVmbbHUS_vyHH2Mc",
   "name": "EA-EAEML(23).pdf",
-  "answers": null
+  "answers": "BDDACCDACCCCCABDDBABCDCDADDBDDBBACBADABDBACDCC"
  },
  "2022-3": {
   "paper": "1Cnjo8AmKyG1Cn4z_-vqvVegzAlSGLefV",
   "key": "1ZYIWsb5ysFtOtTe2j_gqxJaRRjUJiy-J",
   "name": "EA-EAEML(22).pdf",
-  "answers": null
+  "answers": null,
+  "review": "La pauta indica 2023 y el cuadernillo está catalogado en 2022."
  },
  "2021-3": {
   "paper": "1BvDZpv_EPnHDhH7TxpKEK-FZoeqbLHyj",
@@ -1454,7 +1464,7 @@ Object.assign(archive, {
   "paper": "1ZY2XYyUMkaTxvOGzyYCd7J4YXR_xc__K",
   "key": "1j7ZYNPqItxvS_WWry5ClyY5qvoq2VBBb",
   "name": "EMTP-MEC_AERONA(21).pdf",
-  "answers": null
+  "answers": "BCADADACBCDADABBBD"
  },
  "2024-34": {
   "paper": "1ULPYRPbwDOJF0CMoaeg508_rebCAteHt",
@@ -1663,7 +1673,7 @@ Object.assign(archive, {
   "paper": "1y1R1HwvFchMxkdBTopv-DF-tH7tLHyIG",
   "key": "1hj3B-elGcYZAAhpsRuDVFQ-CA4Em6Q_n",
   "name": "EMTP-TRIP_NAV(21).pdf",
-  "answers": null
+  "answers": "CACDADACBCDADABBBD"
  },
  "2023-54": {
   "paper": "1McVB4fMs_NpwRdvK5PSh8QwqzB7vzi4J",
@@ -1694,6 +1704,7 @@ Object.assign(archive, {
   "name": "EA-EAEMI(23).pdf",
   "paper": "1jgoMR5qOEPOcTnAo1M1SKaYubVUPDKRC",
   "key": null,
-  "answers": null
+  "answers": null,
+  "review": "No se encontró una pauta verificable para esta forma."
  }
 })

@@ -1036,13 +1036,15 @@ const archive = {
   "paper": "1ZjS0i7RvzOIDl-27NSRx6ziTsuVikCRf",
   "key": "1wt9mM967Fps_OE0RgWr27QP9iY92tjft",
   "name": "2.EA-EAEMI(19).pdf",
-  "answers": null
+  "answers": null,
+  "review": "La pauta repite el número 2 donde se esperaría el 13."
  },
  "2019-3": {
   "paper": "1zNbynHlFTua5lZQEnj3Sw3CiQkGt64Qm",
   "key": "1vTHygB6hjafSMkSxlAyx0CWM5_wMFYLE",
   "name": "3.EA-EAEML(19).pdf",
-  "answers": null
+  "answers": null,
+  "review": "La pauta repite el número 3 donde se esperaría el 11."
  },
  "2019-4": {
   "paper": "1ubKPEN4ACMplHZxCMn_rGGxeoUpK_Mz9",
@@ -1732,7 +1734,8 @@ const archive = {
   "paper": "1EklvjTexc0YCbsaN5jliJ-apOmmiHCNw",
   "key": "12uVDCq3mIiywrkVm2Lb2SmZpZGSlJH5w",
   "name": "37.EMTP-TELECOM(20).pdf",
-  "answers": null
+  "answers": null,
+  "review": "La pauta repite el número 37 donde se esperaría el 51."
  },
  "2020-38": {
   "paper": "14HLRrrFDdSoD7PuPdwZvy82EznP73SU7",

@@ -7,10 +7,10 @@ const read=path=>readFileSync(new URL("../"+path,import.meta.url),"utf8")
 const index=JSON.parse(read("public/temarios/index.json"))
 const scriptNames=[...read("public/index.html").matchAll(/<script src="\/(.+?)"><\/script>/g)].map(m=>m[1])
 
-function answers(body){
+function answers(body,count=35){
  const rows=/^\d+,\d+,/m.test(body)?[...body.matchAll(/^\d+,(\d+),(?:Cerrada,)?[ \t\u00a0]*([A-D])(?=[,\s]|$)/gm)]:[...body.trim().replace(/,+$/,'').matchAll(/(?<!\d)(\d{1,2})\s*([ABCD])(?=\s|\d|$)/g)]
  rows.sort((a,b)=>+a[1]-b[1])
- if(rows.length<35||rows.length>60||!rows.every((m,i)=>+m[1]===i+1))return null
+ if(rows.length<count||rows.length>60||!rows.every((m,i)=>+m[1]===i+1))return null
  return rows.map(r=>r[2]).join('')
 }
 
@@ -39,8 +39,8 @@ test("Temarios y cuadernillos de estudio",()=>{
  for(const year of [2021,2022,2023,2024]){
   const raw=JSON.parse(read("fuentes/claves/"+year+".json"))
   for(const [ref,body] of Object.entries(raw)){
-   const seq=answers(body)
-   const hold=['2022-22','2022-66'].includes(ref)
+   const seq=answers(ref==='2023-3'?read('fuentes/claves/2023-3-lectura.txt'):body,['2021-58','2021-59'].includes(ref)?18:35)
+   const hold=[...body.matchAll(/\((\d\d)\)/g)].some(m=>m[1]!==ref.slice(2,4))
    assert.equal(forms[ref].answers,hold?null:seq,ref)
   }
  }
@@ -58,9 +58,15 @@ assert(index.length===91,'temarios')
 assert(Object.keys(archive).length===602,'archivo')
 let total=0
 for(const [ref,f] of Object.entries(archive)){
- if(f.answers){assert(/^[ABCD]{42,60}$/.test(f.answers),ref);total+=f.answers.length}
+ if(f.answers){
+  assert(/^[ABCD]+$/.test(f.answers),ref)
+  assert(['2021-58','2021-59'].includes(ref)?f.answers.length===18:f.answers.length>=42&&f.answers.length<=60,ref)
+  total+=f.answers.length
+ }else assert(f.review?.length>10,ref)
  assert(f.paper&&(f.key||ref==="2023-2"),ref)
 }
+assert(total===33423,'total de claves '+total)
+assert(Object.values(archive).filter(f=>f.answers).length===588,'formas con pauta')
 for(const [i,q] of bank.entries()){
  assert(q.opts.length===4&&'ABCD'.includes(q.key),q.id)
  assert(q.topic&&q.exp&&q.hint&&q.raw.every(x=>typeof x==='string'),q.id)

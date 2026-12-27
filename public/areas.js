@@ -117,7 +117,7 @@ async function courseResources(code){
 function paperRow(ref){
  const f=archive[ref],s=data.sheets?.[ref]
  return `<article class="card paperRow"><div><b>${ref.slice(0,4)} · ${esc(f.name.replace(/\.pdf$/i,''))}</b><div class="docs">${officialLink(f.paper,'Cuadernillo')}${f.key?officialLink(f.key,f.xlsx?'Pauta Excel':'Pauta'):''}</div>
- <small>${s?sheetStatus(ref):f.answers?f.answers.length+' preguntas':f.key?'Revisa la pauta original. Corrección automática pendiente de verificación.':'Solo cuadernillo. Pauta pendiente de verificación.'}</small></div>
+ <small>${s?sheetStatus(ref):f.answers?f.answers.length+' preguntas':'Consulta manual. '+esc(f.review)}</small></div>
  ${f.answers?btn(s?.closed?'Resultados':s?'Continuar':'Responder',"openSheet('"+ref+"')",'outline'):''}</article>`
 }
 async function resourceScreen(i){
