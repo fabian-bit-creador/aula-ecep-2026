@@ -1,0 +1,812 @@
+[
+  {
+    "id": "educacion_basica_artes_visuales",
+    "name": "Artes Visuales",
+    "level": "Básica",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/186a407d-df19-4c5b-91f9-5ea66d146af6/educacion_basica_artes_visuales",
+    "codes": [
+      68
+    ]
+  },
+  {
+    "id": "educacion_basica_ciencias_naturales",
+    "name": "Ciencias Naturales",
+    "level": "Básica",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/151a4b83-44d9-45b6-bc9f-7a21262b3a59/educacion_basica_ciencias_naturales",
+    "codes": [
+      65
+    ]
+  },
+  {
+    "id": "educacion_basica_educacion_fisica",
+    "name": "Educación Física",
+    "level": "Básica",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/a7e1a535-caa7-43d0-949d-5ebe1c92cc16/educacion_basica_educacion_fisica",
+    "codes": [
+      64
+    ]
+  },
+  {
+    "id": "educacion_basica_frances",
+    "name": "Francés",
+    "level": "Básica",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/5cdfe9bf-e433-4f7f-b023-58aea7b526c9/educacion_basica_frances",
+    "codes": []
+  },
+  {
+    "id": "educacion_basica_historia_y_geografia",
+    "name": "Historia y Geografía",
+    "level": "Básica",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/c49c5a49-8bb6-44d7-a3b9-390ceb5f6592/educacion_basica_historia_y_geografia",
+    "codes": [
+      71
+    ]
+  },
+  {
+    "id": "educacion_basica_ingles",
+    "name": "Inglés",
+    "level": "Básica",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/edd74073-df63-47c1-81d9-9b86358e7af2/educacion_basica_ingles",
+    "codes": [
+      72
+    ]
+  },
+  {
+    "id": "educacion_basica_lenguaje_y_comunicacion",
+    "name": "Lenguaje y Comunicación",
+    "level": "Básica",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/3aadcdd4-87b0-422b-bd18-f783774f3cff/educacion_basica_lenguaje_y_comunicacion",
+    "codes": [
+      63
+    ]
+  },
+  {
+    "id": "educacion_basica_matematica",
+    "name": "Matemática",
+    "level": "Básica",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/7894b2d7-a9b3-4c0a-8f4c-b8503198731a/educacion_basica_matematica",
+    "codes": [
+      66
+    ]
+  },
+  {
+    "id": "educacion_basica_musica",
+    "name": "Música",
+    "level": "Básica",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/46b6e357-37a9-4f1b-9de7-355c1b02c7c6/educacion_basica_musica",
+    "codes": [
+      69
+    ]
+  },
+  {
+    "id": "educacion_basica_religion_catolica",
+    "name": "Religión Católica",
+    "level": "Básica",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/11a4daf5-f59d-457f-8f4e-0a83c6e15012/educacion_basica_religion_catolica",
+    "codes": [
+      67
+    ]
+  },
+  {
+    "id": "educacion_basica_religion_evangelica",
+    "name": "Religión Evangélica",
+    "level": "Básica",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/f08162cc-2d2f-476d-9cec-0152f939ee58/educacion_basica_religion_evangelica",
+    "codes": [
+      70
+    ]
+  },
+  {
+    "id": "educacion_basica_tecnologia",
+    "name": "Tecnología",
+    "level": "Básica",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/8df86c39-224e-4b2a-a2d3-cd43bfbdf200/educacion_basica_tecnologia",
+    "codes": [
+      62
+    ]
+  },
+  {
+    "id": "educacion_general_basica_generalista",
+    "name": "Generalista",
+    "level": "Básica",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/0c2010cc-7082-4662-82f5-4ad10ca3756e/educacion_general_basica_generalista",
+    "codes": [
+      61
+    ]
+  },
+  {
+    "id": "educacion_media_artes_visuales",
+    "name": "Artes Visuales",
+    "level": "Media",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/12aacfa7-8e13-488f-9a5c-d9bdc0224d48/educacion_media_artes_visuales",
+    "codes": [
+      19
+    ]
+  },
+  {
+    "id": "educacion_media_biologia",
+    "name": "Biología",
+    "level": "Media",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/1324a95f-7014-405f-ac44-ec5ff6b0f272/educacion_media_biologia",
+    "codes": [
+      16
+    ]
+  },
+  {
+    "id": "educacion_media_ciencias_para_la_ciudadania",
+    "name": "Ciencias para la Ciudadanía",
+    "level": "Media",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/abd593e9-2e55-43dc-9b6d-88dcdb9cc9ec/educacion_media_ciencias_para_la_ciudadania",
+    "codes": []
+  },
+  {
+    "id": "educacion_media_educacion_ciudadana",
+    "name": "Educación Ciudadana",
+    "level": "Media",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/f4ad108d-0f93-49d6-b0e1-c0f34cd8a1e3/educacion_media_educacion_ciudadana",
+    "codes": []
+  },
+  {
+    "id": "educacion_media_educacion_fisica",
+    "name": "Educación Física",
+    "level": "Media",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/615b0c04-7ec1-4b7d-b44b-9e6eeff842af/educacion_media_educacion_fisica",
+    "codes": [
+      18
+    ]
+  },
+  {
+    "id": "educacion_media_filosofia",
+    "name": "Filosofía",
+    "level": "Media",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/28ad7192-ccfc-4603-9e50-ed58fa6f000d/educacion_media_filosofia",
+    "codes": [
+      21
+    ]
+  },
+  {
+    "id": "educacion_media_fisica",
+    "name": "Física",
+    "level": "Media",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/7fdd530a-8753-44d4-b9ef-4a10cd989576/educacion_media_fisica",
+    "codes": [
+      20
+    ]
+  },
+  {
+    "id": "educacion_media_frances",
+    "name": "Francés",
+    "level": "Media",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/b58d5582-cb85-415a-8c6a-0366f7ee2320/educacion_media_frances",
+    "codes": []
+  },
+  {
+    "id": "educacion_media_historia_y_geografia",
+    "name": "Historia y Geografía",
+    "level": "Media",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/cf46333a-b9d6-45b1-bf03-f533f85cd80d/educacion_media_historia_y_geografia",
+    "codes": [
+      17
+    ]
+  },
+  {
+    "id": "educacion_media_ingles",
+    "name": "Inglés",
+    "level": "Media",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/45c98c50-65f9-4c5c-a115-e383acc424b9/educacion_media_ingles",
+    "codes": [
+      13
+    ]
+  },
+  {
+    "id": "educacion_media_lengua_y_literatura",
+    "name": "Lengua y Literatura",
+    "level": "Media",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/f6da3fd1-b955-45de-8dac-95d092aa660f/educacion_media_lengua_y_literatura",
+    "codes": [
+      11
+    ]
+  },
+  {
+    "id": "educacion_media_matematica",
+    "name": "Matemática",
+    "level": "Media",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/8fb95e03-44ab-46bd-94b0-9d1b125e623f/educacion_media_matematica",
+    "codes": [
+      12
+    ]
+  },
+  {
+    "id": "educacion_media_musica",
+    "name": "Música",
+    "level": "Media",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/3a873160-4655-4d3d-b439-24f2c8cf5b88/educacion_media_musica",
+    "codes": [
+      22
+    ]
+  },
+  {
+    "id": "educacion_media_quimica",
+    "name": "Química",
+    "level": "Media",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/3e609d5b-3bd1-4338-851b-e8cb64772035/educacion_media_quimica",
+    "codes": [
+      14
+    ]
+  },
+  {
+    "id": "educacion_media_religion_catolica",
+    "name": "Religión Católica",
+    "level": "Media",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/722b7fa5-3850-4ea9-a0d6-b3609ab5c3f1/educacion_media_religion_catolica",
+    "codes": [
+      15
+    ]
+  },
+  {
+    "id": "educacion_media_religion_evangelica",
+    "name": "Religión Evangélica",
+    "level": "Media",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/b64fc922-49e4-4e3c-a06f-05982688b926/educacion_media_religion_evangelica",
+    "codes": [
+      24
+    ]
+  },
+  {
+    "id": "ensenanza_media_tecnologia",
+    "name": "Tecnología",
+    "level": "Media",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/96cefaa0-da19-4087-bf52-4f4549295bb5/ensenanza_media_tecnologia",
+    "codes": [
+      23
+    ]
+  },
+  {
+    "id": "emtp_acuicultura",
+    "name": "Acuicultura",
+    "level": "Técnico-profesional",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/6fc4e871-20f4-47f1-b0f3-dcf369ed8780/emtp_acuicultura",
+    "codes": [
+      52
+    ]
+  },
+  {
+    "id": "emtp_administracion_logistica",
+    "name": "Administración · Logística",
+    "level": "Técnico-profesional",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/d1c19d27-8103-4fed-b705-c381a512ee58/emtp_administracion_logistica",
+    "codes": [
+      88,
+      27
+    ]
+  },
+  {
+    "id": "emtp_administracion_rrhh",
+    "name": "Administración · Recursos Humanos",
+    "level": "Técnico-profesional",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/eee5b8a3-f463-48ec-b20e-15e8dfbf8d92/emtp_administracion_rrhh",
+    "codes": [
+      89,
+      27
+    ]
+  },
+  {
+    "id": "emtp_agropecuaria_agricultura",
+    "name": "Agropecuaria · Agricultura",
+    "level": "Técnico-profesional",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/96100b94-c68f-4860-9268-a72c2c0e044b/emtp_agropecuaria_agricultura",
+    "codes": [
+      74,
+      41
+    ]
+  },
+  {
+    "id": "emtp_agropecuaria_pecuaria",
+    "name": "Agropecuaria · Pecuaria",
+    "level": "Técnico-profesional",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/945a5ed9-40cf-4c67-9224-4dde1544bd42/emtp_agropecuaria_pecuaria",
+    "codes": [
+      75,
+      41
+    ]
+  },
+  {
+    "id": "emtp_agropecuaria_vitivinicola",
+    "name": "Agropecuaria · Vitivinícola",
+    "level": "Técnico-profesional",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/5f22d321-eed0-41c9-a12d-8278605d206c/emtp_agropecuaria_vitivinicola",
+    "codes": [
+      76,
+      41
+    ]
+  },
+  {
+    "id": "emtp_asistencia_en_geologia",
+    "name": "Asistencia en Geología",
+    "level": "Técnico-profesional",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/722f6574-eaef-4622-bb7a-4feb91757653/emtp_asistencia_en_geologia",
+    "codes": [
+      39
+    ]
+  },
+  {
+    "id": "emtp_atencion_de_enfermeria",
+    "name": "Atención de Enfermería",
+    "level": "Técnico-profesional",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/1f36188f-02f5-4230-885b-65250f13c017/emtp_atencion_de_enfermeria",
+    "codes": [
+      31
+    ]
+  },
+  {
+    "id": "emtp_atencion_de_parvulos",
+    "name": "Atención de Párvulos",
+    "level": "Técnico-profesional",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/ac36e793-46cf-4c10-bbb8-90f73b3d4a83/emtp_atencion_de_parvulos",
+    "codes": [
+      29
+    ]
+  },
+  {
+    "id": "emtp_conectividad_y_redes",
+    "name": "Conectividad y Redes",
+    "level": "Técnico-profesional",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/31ec5070-3752-4fc7-92ee-c7babb4eda5f/emtp_conectividad_y_redes",
+    "codes": [
+      51
+    ]
+  },
+  {
+    "id": "emtp_construccion",
+    "name": "Construcción",
+    "level": "Técnico-profesional",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/ca3bf97e-d609-444d-9238-e4c7f242a45b/emtp_construccion",
+    "codes": [
+      45,
+      77
+    ]
+  },
+  {
+    "id": "emtp_construcciones_metalicas",
+    "name": "Construcciones Metálicas",
+    "level": "Técnico-profesional",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/e5a4539a-dc45-4ddc-978b-89c0dfcfb983/emtp_construcciones_metalicas",
+    "codes": [
+      36
+    ]
+  },
+  {
+    "id": "emtp_contabilidad",
+    "name": "Contabilidad",
+    "level": "Técnico-profesional",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/79f19a77-babb-4592-a1f0-6994b3f17a67/emtp_contabilidad",
+    "codes": [
+      26
+    ]
+  },
+  {
+    "id": "emtp_dibujo_tecnico",
+    "name": "Dibujo Técnico",
+    "level": "Técnico-profesional",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/5d8f847d-8b58-45ff-8004-bc384d15b163/emtp_dibujo_tecnico",
+    "codes": [
+      47
+    ]
+  },
+  {
+    "id": "emtp_elaboracion_industrial_de_alimentos",
+    "name": "Elaboración Industrial de Alimentos",
+    "level": "Técnico-profesional",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/8c55bb9f-9138-42e2-832a-004969b4c703/emtp_elaboracion_industrial_de_alimentos",
+    "codes": [
+      53
+    ]
+  },
+  {
+    "id": "emtp_electricidad",
+    "name": "Electricidad",
+    "level": "Técnico-profesional",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/1e74dfc5-328d-438b-bfea-6e8372fa89f7/emtp_electricidad",
+    "codes": [
+      35
+    ]
+  },
+  {
+    "id": "emtp_electronica",
+    "name": "Electrónica",
+    "level": "Técnico-profesional",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/ccecba08-24ae-4e75-a86e-b032b705edfb/emtp_electronica",
+    "codes": [
+      40
+    ]
+  },
+  {
+    "id": "emtp_explotacion_minera",
+    "name": "Explotación Minera",
+    "level": "Técnico-profesional",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/5c7c6c87-df66-47d0-a734-853514ae8b47/emtp_explotacion_minera",
+    "codes": [
+      46
+    ]
+  },
+  {
+    "id": "emtp_forestal",
+    "name": "Forestal",
+    "level": "Técnico-profesional",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/78751521-71fe-4edb-b50a-751d39f49740/emtp_forestal",
+    "codes": [
+      57
+    ]
+  },
+  {
+    "id": "emtp_gastronomia",
+    "name": "Gastronomía",
+    "level": "Técnico-profesional",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/f5d1e4e0-0f65-4faf-be14-e772705dec3c/emtp_gastronomia",
+    "codes": [
+      33
+    ]
+  },
+  {
+    "id": "emtp_grafica",
+    "name": "Gráfica",
+    "level": "Técnico-profesional",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/a81b57b9-528d-46e1-a398-0123e7b21703/emtp_grafica",
+    "codes": [
+      43
+    ]
+  },
+  {
+    "id": "emtp_instalaciones_sanitarias",
+    "name": "Instalaciones Sanitarias",
+    "level": "Técnico-profesional",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/bd93cecb-87cd-4b0a-9f86-e3b706bca0d8/emtp_instalaciones_sanitarias",
+    "codes": [
+      56
+    ]
+  },
+  {
+    "id": "emtp_mecanica_automotriz",
+    "name": "Mecánica Automotriz",
+    "level": "Técnico-profesional",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/bc173145-30bf-4188-bede-b68c0abf514a/emtp_mecanica_automotriz",
+    "codes": [
+      30
+    ]
+  },
+  {
+    "id": "emtp_mecanica_de_aeronaves",
+    "name": "Mecánica de Aeronaves",
+    "level": "Técnico-profesional",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/4f162d3b-f8e0-43ce-b468-be3c536b3c81/emtp_mecanica_de_aeronaves",
+    "codes": [
+      59
+    ]
+  },
+  {
+    "id": "emtp_mecanica_industrial",
+    "name": "Mecánica Industrial",
+    "level": "Técnico-profesional",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/25fa60ec-49e4-4910-9d39-acf4c16eefd6/emtp_mecanica_industrial",
+    "codes": [
+      34,
+      90,
+      91,
+      92
+    ]
+  },
+  {
+    "id": "emtp_metalurgia_extractiva",
+    "name": "Metalurgia Extractiva",
+    "level": "Técnico-profesional",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/0f7bdf42-faf3-4d4d-a389-0013c1113e25/emtp_metalurgia_extractiva",
+    "codes": [
+      38
+    ]
+  },
+  {
+    "id": "emtp_montaje_industrial",
+    "name": "Montaje Industrial",
+    "level": "Técnico-profesional",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/9f5f682a-75ac-4f5f-ae52-aff9a4bea1fd/emtp_montaje_industrial",
+    "codes": [
+      44
+    ]
+  },
+  {
+    "id": "emtp_muebles_y_terminaciones_en_madera",
+    "name": "Muebles y Terminaciones en Madera",
+    "level": "Técnico-profesional",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/9c2fc340-a383-480a-89a4-df082154b41d/emtp_muebles_y_terminaciones_en_madera",
+    "codes": [
+      55
+    ]
+  },
+  {
+    "id": "emtp_operaciones_portuarias",
+    "name": "Operaciones Portuarias",
+    "level": "Técnico-profesional",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/e7d82237-4170-4350-bb2c-76507a787c29/emtp_operaciones_portuarias",
+    "codes": [
+      32
+    ]
+  },
+  {
+    "id": "emtp_pesqueria",
+    "name": "Pesquería",
+    "level": "Técnico-profesional",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/7db4d924-0a31-45f7-a82d-9b36f31cfa6e/emtp_pesqueria",
+    "codes": []
+  },
+  {
+    "id": "emtp_programacion",
+    "name": "Programación",
+    "level": "Técnico-profesional",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/b8bd0189-0572-4c11-90d4-55189567a937/emtp_programacion",
+    "codes": [
+      50
+    ]
+  },
+  {
+    "id": "emtp_quimica_industrial",
+    "name": "Química Industrial",
+    "level": "Técnico-profesional",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/cb232a6e-f23a-4485-bbfb-9ee7686bf4a7/emtp_quimica_industrial",
+    "codes": [
+      28
+    ]
+  },
+  {
+    "id": "emtp_refrigeracion_y_climatizacion",
+    "name": "Refrigeración y Climatización",
+    "level": "Técnico-profesional",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/bddbae8c-6f13-42c4-a0cb-e13f6e106a95/emtp_refrigeracion_y_climatizacion",
+    "codes": [
+      48
+    ]
+  },
+  {
+    "id": "emtp_servicios_de_turismo",
+    "name": "Servicios de Turismo",
+    "level": "Técnico-profesional",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/c172df2b-3fa3-4430-87cd-3085f0bd7e9c/emtp_servicios_de_turismo",
+    "codes": [
+      42
+    ]
+  },
+  {
+    "id": "emtp_servicios_hoteleria",
+    "name": "Servicios de Hotelería",
+    "level": "Técnico-profesional",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/70676c2a-2e44-43a5-9c05-4fba4ac4ccf9/emtp_servicios_hoteleria",
+    "codes": [
+      49
+    ]
+  },
+  {
+    "id": "emtp_telecomunicaciones",
+    "name": "Telecomunicaciones",
+    "level": "Técnico-profesional",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/9b7f4f7a-0b3d-4114-abba-a7aea8c312e5/emtp_telecomunicaciones",
+    "codes": [
+      37
+    ]
+  },
+  {
+    "id": "emtp_tripulante_naves_mercantes",
+    "name": "Tripulante de Naves Mercantes",
+    "level": "Técnico-profesional",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/accff7c7-dfba-4d56-b5dd-ed17fae75948/emtp_tripulante_naves_mercantes",
+    "codes": [
+      58
+    ]
+  },
+  {
+    "id": "emtp_vestuario_y_confeccion_textil",
+    "name": "Vestuario y Confección Textil",
+    "level": "Técnico-profesional",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/35652c88-2c49-4272-9620-bad241f277f4/emtp_vestuario_y_confeccion_textil",
+    "codes": [
+      54
+    ]
+  },
+  {
+    "id": "educacion_especial_dificultades_especificas_del_aprendizaje",
+    "name": "Dificultades específicas del aprendizaje",
+    "level": "Especial",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/b98ba0b2-1f6b-4e27-acf2-68e76f83bc83/educacion_especial_dificultades_especificas_del_aprendizaje",
+    "codes": [
+      9
+    ]
+  },
+  {
+    "id": "educacion_especial_discapacidad_auditiva",
+    "name": "Discapacidad auditiva",
+    "level": "Especial",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/368b8a44-b147-45b3-947e-f61d77f87e27/educacion_especial_discapacidad_auditiva",
+    "codes": [
+      82
+    ]
+  },
+  {
+    "id": "educacion_especial_discapacidad_intelectual",
+    "name": "Discapacidad intelectual",
+    "level": "Especial",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/25e05eb6-6851-42ef-87af-2d0a6d7951fa/educacion_especial_discapacidad_intelectual",
+    "codes": [
+      80
+    ]
+  },
+  {
+    "id": "educacion_especial_discapacidad_multiple",
+    "name": "Discapacidad múltiple",
+    "level": "Especial",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/574a284e-1bc9-4296-9efc-8add864732fa/educacion_especial_discapacidad_multiple",
+    "codes": []
+  },
+  {
+    "id": "educacion_especial_discapacidad_visual",
+    "name": "Discapacidad visual",
+    "level": "Especial",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/75c3c365-3783-4f82-8ec2-0e8f64ea22ef/educacion_especial_discapacidad_visual",
+    "codes": [
+      81
+    ]
+  },
+  {
+    "id": "educacion_especial_trastorno_del_lenguaje",
+    "name": "Trastorno del lenguaje",
+    "level": "Especial",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/bc041ebc-f0ee-49e6-b6d2-19d27634516b/educacion_especial_trastorno_del_lenguaje",
+    "codes": [
+      10,
+      79
+    ]
+  },
+  {
+    "id": "educacion_especial_trastorno_espectro_autista",
+    "name": "Trastorno del espectro autista",
+    "level": "Especial",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/66e39296-5f41-463b-960b-9a452d048295/educacion_especial_trastorno_espectro_autista",
+    "codes": [
+      84
+    ]
+  },
+  {
+    "id": "educacion_parvularia",
+    "name": "Educación Parvularia",
+    "level": "Parvularia",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/59cdd7b6-f3b0-4ee5-8469-dc6a52886bd2/educacion_parvularia",
+    "codes": [
+      60,
+      99
+    ]
+  },
+  {
+    "id": "epja_ciencias_naturales_biologia_educacion_media",
+    "name": "Biología · Media",
+    "level": "EPJA",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/62545a87-635c-44ae-baf6-b1757424ced1/epja_ciencias_naturales_biologia_educacion_media",
+    "codes": [
+      85
+    ]
+  },
+  {
+    "id": "epja_ciencias_naturales_educacion_basica",
+    "name": "Ciencias Naturales · Básica",
+    "level": "EPJA",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/dc0fc7ec-71e1-49ef-8885-1118b212655d/epja_ciencias_naturales_educacion_basica",
+    "codes": [
+      7
+    ]
+  },
+  {
+    "id": "epja_ciencias_naturales_fisica_educacion_media",
+    "name": "Física · Media",
+    "level": "EPJA",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/f65512f9-9e53-47d8-b8e6-e0a0f070f7da/epja_ciencias_naturales_fisica_educacion_media",
+    "codes": [
+      86
+    ]
+  },
+  {
+    "id": "epja_ciencias_naturales_quimica_educacion_media",
+    "name": "Química · Media",
+    "level": "EPJA",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/6a9ab05a-9272-453a-ac92-6bbbd1ab5fec/epja_ciencias_naturales_quimica_educacion_media",
+    "codes": [
+      87
+    ]
+  },
+  {
+    "id": "epja_historia_geografia_y_ciencias_sociales_educacion_basica",
+    "name": "Historia, Geografía y Ciencias Sociales · Básica",
+    "level": "EPJA",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/1b2751f7-0e59-4b75-8b89-92b92e8413c4/epja_historia_geografia_y_ciencias_sociales_educacion_basica",
+    "codes": [
+      6
+    ]
+  },
+  {
+    "id": "epja_historia_geografia_y_ciencias_sociales_educacion_media",
+    "name": "Historia, Geografía y Ciencias Sociales · Media",
+    "level": "EPJA",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/e234a7f2-0c12-4dc7-a0ba-b9596162f76e/epja_historia_geografia_y_ciencias_sociales_educacion_media",
+    "codes": [
+      5
+    ]
+  },
+  {
+    "id": "epja_ingles_educacion_media",
+    "name": "Inglés · Media",
+    "level": "EPJA",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/16e8231a-50d8-4e09-862a-cb657617c2b4/epja_ingles_educacion_media",
+    "codes": [
+      2
+    ]
+  },
+  {
+    "id": "epja_lengua_y_literatura_educacion_media",
+    "name": "Lengua y Literatura · Media",
+    "level": "EPJA",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/607dc13c-5687-4e57-b25d-ddeba72782cb/epja_lengua_y_literatura_educacion_media",
+    "codes": [
+      3
+    ]
+  },
+  {
+    "id": "epja_lenguaje_y_comunicacion_educacion_basica",
+    "name": "Lenguaje y Comunicación · Básica",
+    "level": "EPJA",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/5234e3e2-7cc7-41ad-aa67-844ddb851741/epja_lenguaje_y_comunicacion_educacion_basica",
+    "codes": [
+      4
+    ]
+  },
+  {
+    "id": "epja_matematica_educacion_basica",
+    "name": "Matemática · Básica",
+    "level": "EPJA",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/67cda57a-ceb9-437d-8578-7637f90683bc/epja_matematica_educacion_basica",
+    "codes": [
+      8
+    ]
+  },
+  {
+    "id": "epja_matematica_educacion_media",
+    "name": "Matemática · Media",
+    "level": "EPJA",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/ca2f6085-2fb9-4229-885e-1a07a9ae3797/epja_matematica_educacion_media",
+    "codes": [
+      1
+    ]
+  },
+  {
+    "id": "educacion_basica_lengua_indigena_aymara",
+    "name": "Lengua indígena · Aymara",
+    "level": "Básica",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/b9d476cf-d4c0-4129-863c-3f4eb8d1b70d/educacion_basica_lengua_indigena_aymara",
+    "codes": []
+  },
+  {
+    "id": "educacion_basica_lengua_indigena_mapuzungun",
+    "name": "Lengua indígena · Mapuzungun",
+    "level": "Básica",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/64d95094-c622-4609-8766-78961f25b765/educacion_basica_lengua_indigena_mapuzungun",
+    "codes": []
+  },
+  {
+    "id": "educacion_basica_lengua_indigena_quechua",
+    "name": "Lengua indígena · Quechua",
+    "level": "Básica",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/310b4acb-0f0a-43e6-8542-bed4a2a569d3/educacion_basica_lengua_indigena_quechua",
+    "codes": []
+  },
+  {
+    "id": "educacion_basica_lengua_indigena_rapa_nui",
+    "name": "Lengua indígena · Rapa Nui",
+    "level": "Básica",
+    "url": "https://www.evaluacionconocimientos.cl/coleccion/4f13324f-82fd-4544-9cfe-4b1c67a221eb/educacion_basica_lengua_indigena_rapa_nui",
+    "codes": []
+  }
+]
