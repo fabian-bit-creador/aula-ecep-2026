@@ -4,17 +4,19 @@ Esta aplicación personal prepara la ECEP de Chile. El usuario quiere comparar o
 
 ## Qué está disponible
 
-Lee el [recorrido de estudio](README.md) y el [inventario por año](fuentes/README.md). Hay 91 temarios locales, 602 cuadernillos enlazados, 588 hojas corregibles y 14 de consulta manual. El banco tiene 506 preguntas explicadas en seis áreas: 408 históricas, adaptadas o de práctica y 98 propias de Matemática de Educación Básica. Son 200 con pasos numerados. Las respuestas de las hojas se comparan con la pauta al entregar. Solo se muestra una explicación si coincide el año, el área, el número y la letra de una pregunta trabajada.
+Lee el [recorrido de estudio](README.md) y el [inventario por año](fuentes/README.md). Hay 91 temarios locales, 602 cuadernillos enlazados, 588 hojas corregibles y 14 de consulta manual. El banco tiene 566 preguntas explicadas en seis áreas: 468 históricas, adaptadas o de práctica y 98 propias de Matemática de Educación Básica. Son 260 con pasos numerados. Las respuestas de las hojas se comparan con la pauta al entregar. Solo se muestra una explicación si coincide el año, el área, el número y la letra de una pregunta trabajada.
 
 - `public/temarios/index.json` asocia los textos de 2026 y sus enlaces a códigos históricos. El primer código identifica la práctica guiada cuando existe. Los restantes relacionan formas compartidas o antiguas.
 - `public/archivo.js` y `public/recientes.js` contienen los documentos y secuencias A–D. `fuentes/` guarda índices y extracciones. Para descargar los PDF de un caso ejecuta `node scripts/descargar.mjs emtp_administracion_rrhh 2022`.
 - `public/bank.js` conserva 360 posiciones originales de Recursos Humanos. `public/formatos.js` aplica mejoras por identificador a 74 casos. `public/seleccion.js` añade 48 adaptaciones de 2020 en Contabilidad, Logística, Matemática y Física.
 - `public/matematica-basica.js` tiene 98 preguntas propias, dos por indicador del temario 2026. `public/guia-matematica.js` y `public/taller-matematica.js` son su guía y su taller. `public/dibujo.js` dibuja rectas, planos, figuras y barras en SVG, y da formato a fracciones y exponentes.
+- `public/matematica-oficial.js` tiene las 60 preguntas de la forma 2024 del código 66, con `anio:2024`, `ref` y el indicador del temario. El enunciado y la clave son oficiales; las figuras y la explicación son propias.
+- Cada asignatura tiene un color. Los valores están al inicio de `public/style.css`, en `[data-area]`, y `pintaArea()` los aplica. Usa las variables `--blue`, `--fuerte`, `--claro`, `--pale`, `--borde` y `--rgb`, nunca un azul fijo. Evita el rojo y el verde, que indican error y acierto. `subjects` guarda además el ícono, de qué trata cada área y la descripción de sus dominios.
 - `public/areas.js` controla el catálogo, los dominios, la práctica de tablas y el material de referencia. `public/app.js` maneja el banco, las sesiones y la retroalimentación. `public/hojas.js` gestiona respuestas, entrega e historial. La presentación móvil está en `public/areas.css`.
 - `public/plan.js` contiene el mapa de indicadores, el plan semanal y el repaso espaciado. `public/bienvenida.js` tiene la primera visita, el buscador de pruebas y las tarjetas de resultados nacionales. Sus estilos están en `public/plan.css`.
 - `scripts/generar-mapas.mjs` crea `public/temarios/mapas/*.json` y `public/cursos.js` desde los textos de los temarios. No edites esos archivos a mano. Vuelve a ejecutar el script si cambia un temario.
 - `public/informe.js` transcribe el Informe Nacional de Resultados ECEP 2025. Cada fila de `subdominios` lleva el nombre del informe, el porcentaje y el número del subdominio en el temario 2026. Si no hay equivalencia clara, el número se omite.
-- `public/guia.js` y `public/taller.js` tienen el motor de la guía y del taller, y el contenido de Recursos Humanos. Las demás áreas se registran por código en `GUIAS` y `TALLERES`. El solucionario PDF es de Recursos Humanos. El taller guarda su avance en el dispositivo.
+- `public/guia.js` y `public/taller.js` tienen el motor de la guía y del taller, y el contenido de Recursos Humanos. Las demás áreas se registran por código en `GUIAS` y `TALLERES`. `guia()` abre el índice y `guia('3.1')` abre un tema. `tema` indica por apartado su dominio, una descripción y las posiciones del banco (`p`) que se resuelven dentro de la guía. Esas respuestas se registran con `anotar`, igual que una práctica. El solucionario PDF es de Recursos Humanos. El taller guarda su avance en el dispositivo.
 
 ## Cómo preparar una pregunta
 
@@ -22,16 +24,17 @@ Lee el [recorrido de estudio](README.md) y el [inventario por año](fuentes/READ
 2. Para corregir una presentación del banco original, añade una entrada en `layouts` por el identificador exacto. Usa `blocks` para intercalar párrafos y tablas. Cada matriz empieza con encabezados y todas las filas tienen el mismo tamaño. Usa `choices` para cuatro tablas A–D, una por alternativa. Conserva texto legible en `raw` y `opts` para que funcione la búsqueda.
 3. Incluye una pista que ayude a elegir el procedimiento. En `steps` identifica la base, sustituye los datos, calcula y comprueba unidades y redondeos. En `why` indica el error concreto de cada distractor cuando sea identificable. Contrasta el razonamiento de forma independiente con la clave. Usa `caution` para supuestos dudosos y explica la reserva.
 4. Añade nuevas adaptaciones **al final** de `public/seleccion.js`. Sigue el formato de los ejemplos existentes. El campo `ref` es el número de la pregunta y `subject` identifica el área. Puede repetirse un número entre áreas. Para otra especialidad añade el código a `subjects` y `priority`, con los dominios correctos. Revisa que haya ejercicios para cada botón.
-5. Las adaptaciones con `subject` actualmente suponen el año 2020. Para incluir otros años generaliza primero `paperFor`, `paperCard`, `originOptions`, las etiquetas de origen y las pruebas. Evita atribuir una creación propia a una prueba histórica.
+5. Las adaptaciones con `subject` suponen el año 2020, salvo que tengan `anio`. Para incluir otra forma usa `anio` y revisa `originOptions` y las pruebas. Evita atribuir una creación propia a una prueba histórica.
 
 ## Cómo completar una asignatura
 
-Matemática de Educación Básica (código 66) es el modelo. Requiere cuatro partes.
+Matemática de Educación Básica (código 66) es el modelo. Requiere cinco partes.
 
 1. **Preguntas propias.** Crea un archivo con la función `P` de `public/matematica-basica.js`, dos preguntas por indicador, y cárgalo en `public/index.html` después de los bancos existentes. Usa `src:'propia'` y el campo `ind` con la clave del mapa, por ejemplo `'3.1-4'`. No lleva `ref` ni año, así que nunca se presenta como oficial. Parte del indicador y no de un cuadernillo. Escribe `{3|4}` para una fracción y `10^{−2}` para una potencia. Las figuras de `Dibujo` llevan una descripción que no revele la respuesta.
 2. **Guía.** Registra `GUIAS[código]` con un apartado por subdominio. Si cuentas preguntas por tema, aclara que la clasificación es propia y revisa que dos años no traigan el mismo cuadernillo.
-3. **Taller.** Si hay cálculo, registra `TALLERES[código]`. Cada generador devuelve `intro`, `data`, `ask`, `ans`, `u`, `tol` y `steps`, y el último paso contiene el resultado.
-4. **Área.** Añade el código a `subjects` y a `priority`. Con `exam` se define la cantidad de preguntas por subdominio del simulacro.
+3. **Preguntas oficiales.** Transcribe la última forma liberada como en `public/matematica-oficial.js`, con el indicador de cada pregunta. Compara la cadena de claves con `archive` y cada figura con el PDF. Si la clave es discutible, conserva la letra oficial, usa `caution` y explica la reserva.
+4. **Taller.** Si hay cálculo, registra `TALLERES[código]`. Cada generador devuelve `intro`, `data`, `ask`, `ans`, `u`, `tol` y `steps`, y el último paso contiene el resultado.
+5. **Área.** Añade el código a `subjects` y a `priority`, con su color, ícono y descripciones. Con `exam` se define la cantidad de preguntas por subdominio del simulacro.
 
 Resuelve cada pregunta otra vez con un cálculo separado, sin mirar la solución escrita. Comprueba además los cursos en las Bases Curriculares. Indica al usuario qué conviene que revise un docente de la especialidad.
 

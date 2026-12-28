@@ -18,7 +18,7 @@ if(typeof window!=='undefined'){
  function tema(n,titulo,cuerpo){
   const nat=nacional(ID)[n],gens=Object.entries(TALLERES[66]).filter(([,g])=>g.s===n)
   return card(n,titulo,+n[0],`<p class="gDato">${nat?`Logro promedio del país en 2025: ${decimal(nat)} %. `:''}Preguntas en la forma 2024: ${temas.find(t=>t[0]===n).at(-1)}.</p>${cuerpo}`,
-   `<div class="gActs">${btn(ic('zap',16)+'Practicar '+n,`practiceTopic(66,'${n}')`,'primary')}${gens.map(([k,g])=>btn(ic('calculator',16)+g.t,`tallerGo('${k}')`,'outline')).join('')}</div>`)
+   `<p>Hay ${topicIds(66,n).length} preguntas de este tema, entre oficiales y propias.${gens.length?' En el taller cada ejercicio trae datos nuevos.':''}</p><div class="gActs">${btn(ic('zap',16)+'Practicar '+Math.min(12,topicIds(66,n).length)+' preguntas',`practiceTopic(66,'${n}')`,'primary')}${gens.map(([k,g])=>btn(ic('calculator',16)+g.t,`tallerGo('${k}')`,'outline')).join('')}</div>`)
  }
 
  function peso(){
@@ -144,9 +144,12 @@ if(typeof window!=='undefined'){
   puntos([['Compara verbos.','Si el objetivo dice comprender, la tarea debe pedir explicar o representar, no recordar.'],['Evaluación formativa:','sirve para ajustar la enseñanza mientras se aprende. Lleve o no nota, lo que importa es el uso que se le da.'],['Desconfía de «¿quién tiene dudas?».','No entrega evidencia de todo el curso.']]))
  }
  const iconos={'1.1':'calculator','1.2':'chart-pie','1.3':'layers','2.1':'variable','2.2':'settings-2','2.3':'chart-no-axes-column','3.1':'triangle','3.2':'grid-3x3','3.3':'refresh-ccw','4.1':'chart-no-axes-column','4.2':'network','5.1':'presentation','5.2':'brain','5.3':'clipboard-list'}
+ const de={'1.1':'Múltiplos, enteros en la recta y problemas con fracciones','1.2':'Directa, inversa, descuentos, IVA y comparaciones','1.3':'Propiedades de las potencias y notación científica','2.1':'De una secuencia o una frase a una expresión','2.2':'Plantear y resolver, con fracciones y desigualdades','2.3':'Variables, dominio y lectura de rectas','3.1':'Ángulos, diagonales, ejes de simetría y circunferencia','3.2':'Fórmulas, figuras compuestas y cambios de tamaño','3.3':'Traslaciones, reflexiones, rotaciones y simetría central','4.1':'Gráficos, media, mediana, rango, población y muestra','4.2':'Regla de Laplace, frecuencia relativa y conteo','5.1':'Qué actividad, representación o recurso conviene','5.2':'Conocimientos previos y origen de los errores','5.3':'Indicadores, instrumentos y tareas que muestran el logro'}
  GUIAS[66]={temas,anios,
   sections:[['peso','Qué priorizar','target'],['repetidos','Qué se repite','grid-3x3'],...temas.map(([n,t])=>[n,n+' '+t,iconos[n]])],
   render:{peso,repetidos,...secciones},
-  intro:'Un apartado por cada subdominio del temario 2026, con esquemas, errores frecuentes y práctica. Toca un tema para ir directo.',
+  previos:{peso:'Los temas que más costaron en el país y cuánto pesan',repetidos:'Cuántas preguntas trajo cada tema por año'},
+  // Todas las preguntas de la forma 2024, clasificadas por subdominio.
+  tema:Object.fromEntries(temas.map(([n])=>[n,{d:+n[0],de:de[n],p:bank.map((q,i)=>i).filter(i=>bank[i].anio===2024&&bank[i].ind.startsWith(n+'-'))}])),
   note:'Material propio de Aula ECEP. No reemplaza el temario oficial ni las Bases Curriculares.'}
 }

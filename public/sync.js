@@ -71,6 +71,7 @@ function redraw(){
  else if(view==='resources')resourceScreen(activeResource)
  else if(view==='plan')planScreen()
  else if(view==='map')mapScreen()
+ else if(view==='guia')guia(guiaTema)
  else return
  window.scrollTo(0,y)
 }

@@ -39,8 +39,8 @@ try {
   await page.locator('.courses').waitFor()
   await fits('Inicio')
   await page.locator('.courses button').filter({hasText:'Matemática Media'}).click()
-  await page.locator('.intro h1').filter({hasText:'Matemática'}).waitFor()
-  await page.getByRole('button',{name:'Práctica rápida'}).click()
+  await page.locator('.portada h1').filter({hasText:'Matemática'}).waitFor()
+  await page.locator('.puertas button').nth(1).click()
   await page.locator('dialog .primary.wide').click()
   await page.locator('.option').first().click()
   await page.locator('.validate').click()
@@ -54,13 +54,25 @@ try {
    await page.locator('.validate').click()
    await fits('Retroalimentación '+i)
   }
-  // Matemática Básica: guía, taller, simulacro y las 98 preguntas propias.
+  // Matemática Básica: guía por temas, pregunta oficial, taller, simulacro y las 158 preguntas.
   await page.evaluate(()=>{data.s=null;useCourse(66)})
-  await page.getByRole('button',{name:'Iniciar simulacro'}).waitFor()
+  await page.locator('.puertas button').nth(3).filter({hasText:'Prueba oficial 2024'}).waitFor()
   await fits('Inicio de Matemática Básica')
-  await page.evaluate(()=>guia())
-  await page.locator('.gCard').nth(15).waitFor()
-  await fits('Guía de Matemática Básica')
+  await page.locator('.puertas button').first().click()
+  await page.locator('.temaFila').nth(13).waitFor()
+  await fits('Índice de la guía')
+  await page.locator('.temaFila').filter({hasText:'3.1 Figuras'}).click()
+  await page.locator('#pide details').waitFor()
+  await page.locator('#oficial .option').first().click()
+  await page.locator('#oficial .validate').click()
+  await page.locator('#oficial #feedback').waitFor()
+  assert.equal(await page.evaluate(()=>Object.keys(data.log).length>0),true)
+  await fits('Tema de la guía')
+  for(const code of [89,66]){
+   const temas=await page.evaluate(c=>{setCourse(c);return Object.keys(GUIAS[c].render)},code)
+   for(const k of temas){await page.evaluate(k=>guia(k),k);await fits('Guía '+k)}
+  }
+  await page.evaluate(()=>guia('3.2'))
   await page.getByRole('button',{name:'Rombo y teorema de Pitágoras'}).click()
   await page.locator('#tallerIn').fill('1')
   await page.locator('#tallerIn').press('Enter')

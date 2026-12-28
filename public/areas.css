@@ -1,14 +1,102 @@
 .courses,.docs,.shelfTools,.sheetTools,.paperRow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.courses{margin-bottom:24px;gap:7px}
-.courses button{border-radius:10px;padding:10px 14px;color:#42577c;background:white;border:1px solid var(--line);font-size:14px}
-.courses button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
-.courses .catalogLink{margin-left:auto;color:var(--blue)}
+.courses{margin-bottom:16px;gap:8px}
+.courses{align-items:stretch}
+.courses button{flex:1 1 0;min-width:0;border-radius:12px;padding:10px 12px;color:var(--fuerte);background:white;border:1.5px solid var(--borde);font-size:13.5px;justify-content:flex-start;text-align:left;line-height:1.25}
+.courses i{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--pale);color:var(--blue);flex:none}
+.courses button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}
+.courses button[aria-pressed=true] i{background:#ffffff2e;color:white}
 .courses button:hover,.areaTile:hover{border-color:var(--blue)}
+.courses .catalogLink{border-color:var(--line);color:#42577c}
+.courses .catalogLink i{background:#f3f6fb;color:var(--muted)}
+.areaTile[data-area]{border-left:5px solid var(--blue)}
+.areaTile small{display:flex;align-items:center;gap:7px}
+/* Portada de la asignatura */
+.portada{background:linear-gradient(118deg,var(--fuerte),var(--blue));border-radius:19px;padding:28px 28px 26px;margin-bottom:24px;color:white}
+.portadaTexto{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.15fr);gap:4px 16px;align-items:center}
+.portadaIcono{width:58px;height:58px;border-radius:16px;background:#ffffff24;display:grid;place-items:center}
+.portada small{color:#ffffffd9}
+.portada p{color:white;margin:0;font-size:15.5px;line-height:1.55}
+.puertas{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 0;padding:0}
+.puertas li{display:grid}
+.puertas button{background:white;color:var(--ink);border-radius:14px;padding:16px;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;text-align:left;align-content:start;align-items:center;justify-items:start}
+.puertas svg{color:var(--blue);justify-self:end}
+.puertas b{grid-column:1/-1;font-size:17px;letter-spacing:-.3px;margin-top:8px}
+.puertas small{grid-column:1/-1;color:var(--muted);line-height:1.4}
+.puertas button:hover{box-shadow:0 0 0 3px #ffffff66}
+.pasoN,.pasoTitulo b,.tresPasos b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--blue);color:white;font-size:13.5px;font-weight:700;flex:none}
+.domains .secthead p{margin:4px 0 0;font-size:13.5px}
+.cuota{font-size:12.5px;color:var(--muted);white-space:nowrap;font-weight:500}
+.cuota b{font-size:18px;color:var(--fuerte)}
+/* Guía por temas */
+.guiaVuelve{margin-bottom:14px}
+.sugerido{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 24px;margin-bottom:16px;background:var(--pale);border-color:var(--borde)}
+.sugerido p{margin:4px 0 0;font-size:14px;color:#374967}
+.sugerido button{flex:none}
+.previos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+.previos button{padding:14px 18px;justify-content:flex-start;text-align:left;gap:13px}
+.previos button>svg:first-child{color:var(--blue)}
+.previos span{flex:1;min-width:0}
+.previos button>svg:last-child,.temaFila>svg{color:#93a0b6}
+.guiaIndice{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;margin-bottom:20px}
+.guiaDom{display:flex;align-items:center;gap:13px;padding:18px 20px 12px}
+.guiaDom h2{font-size:18px}
+.gBarras{display:grid;gap:12px;margin:18px 0 26px}
+.gBarras>div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:3px 10px;align-items:baseline;font-size:14px}
+.gBarras i{grid-row:2;grid-column:1/-1;height:10px;border-radius:4px;background:#eef1f7}
+.gBarras i b{display:block;height:100%;border-radius:4px;background:var(--blue)}
+.gBarras small{color:var(--muted);min-width:82px;text-align:right}
+.desliza{display:block;color:var(--muted);margin:-4px 0 14px}
+.temaFila{display:flex;width:100%;text-align:left;gap:12px;padding:14px 20px;border-top:1px solid #eef1f7;justify-content:flex-start}
+.temaFila:hover{background:var(--pale)}
+.temaFila>span:first-child{flex:1;min-width:0}
+.temaFila b{font-size:15px;font-weight:640;letter-spacing:-.2px}
+.temaMeta{font-size:13px;color:var(--muted);text-align:right;white-space:nowrap}
+.temaMeta small{font-size:11.5px;line-height:1.3}
+.temaMeta.listo{color:var(--green)}
+.temaMeta svg{vertical-align:-3px;margin-right:4px}
+.guiaTema:not(.previo) .gHead{display:none}
+.guiaTema .gCard{padding-top:20px}
+.guiaTema .gCard>:first-child{margin-top:0}
+.tresPasos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.tresPasos button{background:white;border:1.5px solid var(--borde);border-radius:12px;padding:11px 12px;font-size:14px;color:var(--fuerte);justify-content:flex-start;text-align:left;gap:9px}
+.tresPasos button:hover{background:var(--pale)}
+.pasoTitulo{display:flex;align-items:center;gap:10px;margin:28px 0 12px;scroll-margin-top:14px}
+#pide details{margin:0;border:0;padding:0}
+#pide summary{color:var(--fuerte);padding:6px 0}
+.pideLista{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:12px}
+.pideLista li{background:white;border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+.pideLista p{margin:0 0 10px;font-size:14px;color:#374967}
+.oficialNav{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:12px}
+.oficialNav button:not(.flag){min-width:36px;height:36px;border-radius:9px;border:1.5px solid #dfe5f1;font-size:14px}
+.oficialNav .pass{background:#eafaf5;border-color:#5fc4ad;color:#075b4d}
+.oficialNav .fail{background:#fff1f1;border-color:#f5a4ae;color:#a93442}
+.oficialNav [aria-current]{outline:2px solid var(--blue);outline-offset:1px}
+.oficialNav .flag{margin-left:auto}
+.origen{margin-bottom:10px;font-weight:600;color:var(--fuerte)}
+.oficialActs{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:18px}
+.oficialActs p{display:flex;gap:8px;margin:0;font-size:14px}
+.oficialActs p svg{color:var(--green);margin-top:2px}
+#oficial .aGuia{display:none}
+.guiaNav{display:flex;justify-content:space-between;gap:12px;margin:26px 0 18px;height:auto}
+.guiaNav button{height:auto;text-align:left;padding:12px 16px;color:var(--blue)}
+.guiaNav button:last-child{text-align:right}
+/* Las figuras toman el color de la asignatura. */
+.fig [fill="#3157e7"],.gSvg [fill="#416aec"]{fill:var(--blue)}
+.fig [stroke="#3157e7"]{stroke:var(--blue)}
+.fig [fill="#edf2ff"]{fill:var(--pale)}
+.fig [fill="#aebbdc"]{fill:rgba(var(--rgb),.34)}
+@media(max-width:900px){
+ .courses{display:grid;grid-template-columns:repeat(4,1fr)}
+ .puertas{grid-template-columns:1fr 1fr}
+ .portadaTexto{grid-template-columns:auto 1fr}
+ .portadaTexto p{grid-column:1/-1;margin-top:10px}
+ .guiaIndice{grid-template-columns:1fr}
+}
 .c8{background:var(--pale);color:var(--blue)}
 .tableWrap{overflow-x:auto;max-width:100%;margin:18px 0;border:1px solid #d4def0;border-radius:12px;background:white;overscroll-behavior-inline:contain}
 .tableWrap table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px;line-height:1.45;text-align:left}
 .tableWrap th,.tableWrap td{padding:9px 13px;border-bottom:1px solid var(--line)}
-.tableWrap th{background:#e7eeff;color:#203c87;font-size:13px}
+.tableWrap th{background:var(--pale);color:var(--fuerte);font-size:13px}
 .tableWrap tr:last-child td{border:0}
 .tableWrap tr:nth-child(even){background:#f7f9fe}
 .tableWrap :is(td,th):not(:first-child){text-align:right}
@@ -37,7 +125,7 @@
 .shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}
 .shelf .areaTile{text-align:left;padding:18px;align-items:stretch;flex-direction:column;justify-content:start;gap:10px;overflow-wrap:anywhere}
 .areaTile b{font-size:17px}
-.areaTile small{font-size:12px;color:var(--blue)}
+.areaTile small{font-size:12px;color:var(--fuerte)}
 .areaTile span{margin-top:auto;font-size:13px;color:var(--muted);font-weight:500}
 .resources .intro{margin-top:20px}
 .resources .intro small{margin-bottom:5px}
@@ -61,12 +149,9 @@
 .paperGrid details{padding:0 8px}
 .answerSheet .wide{margin-top:14px}
 @media(max-width:820px){
- .courses .catalogLink{margin-left:0}
  .sheetLayout{grid-template-columns:100%;gap:14px}
  .sheetLayout iframe{height:42vh}
  .sheetLayout .paperGrid{max-height:35vh}
- .courses button{padding:9px 11px;font-size:13px}
- .courses{margin-bottom:18px}
  .tableWrap table{font-size:13px}
  .tableWrap :is(td,th){padding:8px;font-size:13px}
  .sheetLayout .answerSheet{padding:14px}
@@ -109,8 +194,8 @@ sup{font-size:.72em;line-height:0;vertical-align:.48em}
 .gT2{grid-template-columns:1fr 1.5fr}
 .gCard .figura{margin:12px 0 8px}
 .gPaso{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
-.gPaso>span{padding:8px 14px;border-radius:8px;font-size:13.5px;line-height:30px;font-weight:620;color:white;background:#3157e7}
-.gPaso>span:nth-child(2){background:#2443b4}.gPaso>span:nth-child(3){background:#1a2f7d}
+.gPaso>span{padding:8px 14px;border-radius:8px;font-size:13.5px;line-height:30px;font-weight:620;color:white;background:var(--blue)}
+.gPaso>span:nth-child(2){background:var(--fuerte)}.gPaso>span:nth-child(3){background:var(--ink)}
 .gPeso{display:grid;gap:2px;margin:14px 0 6px;font-size:13.5px;font-variant-numeric:tabular-nums}
 .gPeso>div{display:grid;grid-template-columns:minmax(150px,1.3fr) 1fr 1.2fr;gap:14px;align-items:center;min-height:30px;color:var(--ink);font-weight:550}
 .gPeso b{font-size:12px;color:var(--muted);font-weight:620}
@@ -138,4 +223,26 @@ sup{font-size:.72em;line-height:0;vertical-align:.48em}
  .gPila>span.gStrong{border-top:1px solid var(--line);padding-top:10px;padding-bottom:4px}
  .gPila>span.gStrong:first-of-type{border-top:0}
  .gPila>span[data-c]:before{content:attr(data-c) ': ';color:var(--muted);font-weight:620}
+}
+@media(max-width:560px){
+ .courses{gap:6px;margin-bottom:12px}
+ .courses button{flex-direction:column;justify-content:center;text-align:center;gap:5px;padding:8px 3px;font-size:11.5px;letter-spacing:-.2px}
+ .courses i{width:30px;height:30px}
+ .portada{padding:18px 16px;margin-bottom:16px;border-radius:16px}
+ .portadaIcono{width:46px;height:46px;border-radius:13px}
+ .portada h1{font-size:22px;letter-spacing:-.7px}
+ .portada small{font-size:12px}
+ .portada p{font-size:14px}
+ .puertas{gap:9px;margin-top:15px}
+ .puertas button{padding:12px}
+ .puertas b{font-size:15.5px;margin-top:5px}
+ .puertas small{font-size:12px}
+ .previos{grid-template-columns:1fr;gap:8px}
+ .sugerido{flex-direction:column;align-items:stretch;gap:13px;padding:17px}
+ .guiaDom{padding:15px 15px 10px}.temaFila{padding:13px 15px}
+ .guiaDom h2{font-size:16px}
+ .tresPasos button{flex-direction:column;align-items:flex-start;gap:6px;font-size:13px;padding:10px}
+ .pasoTitulo{font-size:17px;margin-top:24px}
+ .guiaNav button{padding:10px 12px;font-size:13px}
+ .oficialActs .primary{width:100%}
 }

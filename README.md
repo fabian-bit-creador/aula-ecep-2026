@@ -23,10 +23,11 @@ Preparación para la Evaluación de Conocimientos Específicos y Pedagógicos de
 
 Es la primera asignatura completa. Sirve de modelo para las siguientes.
 
+- **60 preguntas oficiales** de la forma 2024, con el enunciado, las alternativas y la clave del CPEIP. Las figuras se volvieron a dibujar. La pista, la solución y el análisis de cada alternativa son propios. Cinco se marcan como casos con reservas (P7, P8, P31, P49 y P52) y la explicación dice por qué. Las imágenes de la P51 solo se describen, con enlace al cuadernillo.
 - **98 preguntas propias**, dos por cada uno de los 49 indicadores del temario 2026. Cada una trae pista, solución paso a paso y el error que explica cada alternativa incorrecta. No son preguntas oficiales ni copias de un cuadernillo, y la página lo indica en cada una.
-- **Guía visual** con un apartado por subdominio, el logro nacional de 2025 y lo que más se repite en las formas liberadas de 2017 a 2024.
+- **Guía práctica** con 14 temas. Cada tema se abre en su propia pantalla y tiene tres pasos: leer lo esencial, resolver ahí mismo sus preguntas oficiales y seguir en la práctica o el taller. El índice muestra cuántas oficiales tienes bien por tema. También resume el logro nacional de 2025 y lo que más se repite entre 2017 y 2024.
 - **Taller** con 17 tipos de ejercicios de datos al azar, desde máximo común divisor hasta probabilidad.
-- **Simulacro** de 60 preguntas en 2 h 30 min, con la misma cantidad por subdominio que la forma de 2024.
+- **Prueba** de 60 preguntas en 2 h 30 min. Puedes rendir la oficial de 2024 completa o un simulacro propio con la misma cantidad por subdominio.
 - En **Mi plan** y en el **mapa**, cada indicador o subdominio abre su práctica y su apartado de la guía.
 
 Los resultados se comprobaron con un cálculo independiente. Antes de ofrecerla a otros docentes, conviene que la revise una persona especialista en Matemática.
@@ -35,7 +36,7 @@ Los resultados se comprobaron con un cálculo independiente. Antes de ofrecerla 
 
 El archivo enlaza 602 cuadernillos de 2017 a 2024. Hay 588 con corrección automática y 14 para consulta manual. Las 33.423 respuestas de las pautas son posiciones corregibles. Una pregunta puede repetirse entre años.
 
-El banco guiado contiene 506 preguntas explicadas. Recursos Humanos conserva 322 preguntas históricas y 38 de práctica. Matemática Básica tiene 98 propias. Logística, Contabilidad, Matemática Media y Física tienen 12 adaptaciones cada una de las formas de 2020. Las explicaciones son material de estudio propio. Los criterios y las cifras de las pruebas históricas pueden diferir de los actuales.
+El banco guiado contiene 566 preguntas explicadas. Recursos Humanos conserva 322 preguntas históricas y 38 de práctica. Matemática Básica tiene 60 oficiales de 2024 y 98 propias. Logística, Contabilidad, Matemática Media y Física tienen 12 adaptaciones cada una de las formas de 2020. Las explicaciones son material de estudio propio. Los criterios y las cifras de las pruebas históricas pueden diferir de los actuales.
 
 Recursos Humanos tiene además simulacros de 60 preguntas y un [solucionario en PDF](public/Solucionario-ECEP-2026.pdf) del banco original. Su taller genera 12 tipos de ejercicios sobre remuneraciones, finiquitos, impuesto único, seguro de cesantía, honorarios, IVA e importaciones. La UF, la UTM, los topes y las comisiones son datos del ejercicio. Los intentos del taller se guardan solo en el navegador.
 

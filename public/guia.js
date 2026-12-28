@@ -32,23 +32,22 @@ if(typeof window!=='undefined'){
  const key=(items)=>`<ul class="gKey">${items.map(x=>`<li>${x}</li>`).join('')}</ul>`
  const practice=(d,label)=>`<div class="gActs">${btn(ic('zap',16)+(label||'Practicar este dominio'),`configure(${d})`,'outline')}</div>`
  const tallerBtn=k=>btn(ic('calculator',16)+'Ejercitar en el taller',`tallerGo('${k}')`,'outline')
- const card=(id,title,d,body,foot='')=>`<section class="card gCard" id="g-${id}"><div class="gHead">${d?domBadge(d):`<span class="square c1">${ic('chart-pie',22)}</span>`}<div><h2>${title}</h2>${d?`<small>${/^\d/.test(id)?'Subdominio '+id:'Dominio '+d}</small>`:''}</div></div>${body}${foot}</section>`
+ // Los botones de práctica de cada apartado se guardan aparte y se muestran al final del tema.
+ let pie=''
+ const card=(id,title,d,body,foot='')=>{pie=foot;return `<section class="card gCard" id="g-${id}"><div class="gHead">${d?domBadge(d):`<span class="square c1">${ic('chart-pie',22)}</span>`}<div><h2>${title}</h2>${d?`<small>${/^\d/.test(id)?'Subdominio '+id:'Dominio '+d}</small>`:''}</div></div>${body}</section>`}
 
  // 1. Peso de los dominios: barra = preguntas esperadas en 2026; línea gris = mínimo y máximo de las formas liberadas
  function peso(){
-  const ds=[...G.domains].sort((a,b)=>b.proj-a.proj),left=230,sc=470/30,rowH=40,H=ds.length*rowH+30
-  const rows=ds.map((r,i)=>{const y=12+i*rowH,mn=Math.min(...r.c),mx=Math.max(...r.c)
-   return txt(left-12,y+18,r.d+'. '+r.n,{anchor:'end'})+box(left,y+4,r.proj*sc,20,r.d===4?pal[1]:'#c9d3e8',undefined,5)+
-    `<line x1="${left+mn*sc}" x2="${left+mx*sc}" y1="${y+31}" y2="${y+31}" stroke="#8a96ad" stroke-width="2"/>`+
-    txt(left+r.proj*sc+8,y+19,r.proj,{w:680})+txt(left+r.proj*sc+30,y+19,`(${mn} a ${mx})`,{fill:'#63718a',size:12})}).join('')
+  const ds=[...G.domains].sort((a,b)=>b.proj-a.proj),tope=Math.max(...ds.map(r=>r.proj))
+  const rows=ds.map(r=>`<div><span>${r.d}. ${r.n}</span><i><b style="width:${100*r.proj/tope}%"></b></i><strong>${r.proj}</strong><small>entre ${Math.min(...r.c)} y ${Math.max(...r.c)}</small></div>`).join('')
   const share=G.domains.filter(r=>[1,4,7].includes(r.d)),W=720,h2=210,x0=60,xs=(W-x0-30)/(G.years.length-1),ys=v=>h2-30-v*3.2
   const lines=share.map(r=>{const pts=r.c.map((v,i)=>[x0+i*xs,ys(100*v/G.released[i])])
    return `<polyline fill="none" stroke="${pal[r.d===4?1:r.d===7?7:2]}" stroke-width="3" points="${pts.map(p=>p.join(',')).join(' ')}"/>`+pts.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="4" fill="${pal[r.d===4?1:r.d===7?7:2]}"><title>${r.n} ${G.years[i]}: ${Math.round(100*r.c[i]/G.released[i])} %</title></circle>`).join('')+
     txt(x0+(G.years.length-1)*xs+8,pts.at(-1)[1]+4,'D'+r.d,{w:700,size:12,fill:pal[r.d===4?1:r.d===7?7:2]})}).join('')
   const grid=[0,10,20,30,40,50].map(v=>`<line x1="${x0}" x2="${W-30}" y1="${ys(v)}" y2="${ys(v)}" stroke="#eef1f7"/>`+txt(x0-8,ys(v)+4,v+' %',{anchor:'end',size:11,fill:'#63718a'})).join('')+G.years.map((y,i)=>txt(x0+i*xs,h2-8,y,{anchor:'middle',size:11,fill:'#63718a'})).join('')
   return card('peso','Remuneraciones y contratos serían unas 21 de las 60 preguntas',0,
-   `<p>Barras: preguntas esperadas por dominio en 2026. Línea gris: el mínimo y el máximo que tuvo cada dominio en las formas liberadas de 2017 a 2024. Es una estimación: el CPEIP no publica el reparto.</p>
-   <svg class="gSvg" viewBox="0 0 760 ${H}" role="img" aria-label="Preguntas esperadas por dominio en 2026">${rows}</svg>
+   `<p>Preguntas esperadas por dominio en 2026. Al lado, el mínimo y el máximo que tuvo cada uno en las formas liberadas de 2017 a 2024. Es una estimación: el CPEIP no publica el reparto.</p>
+   <div class="gBarras">${rows}</div>
    <h3 class="gSub">Desde 2022 cambió el equilibrio</h3><p>Porcentaje de cada forma liberada. RRHH bajó de la mitad a un tercio; la parte pedagógica y la contabilidad subieron.</p>
    <svg class="gSvg" viewBox="0 0 ${W} ${h2}" role="img" aria-label="Evolución del peso de los dominios 1, 4 y 7">${grid}${lines}</svg>`+
    key([`<i style="background:${pal[1]}"></i>D4 Gestión de RRHH`,`<i style="background:${pal[7]}"></i>D7 Currículum y enseñanza`,`<i style="background:${pal[2]}"></i>D1 Contabilidad y tributación`]))
@@ -195,18 +194,87 @@ if(typeof window!=='undefined'){
  }
  const render={peso,repetidos,liquidacion,cesantia,termino,plazos,contabilidad,comex,planificacion,empresa,seguridad,genericas,didactica}
  GUIA.render=render
- GUIA.intro='Gráficos y esquemas para repasar lo que más sale en la prueba. Toca un tema para ir directo.'
+ // Por tema: dominio, subdominios del temario, de qué trata y preguntas oficiales que se resuelven dentro de la guía (posiciones del banco).
+ GUIA.tema={
+  liquidacion:{d:4,n:['4.2'],de:'Qué haberes son imponibles y en qué orden se descuenta',p:[274,276,18,353,281]},
+  cesantia:{d:4,n:['4.2'],de:'Quién paga y cuánto, según el tipo de contrato',p:[280,325,330,21]},
+  termino:{d:4,n:['4.1'],de:'Causales, avisos e indemnizaciones',p:[279,322,199,357]},
+  plazos:{d:4,n:['4.1'],de:'Días y meses que se repiten en las preguntas',p:[81,272,326,11]},
+  contabilidad:{d:1,n:['1.1'],de:'Estados financieros, razones y resultados',p:[110,111,301,302]},
+  comex:{d:1,n:['1.2'],de:'Aranceles, IVA y documentos de una importación',p:[114,306,308,115]},
+  planificacion:{d:2,n:['2.1','2.2'],de:'Ruta crítica, carta Gantt y objetivos',p:[311,267,349,309]},
+  empresa:{d:3,n:['3.1'],de:'Tipos de sociedad y formas de organizar',p:[120,316,317,269]},
+  seguridad:{d:5,n:['5.1'],de:'Accidentes, comités y capacitación',p:[324,333,307,85]},
+  genericas:{d:6,n:['6.1','6.2','6.3'],de:'Residuos, energía y herramientas digitales',p:[282,100,159,257]},
+  didactica:{d:7,n:['7.1','7.2','7.3'],de:'Actividades, instrumentos y errores de estudiantes',p:[106,107,342,343]}}
  GUIA.note='Las cifras legales corresponden a diciembre de 2026 y son referencias de estudio. En la prueba manda siempre el dato del enunciado.'
+ GUIA.previos={peso:'Cuántas preguntas suele traer cada dominio',repetidos:'Los contenidos que vuelven cada año'}
  window.guiaPartes={card,key,tallerBtn}
- window.guia=function(id){
-  const G=GUIAS[area]
-  const chips=G.sections.map(([k,t,i])=>`<button class="gChip" onclick="guiaIr('${k}')">${ic(i,15)}${t}</button>`).join('')
-  page('guia',`<div class="spread intro"><div><div class="title"><h1>Guía de estudio</h1><span class="tag">Visual</span></div><p>${G.intro}</p></div>${data.s?btn(ic('arrow-left',18)+'Volver a mi práctica','quiz()','primary'):btn(ic('zap',18)+'Práctica rápida','configure(0)','primary')}</div>
-   <div class="gChips" role="navigation" aria-label="Temas de la guía">${chips}</div>${G.sections.map(([k])=>G.render[k]()).join('')}
-   <p class="tallerNote">${ic('info',16)} ${G.note}</p>`,4)
-  // En pantallas angostas los esquemas conservan un ancho legible y se desplazan horizontalmente.
-  main.querySelectorAll('.gSvg').forEach(s=>{const w=document.createElement('div');w.className='gScroll gSvgWrap';s.before(w);w.append(s)})
-  if(id)guiaIr(id)
+ // La guía abre en un índice y cada tema tiene su propia pantalla: leer, resolver preguntas oficiales y seguir practicando.
+ let hoja=null
+ window.guiaTema=''
+ const titulo=k=>GUIAS[area].sections.find(s=>s[0]===k)[1].replace(/^\d\.\d /,'')
+ const lista=k=>GUIAS[area].tema[k]?.p||[]
+ const resueltas=ids=>ids.filter(i=>data.log[i]?.last).length
+ const volver=()=>data.s?`<div class="guiaVuelve">${btn(ic('arrow-left',17)+'Volver a mi práctica','quiz()','outline')}</div>`:''
+ function sugerido(){
+  const g=GUIAS[area],faltan=Object.keys(g.tema).filter(k=>resueltas(lista(k))<lista(k).length)
+  if(!faltan.length)return ''
+  const nat=nacional(cursoDe(area)[0]),conDato=faltan.filter(k=>nat[k]).sort((a,b)=>nat[a]-nat[b])[0],k=conDato||faltan[0]
+  return `<section class="card sugerido"><div><h2>${conDato?'Parte por '+k+' '+titulo(k):'Sigue con '+titulo(k)}</h2><p>${conDato?`De los temas que te faltan, es el que menos logro tuvo en el país en 2025: ${decimal(nat[k])} %.`:'Es el primer tema que tienes con preguntas oficiales por acertar.'}</p></div>${btn('Abrir este tema',`guia('${k}')`,'primary')}</section>`
  }
- window.guiaIr=function(k){const el=document.getElementById('g-'+k);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+ function indice(){
+  const g=GUIAS[area],peso=subjects[area].peso
+  page('guia',`${volver()}<div class="intro"><h1>Guía de ${shortName(area)}</h1><p>Cada tema tiene tres pasos: lee lo esencial, resuelve preguntas oficiales ahí mismo y sigue practicando.</p></div>
+  ${sugerido()}
+  <div class="previos">${Object.entries(g.previos).map(([k,t])=>`<button class="card" onclick="guia('${k}')">${ic(g.sections.find(s=>s[0]===k)[2],21)}<span><b>${titulo(k)}</b><small>${t}</small></span>${ic('chevron-right',17)}</button>`).join('')}</div>
+  <div class="guiaIndice">${dom.slice(1).map((n,j)=>{const ks=Object.keys(g.tema).filter(k=>g.tema[k].d===j+1)
+   return ks.length?`<section class="card domains"><div class="guiaDom">${domBadge(j+1)}<div><h2>${n}</h2><small>${peso?(subjects[area].estimado?'Unas ':'')+peso[j]+' de 60 preguntas':''}</small></div></div>${ks.map(k=>{const ids=lista(k),ok=resueltas(ids)
+    return `<button class="temaFila" onclick="guia('${k}')"><span><b>${/^\d/.test(k)?k+' ':''}${titulo(k)}</b><small>${g.tema[k].de}</small></span><span class="temaMeta ${ok===ids.length?'listo':''}">${ok===ids.length?ic('circle-check',16):''}${ok} de ${ids.length}<small>oficiales bien</small></span>${ic('chevron-right',17)}</button>`}).join('')}</section>`:''}).join('')}</div>
+  <p class="tallerNote">${ic('info',16)} ${g.note}</p>`,4)
+ }
+ const origen=q=>{const m=q.id.match(/(20\d\d) · P(\d+)/);return 'Pregunta '+m[2]+' de la forma '+m[1]}
+ function oficial(){
+  const {ids,k,a,listo,pista}=hoja,i=ids[k],q=bank[i]
+  return `<div class="oficialNav" role="group" aria-label="Preguntas oficiales del tema">${ids.map((x,j)=>`<button class="${data.log[x]?data.log[x].last?'pass':'fail':''}" ${j===k?'aria-current="true"':''} aria-label="Pregunta ${j+1} de ${ids.length}" onclick="oficialVer(${j})">${j+1}</button>`).join('')}${saveButton(i)}</div>
+  <small class="origen">${origen(q)}${q.caution?'. Caso con reservas':''}</small>${stem(q)}
+  ${listo?options(i,a,true)+response(i,a):`<div class="opts">${q.opts.map((x,j)=>`<div class="opt ${a===j?'picked':''}"><button class="option" aria-pressed="${a===j}" onclick="oficialElige(${j})"><span class="letter">${letters[j]}</span><span>${optionBody(q,j)}</span></button></div>`).join('')}</div>${pista?`<div class="hint">${mate(q.hint)}</div>`:''}`}
+  <div class="oficialActs">${listo?(k+1<ids.length?btn('Siguiente pregunta oficial '+ic('arrow-right',17),`oficialVer(${k+1})`,'primary'):`<p>${ic('circle-check',18)} Terminaste las preguntas oficiales de este tema. Sigue con el paso 3.</p>`)+btn(ic('rotate-ccw',16)+'Intentar otra vez',`oficialVer(${k})`,'plain'):btn(ic('check',17)+'Comprobar','oficialRevisa()','primary validate')+btn(ic('lightbulb',17)+(pista?'Ocultar pista':'Ver pista'),'oficialPista()','plain')}</div>`
+ }
+ window.pintaOficial=function(){const c=$('#oficial');if(!c||!hoja)return;c.innerHTML=oficial();if(!hoja.listo&&hoja.a==null)$('#oficial .validate').disabled=true}
+ window.oficialVer=function(k){hoja={ids:hoja.ids,k,a:null,listo:false,pista:false};pintaOficial();$('#paso2').scrollIntoView({behavior:'smooth',block:'start'})}
+ window.oficialElige=function(j){hoja.a=j;pintaOficial()}
+ window.oficialPista=function(){hoja.pista=!hoja.pista;pintaOficial()}
+ window.oficialRevisa=function(){
+  if(hoja.a==null||hoja.listo)return
+  hoja.listo=true;anotar(hoja.ids[hoja.k],hoja.a);save();pintaOficial()
+  const f=$('#feedback');if(f){f.focus({preventScroll:true});f.scrollIntoView({behavior:'smooth',block:'nearest'})}
+ }
+ // Los indicadores del temario se cargan aparte y se pueden marcar sin salir del tema.
+ async function indicadores(k){
+  const id=cursoDe(area)[0],code=area,ns=GUIAS[area].tema[k].n||[k]
+  try{await loadMap(id)}catch{return}
+  const caja=$('#pide')
+  if(view!=='guia'||area!==code||guiaTema!==k||!caja)return
+  const ls=indicators(id).filter(x=>ns.includes(x.n))
+  if(ls.length)caja.innerHTML=`<details><summary>Qué pide el temario 2026 en ${ns.join(', ').replace(/, ([^,]*)$/,' y $1')}: ${plural(ls.length,'indicador','indicadores')}</summary><ul class="pideLista">${ls.map(x=>`<li><p>${esc(x.text)}</p>${levelButtons(id,x)}</li>`).join('')}</ul></details>`
+ }
+ window.guia=function(id=''){
+  const G=GUIAS[area],ks=Object.keys(G.tema)
+  guiaTema=G.render[id]?id:''
+  if(!guiaTema)return indice()
+  const t=G.tema[id],cuerpo=G.render[id](),acciones=pie,ids=lista(id),pos=ks.indexOf(id),ant=ks[pos-1],sig=ks[pos+1]
+  if(t&&hoja?.ids!==ids)hoja={ids,k:Math.max(0,ids.findIndex(i=>!data.log[i]?.last)),a:null,listo:false,pista:false}
+  page('guia',`<div class="narrow guiaTema ${t?'':'previo'}">${volver()}${btn(ic('arrow-left',16)+'Todos los temas','guia()','textlink')}
+  <div class="intro"><h1>${/^\d/.test(id)?id+' ':''}${titulo(id)}</h1><p>${t?t.de+'.':G.previos[id]+'.'}</p></div>
+  ${t?`<div class="tresPasos"><button onclick="guiaPaso(1)"><b>1</b>Lee lo esencial</button><button onclick="guiaPaso(2)"><b>2</b>Resuelve ${ids.length} oficiales</button><button onclick="guiaPaso(3)"><b>3</b>Practica más</button></div><div id="pide"></div><h2 class="pasoTitulo" id="paso1"><b>1</b>Lo esencial</h2>`:''}${cuerpo}
+  ${t?`<h2 class="pasoTitulo" id="paso2"><b>2</b>Preguntas oficiales con explicación</h2><section class="card question" id="oficial">${oficial()}</section>
+  <h2 class="pasoTitulo" id="paso3"><b>3</b>Practica más</h2><section class="card gCard">${acciones}</section>`:''}
+  <nav class="guiaNav" aria-label="Otros temas">${ant?btn(ic('arrow-left',17)+`<span><small>Anterior</small>${titulo(ant)}</span>`,`guia('${ant}')`,'outline'):'<span></span>'}${sig?btn(`<span><small>Siguiente</small>${titulo(sig)}</span>`+ic('arrow-right',17),`guia('${sig}')`,'outline'):''}</nav>
+  <p class="tallerNote">${ic('info',16)} ${G.note}</p></div>`,4)
+  // En pantallas angostas los esquemas conservan un ancho legible y se desplazan horizontalmente.
+  main.querySelectorAll('.gSvg').forEach(s=>{const w=document.createElement('div');w.className='gScroll gSvgWrap';s.before(w);w.append(s);if(w.scrollWidth>w.clientWidth+4)w.insertAdjacentHTML('afterend','<small class="desliza">Desliza el esquema hacia el lado para verlo completo.</small>')})
+  if(t){pintaOficial();indicadores(id)}
+ }
+ window.guiaPaso=n=>$('#paso'+n)?.scrollIntoView({behavior:'smooth',block:'start'})
 }
