@@ -1,14 +1,33 @@
 'use strict'
 // La numeración de las áreas coincide con la de las formas de 2020.
 const subjects = {
-  89: {name:'Administración', label:'Recursos Humanos', level:'Técnico-profesional'},
-  88: {name:'Administración', label:'Logística', level:'Técnico-profesional', domains:['Contabilidad','Planificación','Recepción','Almacenamiento','Despacho','Gestión transversal de bodega','Competencias genéricas','Enseñanza y currículum']},
-  26: {name:'Contabilidad',level:'Técnico-profesional',domains:['Proceso contable','Proyectos de empresa','Atención de clientes','Competencias genéricas','Enseñanza y currículum']},
-  66: {name:'Matemática',short:'Matemática Básica',level:'Básica',domains:['Números','Álgebra','Geometría','Datos y azar','Enseñanza-aprendizaje de la Matemática'],icons:['calculator','variable','triangle','chart-pie','graduation-cap'],
+  89: {name:'Administración', label:'Recursos Humanos', level:'Técnico-profesional', icon:'users-round',workshop:'Sueldos, finiquitos e impuestos',
+   about:'Contratos, sueldos, término de contrato y seguridad de las personas en la empresa, y cómo enseñarlos.',
+   temas:['Información contable, IVA, indicadores e importaciones','Atención de clientes, objetivos y planificación','Tipos de sociedad, estructuras y trámites','Contratos, liquidaciones, cesantía y finiquitos','Selección, capacitación y seguridad laboral','Reciclaje, energía, seguridad y uso de TIC','Currículum, estrategias y evaluación'],
+   // Estimación propia a partir de las formas liberadas. El CPEIP no publica el reparto.
+   peso:[8,6,4,21,4,5,12],estimado:true},
+  88: {name:'Administración', label:'Logística', level:'Técnico-profesional', icon:'truck',
+   about:'Recibir, almacenar y despachar productos, con la contabilidad que los acompaña, y cómo enseñarlo.',
+   temas:['Información contable y gestión tributaria','Atención de clientes y planificación','Planificación e ingreso de productos al almacén','Reposición, inventario, orden del almacén y pedidos','Despacho del pedido','Gestión de bodega y sustancias peligrosas','Sustentabilidad, disposición al trabajo y TIC','Currículum, estrategias y evaluación'],
+   domains:['Contabilidad','Planificación','Recepción','Almacenamiento','Despacho','Gestión transversal de bodega','Competencias genéricas','Enseñanza y currículum']},
+  26: {name:'Contabilidad',level:'Técnico-profesional',icon:'wallet',
+   about:'Registrar operaciones, preparar estados financieros y formalizar proyectos de empresa, y cómo enseñarlo.',
+   temas:['Plan de cuentas, registros, tributación y estados financieros','Formalización de la empresa y flujos de caja','Clientes internos y externos','Sustentabilidad, disposición al trabajo y TIC','Currículum, estrategias y evaluación'],
+   domains:['Proceso contable','Proyectos de empresa','Atención de clientes','Competencias genéricas','Enseñanza y currículum']},
+  66: {name:'Matemática',short:'Matemática Básica',level:'Básica',icon:'triangle',
+   about:'Resolver problemas de números, álgebra, geometría y datos, y decidir cómo enseñarlos en Básica.',
+   temas:['Fracciones, enteros, proporciones, porcentajes y potencias','Patrones, expresiones, ecuaciones y funciones','Figuras, áreas, volúmenes y transformaciones','Gráficos, medidas de resumen y probabilidad','Actividades, errores de estudiantes y evaluación'],
+   peso:[10,10,13,9,18],domains:['Números','Álgebra','Geometría','Datos y azar','Enseñanza-aprendizaje de la Matemática'],icons:['calculator','variable','triangle','chart-pie','graduation-cap'],
    // Preguntas del simulacro por subdominio, según el reparto de la forma 2024.
    exam:{'1.1':3,'1.2':4,'1.3':3,'2.1':3,'2.2':3,'2.3':4,'3.1':4,'3.2':6,'3.3':3,'4.1':5,'4.2':4,'5.1':11,'5.2':3,'5.3':4},workshop:'Fracciones, ecuaciones, áreas y azar'},
-  12: {name:'Matemática',short:'Matemática Media',level:'Media',domains:['Números','Álgebra','Geometría','Datos y azar','Enseñanza de la Matemática'],icons:['calculator','variable','triangle','chart-pie','graduation-cap']},
-  20: {name:'Física',level:'Media',domains:['Tierra y universo','Mecánica clásica','Electromagnetismo y óptica','Núcleo atómico','Razonamiento científico','Enseñanza de la Física']}
+  12: {name:'Matemática',short:'Matemática Media',level:'Media',icon:'variable',
+   about:'Funciones, ecuaciones, geometría, vectores y probabilidad, y cómo enseñarlos en Media.',
+   temas:['Sistemas numéricos, potencias, raíces y logaritmos','Funciones, ecuaciones, inecuaciones y sistemas','Circunferencia, semejanza, cuerpos y vectores','Estadística y probabilidad','Estrategias, aprendizaje y evaluación'],
+   domains:['Números','Álgebra','Geometría','Datos y azar','Enseñanza de la Matemática'],icons:['calculator','variable','triangle','chart-pie','graduation-cap']},
+  20: {name:'Física',level:'Media',icon:'atom',
+   about:'Universo, movimiento, electricidad, luz y núcleo atómico, y cómo enseñarlos en Media.',
+   temas:['Origen y evolución del Universo y del sistema solar','Movimiento, fuerzas, cuerpos rígidos y fluidos','Cargas, corriente, luz y ondas','Estructura y procesos del núcleo','Habilidades de investigación científica','Estrategias, aprendizaje y evaluación'],
+   domains:['Tierra y universo','Mecánica clásica','Electromagnetismo y óptica','Núcleo atómico','Razonamiento científico','Enseñanza de la Física']}
 }
 const priority=[89,88,26,66,12,20]
 let area=89, all=[], dom=[]
@@ -24,24 +43,34 @@ function setCourse(code){
  area=+code
  all=bank.map((q,i)=>i).filter(i=>courseOf(i)===area)
  dom=area===89?originalDomains:['Todos los dominios',...subjects[area].domains]
+ pintaArea()
  try{localStorage.setItem('aula-area',String(area))}catch{}
  document.title='Aula ECEP · '+shortName(area)
 }
+// Cada asignatura tiene un color. Los valores están en style.css, en [data-area].
+function pintaArea(){document.documentElement?.setAttribute('data-area',isOwn()?'propia':area)}
 function useCourse(code){own=false;setCourse(code);home()}
 function originOptions(){
- return area===89?choice('CPEIP 2017–2023','oficial')+choice('Forma 2024','2024')+choice('Práctica adicional','nueva'):bank[all[0]].src==='propia'?choice('Preguntas propias','propia'):choice('Adaptaciones 2020','adaptada')
+ return area===89?choice('CPEIP 2017–2023','oficial')+choice('Forma 2024','2024')+choice('Práctica adicional','nueva'):area===66?choice('Prueba oficial 2024','2024')+choice('Preguntas propias','propia'):choice('Adaptaciones 2020','adaptada')
 }
 function switcher(){
- return `<div class="courses" aria-label="Áreas con preguntas explicadas">${planId()&&!subjects[curso(planId())[3]]?`<button aria-pressed="${isOwn()}" onclick="own=null;home()">${esc(nombre(planId())+(curso(planId())[2]==='Básica'?' Básica':''))}</button>`:''}${priority.map(code=>`<button aria-pressed="${area===code&&!isOwn()}" onclick="useCourse(${code})">${shortName(code)}</button>`).join('')}
- <button class="catalogLink" onclick="catalogScreen()">${ic('library-big',17)}Todas las áreas</button></div>`
+ const id=planId(),aparte=id&&!subjects[curso(id)[3]]
+ return `<div class="courses" role="group" aria-label="Asignaturas con preguntas explicadas">${aparte?`<button data-area="propia" aria-pressed="${isOwn()}" onclick="own=null;home()"><i>${ic('book-open',19)}</i><span>${esc(nombre(id)+(curso(id)[2]==='Básica'?' Básica':''))}</span></button>`:''}${priority.map(code=>`<button data-area="${code}" aria-pressed="${area===code&&!isOwn()}" onclick="useCourse(${code})"><i>${ic(subjects[code].icon,19)}</i><span>${shortName(code)}</span></button>`).join('')}
+ <button class="catalogLink" onclick="catalogScreen()"><i>${ic('library-big',19)}</i><span>Todas las áreas</span></button></div>`
+}
+// Portada de la asignatura: de qué trata y las cuatro formas de trabajarla, en orden.
+function puertas(){
+ const g=GUIAS[area],t=TALLERES[area],id=cursoDe(area)[0],n=all.length+' preguntas explicadas'
+ return [
+  g?['Estudia','Guía con '+Object.keys(g.tema).length+' temas','book-open','guia()']:['Revisa','Mapa del temario 2026','list-checks',`mapScreen('${id}')`],
+  ['Practica',n,'zap','configure(0)'],
+  t?['Calcula','Taller con '+Object.keys(t).length+' ejercicios','calculator','taller()']:['Lee datos',dataTitle(),'chart-no-axes-column','calculatePractice()'],
+  g?['Ponte a prueba',area===66?'Prueba oficial 2024 o simulacro':'Simulacro de 60 preguntas','timer','exam()']:['Ponte a prueba','Cuadernillo de 2020','files',`openSheet('2020-${area}')`]]
 }
 function courseIntro(){
- const s=subjects[area]
- return `${switcher()}<div class="spread intro"><div><div class="title"><h1>${s.name}</h1><span class="tag">Temario 2026</span></div><p>${s.label?'Mención '+s.label+' · ':''}Educación ${area===89||area===88||area===26?'Media Técnico Profesional':s.level}</p></div>`
-}
-function paperCard(){
- const ref='2020-'+area, count=archive[ref].answers.length
- return `<section class="hero"><div class="heroCopy"><span class="eyebrow">${ic('files',16)} CUADERNILLO ORIGINAL</span><h2>Prueba de 2020</h2><div class="meta">${count} preguntas <i></i> Corrección al finalizar</div>${btn('Abrir prueba '+ic('arrow-right',19),"openSheet('"+ref+"')",'white')}</div>${$('#illustration').innerHTML}</section>`
+ const s=subjects[area],tp=[89,88,26].includes(area)
+ return `${switcher()}<section class="portada"><div class="portadaTexto"><span class="portadaIcono">${ic(s.icon,30)}</span><div><h1>${s.label?s.name+', '+s.label:s.name}</h1><small>Educación ${tp?'Media Técnico Profesional':s.level}. Temario 2026</small></div><p>${s.about}</p></div>
+ <ol class="puertas">${puertas().map(([x,y,i,f],j)=>`<li><button onclick="${f}"><span class="pasoN">${j+1}</span>${ic(i,24)}<b>${x}</b><small>${y}</small></button></li>`).join('')}</ol></section>`
 }
 function resourcesCard(){
  return `<section class="card review"><h2>Material oficial</h2><button class="shortcut" onclick="courseResources(${area})">${badge(2)}Temario 2026 y pruebas anteriores ${ic('chevron-right',17)}</button>
@@ -51,8 +80,8 @@ function calculatePractice(){
  const ids=all.filter(i=>bank[i].blocks?.some(b=>typeof b!=='string')||bank[i].choices)
  checkActive(()=>start(shuffle(ids.filter(i=>!bank[i].caution)).slice(0,10),dataTitle()))
 }
-const dataTitle=()=>bank[all[0]].src==='propia'?'Gráficos, tablas y figuras':'Tablas y operaciones'
-// Preguntas propias de un indicador ('1.1-2') o de un subdominio completo ('1.1').
+const dataTitle=()=>area===66?'Gráficos, tablas y figuras':'Tablas y operaciones'
+// Preguntas de un indicador ('1.1-2') o de un subdominio completo ('1.1').
 const topicIds=(code,k)=>bank.map((q,i)=>i).filter(i=>courseOf(i)===code&&(bank[i].ind===k||bank[i].ind?.startsWith(k+'-')))
 function practiceTopic(code,k){
  own=false;setCourse(code)
@@ -79,14 +108,15 @@ function officialLink(id,label){
 }
 function paperFor(q){
  if(q.src==='propia')return ''
- if(q.subject)return '2020-'+q.subject
+ if(q.subject)return (q.anio||2020)+'-'+q.subject
  const m=q.id.match(/^(?:Forma|ECEP) (20\d\d) · P(\d+)$/)
  return m?m[1]+'-'+(m[1]==='2017'?27:89):''
 }
 function sourceNote(q){
  const ref=paperFor(q),f=archive[ref]
- if(q.src==='propia')return `<small>${src(q)}. Escrita a partir del indicador ${q.ind.replace('-','.')} del temario 2026.</small>${GUIAS[q.subject]?`<div class="docs">${btn(ic('book-open',16)+'Repasar en la guía',"guia('"+q.ind.split('-')[0]+"')",'textlink')}</div>`:''}`
- return `<small>${esc(q.id)} · ${src(q)}</small>${f?`<div class="docs">${officialLink(f.paper,'Cuadernillo '+ref.slice(0,4))}${officialLink(f.key,f.xlsx?'Pauta Excel':'Pauta de corrección')}</div>`:''}`
+ const repaso=q.ind&&GUIAS[q.subject]?btn(ic('book-open',16)+'Repasar en la guía',"guia('"+q.ind.split('-')[0]+"')",'textlink aGuia'):''
+ if(q.src==='propia')return `<small>${src(q)}. Escrita a partir del indicador ${q.ind.replace('-','.')} del temario 2026.</small>${repaso?`<div class="docs">${repaso}</div>`:''}`
+ return `<small>${esc(q.id)} · ${src(q)}</small>${f?`<div class="docs">${repaso}${officialLink(f.paper,'Cuadernillo '+ref.slice(0,4))}${officialLink(f.key,f.xlsx?'Pauta Excel':'Pauta de corrección')}</div>`:''}`
 }
 let catalogue,catSearch='',catLevel='',activeResource
 async function loadCatalogue(){
@@ -117,7 +147,7 @@ function drawCatalog(){
  list.sort((a,b)=>Number(!!subjects[b.c.codes[0]])-Number(!!subjects[a.c.codes[0]])||a.c.name.localeCompare(b.c.name,'es'))
  $('#catResults').innerHTML=`<p class="catalogCount">${list.length} de ${catalogue.length} áreas</p><div class="shelf">${list.map(({c,i})=>{
   const n=formRefs(c).length,code=c.codes[0],count=bank.filter(q=>(q.subject||89)===code).length
-  return `<button class="card areaTile" onclick="resourceScreen(${i})"><small>${esc(c.level)}</small><b>${esc(c.name)}</b><span>${count?count+' preguntas explicadas · ':''}${n?n+' cuadernillos':'Temario 2026'}</span></button>`
+  return `<button class="card areaTile" ${count?`data-area="${code}"`:''} onclick="resourceScreen(${i})"><small>${count?ic(subjects[code].icon,18):''}${esc(c.level)}</small><b>${esc(c.name)}</b><span>${count?count+' preguntas explicadas · ':''}${n?n+' cuadernillos':'Temario 2026'}</span></button>`
  }).join('')||'<p>Prueba con otro nombre o nivel.</p>'}</div>
  <p class="catalogCount">${btn('Otras formas históricas y audios','legacyScreen()','textlink')}</p>`
 }

@@ -111,9 +111,9 @@ function setCell(id,k,level,button){
  // Marcar «Lo domino» en el diagnóstico inicial no cuenta como avance de la semana.
  const learned=now===3&&(view==='plan'||[1,2].includes(prev?.[0])&&Date.now()-prev[1]>DIA/2)
  writeCell(id,k,now,learned);save()
- if(view==='map'){
+ if(view==='map'||view==='guia'){
   button.parentNode.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i+1===now))
-  mapCounts(id)
+  if(view==='map')mapCounts(id)
  }else redraw()
 }
 function setSub(id,n){

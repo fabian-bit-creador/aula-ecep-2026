@@ -35,7 +35,7 @@ textarea{font:inherit;color:inherit;border:1px solid #d9e0ee;border-radius:9px;p
 /* Marcas de lectura al borde, como en la hoja de respuestas */
 .grilla:before{content:"";position:absolute;left:-28px;top:11px;height:338px;width:13px;background:repeating-linear-gradient(var(--ink) 0 5px,transparent 5px 37px)}
 .bub{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:600 12px Inter,Arial,sans-serif;font-style:normal;border:1.6px solid var(--blue);color:var(--blue);background:white;transition:background .3s,color .3s,border-color .3s;flex:none}
-.bub.B{background:#dfe7ff}
+.bub.B{background:var(--borde)}
 .bub.C{background:var(--lapiz);border-color:var(--lapiz);color:white}
 .bub.D{background:var(--ink);border-color:var(--ink);color:white}
 @media(prefers-reduced-motion:no-preference){
@@ -69,7 +69,6 @@ textarea{font:inherit;color:inherit;border:1px solid #d9e0ee;border-radius:9px;p
 .cierre{margin-top:64px;background:var(--ink);color:white;border-radius:19px;padding:34px 38px;display:flex;justify-content:space-between;align-items:center;gap:26px;flex-wrap:wrap}
 .cierre h2{font-size:25px}
 .cierre p{color:#cdd6ea;margin:7px 0 0}
-.cierre .white{margin:0}
 .claro{color:white;font-size:14px;padding:12px 6px}
 .claro:hover{text-decoration:underline}
 .aparte{font-size:13px;margin-top:22px}
@@ -115,7 +114,7 @@ textarea{font:inherit;color:inherit;border:1px solid #d9e0ee;border-radius:9px;p
 .marks button{font-size:12.5px;font-weight:560;border:1px solid #cfd8e8;border-radius:18px;padding:7px 11px;min-height:36px;color:#4d5b75;background:white;white-space:nowrap}
 .marks button:hover{border-color:var(--blue)}
 .marks .lv1[aria-pressed=true]{background:var(--lapiz);border-color:var(--lapiz);color:white}
-.marks .lv2[aria-pressed=true]{background:#dfe7ff;border-color:var(--blue);color:#2445b8}
+.marks .lv2[aria-pressed=true]{background:var(--pale);border-color:var(--blue);color:var(--fuerte)}
 .marks .lv3[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}
 
 /* Plan */
@@ -140,7 +139,7 @@ main>.aviso{margin-bottom:18px}
 .ruta li small{grid-column:1/-1}
 .ruta b:first-letter{text-transform:uppercase}
 .ruta ol{margin-bottom:0}
-.invita{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 26px;margin-bottom:24px;border-color:#c9d7ff}
+.invita{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 26px;margin-bottom:24px;border-color:var(--borde)}
 .invita p{margin:5px 0 0;font-size:14px;max-width:60ch}
 .invita .acciones{flex:none}
 .nacional+.nacional{margin-top:0}
