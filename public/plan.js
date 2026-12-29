@@ -111,7 +111,7 @@ function setCell(id,k,level,button){
  // Marcar «Lo domino» en el diagnóstico inicial no cuenta como avance de la semana.
  const learned=now===3&&(view==='plan'||[1,2].includes(prev?.[0])&&Date.now()-prev[1]>DIA/2)
  writeCell(id,k,now,learned);save()
- if(view==='map'||view==='guia'){
+ if(view==='map'||view==='guia'||view==='refuerzo'){
   button.parentNode.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i+1===now))
   if(view==='map')mapCounts(id)
  }else redraw()
@@ -154,7 +154,7 @@ async function mapScreen(id=openMap||planId()){
   const groups=subs.map(([n,name])=>{
    const all=list.filter(x=>x.n===n),shown=all.filter(x=>mapFilter===''||x.level===+mapFilter)
    return shown.length?`<section class="card subdom"><div class="subHead"><div><h3>${n} ${esc(name)}</h3><small><span id="c${n.replace('.','_')}">${subCount(all)}</span>${nat[n]?`<span class="nat">Logro promedio del país en 2025: ${decimal(nat[n])} %</span>`:''}</small></div><div class="subActs">${topicIds(code,n).length?btn('Practicar '+n,`practiceTopic(${code},'${n}')`,'textlink'):''}${btn(all.every(x=>x.level===3)?'Desmarcar todo':'Domino todo',"setSub('"+id+"','"+n+"')",'textlink')}</div></div>
-   <ul>${shown.map(x=>`<li><p>${esc(x.text)}</p>${levelButtons(id,x)}</li>`).join('')}</ul></section>`:`<span hidden id="c${n.replace('.','_')}"></span>`
+   <ul>${shown.map(x=>`<li><p>${esc(x.text)}${Refuerzo.enlacesMapa(code,x.k)}</p>${levelButtons(id,x)}</li>`).join('')}</ul></section>`:`<span hidden id="c${n.replace('.','_')}"></span>`
   }).join('')
   return `<div class="dominio" ${groups.includes('card subdom')?'':'hidden'}><div class="spread"><h2>${esc(sentence(dominio))}</h2>${subjects[code]?btn('Practicar',`practiceDomain(${code},${d+1})`,'textlink'):''}</div></div>${groups}`
  }).join('')}
@@ -264,7 +264,7 @@ function ownHome(){
  const id=planId(),c=curso(id)
  page('home',`${switcher()}<div class="spread intro"><div><h1>${esc(nombre(id))}</h1><p>${esc(etapa(id))}. Temario 2026 con ${c[4]} indicadores.</p></div>${btn('Pruebas anteriores',"openResources('"+id+"')",'outline')}</div>
  ${planCard()}<div class="layout"><div class="stack">${nationalCard(id)}</div><aside>
- <section class="card review"><h2>Material de tu asignatura</h2><button class="shortcut" onclick="mapScreen('${id}')">${badge(2)}Mapa del temario ${ic('chevron-right',17)}</button><button class="shortcut" onclick="openResources('${id}')">${badge(1)}Cuadernillos con pauta ${ic('chevron-right',17)}</button><button class="shortcut" onclick="catalogScreen()">${badge(7)}Explorar las 91 áreas ${ic('chevron-right',17)}</button></section>
+ <section class="card review"><h2>Material de tu asignatura</h2>${Refuerzo.acceso(c[3])}<button class="shortcut" onclick="mapScreen('${id}')">${badge(2)}Mapa del temario ${ic('chevron-right',17)}</button><button class="shortcut" onclick="openResources('${id}')">${badge(1)}Cuadernillos con pauta ${ic('chevron-right',17)}</button><button class="shortcut" onclick="catalogScreen()">${badge(7)}Explorar las 91 áreas ${ic('chevron-right',17)}</button></section>
  <section class="tip"><div class="row">${ic('lightbulb',22)}<b>Preguntas explicadas</b></div><p>Por ahora están en ${areaList()}. En tu asignatura puedes practicar con los cuadernillos originales y corregirlos aquí.</p></section></aside></div>`,0)
  fillPlan()
 }

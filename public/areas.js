@@ -108,7 +108,7 @@ function matrix(rows,option=false){
 const pasaje=x=>`<blockquote class="cita ${x.verso?'verso':''}"><p>${esc(x.cita).replace(/\[\[(.+?)\]\]/g,'<mark>$1</mark>')}</p>${x.fuente?`<cite>${esc(x.fuente)}</cite>`:''}</blockquote>`
 const enPdf=q=>`<div class="enPdf">${ic('file-text',20)}<div><b>Lee la pregunta ${q.ref} en la página ${q.pag} del PDF</b><p>Vuelve aquí para marcar tu respuesta y ver la explicación.</p>${officialLink(archive[paperFor(q)].paper,'Abrir el cuadernillo '+q.anio)}</div></div>`
 function structuredStem(q){
- return '<div class="stem">'+(q.consulta?enPdf(q):'')+q.blocks.map(x=>Array.isArray(x)?matrix(x):x.cita?pasaje(x):x.svg?figure(x):'<p>'+mate(x)+'</p>').join('')+'</div>'
+ return '<div class="stem">'+(q.consulta?enPdf(q):'')+q.blocks.map(x=>Array.isArray(x)?matrix(x):x.cita?pasaje(x):x.svg?figuraAmpliable(x):'<p>'+mate(x)+'</p>').join('')+'</div>'
 }
 function optionBody(q,j){
  const c=q.choices?.[j]
@@ -125,9 +125,10 @@ function paperFor(q){
 }
 function sourceNote(q){
  const ref=paperFor(q),f=archive[ref]
+ const temario=btn('Temario y fuentes','courseResources('+(q.subject||89)+')','textlink')
  const repaso=q.ind&&GUIAS[q.subject]?btn(ic('book-open',16)+'Repasar en la guía',"guia('"+q.ind.split('-')[0]+"')",'textlink aGuia'):''
- if(q.src==='propia')return `<small>${src(q)}. Escrita a partir del indicador ${q.ind.replace('-','.')} del temario 2026.</small>${repaso?`<div class="docs">${repaso}</div>`:''}`
- return `<small>${esc(q.id)} · ${src(q)}</small>${f?`<div class="docs">${repaso}${officialLink(f.paper,'Cuadernillo '+ref.slice(0,4))}${officialLink(f.key,f.xlsx?'Pauta Excel':'Pauta de corrección')}</div>`:''}`
+ if(q.src==='propia')return `<small>${src(q)}. Escrita a partir del indicador ${q.ind.replace('-','.')} del temario 2026.</small><div class="docs">${repaso}${temario}</div>`
+ return `<small>${esc(q.id)} · ${src(q)}</small>${f?`<div class="docs">${repaso}${temario}${officialLink(f.paper,'Cuadernillo '+ref.slice(0,4))}${officialLink(f.key,f.xlsx?'Pauta Excel':'Pauta de corrección')}</div>`:`<div class="docs">${temario}</div>`}`
 }
 let catalogue,catSearch='',catLevel='',activeResource
 async function loadCatalogue(){
@@ -184,6 +185,7 @@ async function resourceScreen(i){
  page('resources',`<div class="narrow resources">${btn(ic('arrow-left',16)+'Áreas','catalogScreen()','textlink')}
  <div class="intro"><small>${esc(c.level)}</small><h1>${esc(c.name)}</h1></div>
  <div class="acciones">${subjects[code]?btn('Ir a las preguntas explicadas','useCourse('+code+')','primary'):''}${planId()===c.id?btn('Abrir mi plan','planScreen()','outline'):btn('Crear mi plan',"createPlan('"+c.id+"')",subjects[code]?'outline':'primary')}${btn('Mapa de indicadores',"mapScreen('"+c.id+"')",'outline')}</div>
+ ${Refuerzo.acceso(code)}
  <section class="card reading"><h2>Temario 2026</h2><div class="docs"><a href="${esc(c.url)}" class="textlink" rel="noopener noreferrer" target="_blank">PDF oficial ${ic('external-link',14)}</a><a class="textlink" download href="/temarios/${c.id}.txt">Descargar texto</a></div>
  <details><summary>Leer dominios e indicadores</summary><div id="programText">Cargando…</div></details></section>
  ${nationalCard(c.id)}
