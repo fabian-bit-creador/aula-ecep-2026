@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" role="img" aria-labelledby="titulo descripcion" font-family="Arial, sans-serif" font-size="22">
+  <title id="titulo">Sistema respiratorio e intercambio gaseoso</title>
+  <desc id="descripcion">La tráquea se divide en bronquios que se ramifican en los pulmones. En la ampliación, el oxígeno pasa del alvéolo a la sangre y el dióxido de carbono pasa de la sangre al alvéolo.</desc>
+  <defs><marker id="punta" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 14 7 0 14Z" fill="#162340"/></marker></defs>
+  <rect width="600" height="400" fill="#fff"/>
+  <g stroke="#162340" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M129 101 C97 71 38 140 20 244 Q6 321 55 295 Q76 286 112 282 Q134 281 134 248 L134 130 Q134 108 129 101Z" fill="#dfe5ff"/>
+    <path d="M169 102 C200 71 262 142 278 242 Q290 313 249 296 Q228 287 203 283 Q180 278 190 252 Q196 226 165 212 L163 128 Q163 108 169 102Z" fill="#dfe5ff"/>
+    <path stroke-linecap="butt" d="M91 168 Q70 194 69 248 M83 182 L52 188 M72 211 L45 236 M71 220 L97 244 M99 161 L113 192 102 212 M113 192 L126 203 M207 169 Q233 198 231 244 M223 190 L248 196 M230 211 L256 226 M229 220 L209 246 M200 163 L185 189 196 196 M185 189 L176 195" fill="none" stroke-width="8.5"/><path stroke-linecap="butt" d="M91 168 Q70 194 69 248 M83 182 L52 188 M72 211 L45 236 M71 220 L97 244 M99 161 L113 192 102 212 M113 192 L126 203 M207 169 Q233 198 231 244 M223 190 L248 196 M230 211 L256 226 M229 220 L209 246 M200 163 L185 189 196 196 M185 189 L176 195" stroke="#fff" stroke-width="3.5" fill="none"/>
+    <path stroke-linecap="butt" d="M148 31 V123 M148 119 L90 169 M148 119 L207 169" fill="none" stroke-width="20"/><path stroke-linecap="butt" d="M148 31 V123 M148 119 L90 169 M148 119 L207 169" stroke="#fff" stroke-width="15" fill="none"/>
+    <path d="M140 41 h16" fill="none" stroke-width="2"/>
+    <path d="M140 53 h16" fill="none" stroke-width="2"/>
+    <path d="M140 65 h16" fill="none" stroke-width="2"/>
+    <path d="M140 77 h16" fill="none" stroke-width="2"/>
+    <path d="M140 89 h16" fill="none" stroke-width="2"/>
+    <path d="M140 101 h16" fill="none" stroke-width="2"/>
+    <path d="M15 337 Q148 266 283 337 L283 349 Q148 286 15 349Z" fill="#b6a3ee"/>
+    <circle cx="240" cy="253" r="28" fill="#fff"/>
+    <circle cx="230" cy="248" r="8" fill="#ffe1a0"/>
+    <circle cx="245" cy="244" r="8" fill="#ffe1a0"/>
+    <circle cx="251" cy="257" r="8" fill="#ffe1a0"/>
+    <circle cx="235" cy="263" r="8" fill="#ffe1a0"/>
+    <path d="M260 232 L362 102 M263 270 L333 304" stroke-dasharray="6 6" stroke-width="2"/>
+    <path d="M435 51 V80 C369 84 331 123 338 181 Q345 229 384 233 H525 Q564 229 571 181 C578 123 543 84 474 80 V51" fill="#ffedc9"/>
+    <path d="M329 253 Q355 230 391 233 H519 Q555 231 582 253 L582 314 Q552 296 521 296 H391 Q355 296 329 314Z" fill="#c8e7ff"/>
+    <g transform="translate(356 275) rotate(-29)"><ellipse rx="19" ry="11" fill="#ae9be4"/><ellipse rx="10" ry="4" stroke-width="1.7"/></g>
+    <g transform="translate(452 262) rotate(10)"><ellipse rx="19" ry="11" fill="#ae9be4"/><ellipse rx="10" ry="4" stroke-width="1.7"/></g>
+    <g transform="translate(552 273) rotate(27)"><ellipse rx="19" ry="11" fill="#ae9be4"/><ellipse rx="10" ry="4" stroke-width="1.7"/></g>
+    <path d="M402 186 V277" fill="none" stroke-width="4" marker-end="url(#punta)"/>
+    <path d="M505 277 V186" fill="none" stroke-width="4" marker-end="url(#punta)"/>
+    <path d="M120 50 H137" fill="none" stroke-width="2.4"/>
+    <circle cx="139" cy="50" r="3.5" fill="#162340" stroke="none"/>
+    <path d="M212 78 L182 114 170 139" fill="none" stroke-width="2.4"/>
+    <circle cx="170" cy="139" r="3.5" fill="#162340" stroke="none"/>
+    <path d="M151 344 V319" fill="none" stroke-width="2.4"/>
+    <circle cx="151" cy="319" r="3.5" fill="#162340" stroke="none"/>
+    <path d="M460 328 V296" fill="none" stroke-width="2.4"/>
+    <circle cx="460" cy="296" r="3.5" fill="#162340" stroke="none"/>
+  </g>
+  <g fill="#162340" font-weight="bold">
+    <text x="112" y="57" text-anchor="end">Tráquea</text>
+    <text x="242" y="65" text-anchor="middle">Bronquios</text>
+    <text x="73" y="274" text-anchor="middle">Pulmón</text>
+    <text x="151" y="373" text-anchor="middle">Diafragma</text>
+    <text x="454" y="34" text-anchor="middle">Alvéolo</text>
+    <text x="402" y="168" text-anchor="middle">O₂</text>
+    <text x="505" y="168" text-anchor="middle">CO₂</text>
+    <text x="460" y="354" text-anchor="middle">Capilar sanguíneo</text>
+  </g>
+</svg>

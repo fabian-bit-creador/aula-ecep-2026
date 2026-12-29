@@ -14,5 +14,37 @@
     "licencia": "Propia",
     "fecha": "2026-12-29",
     "descripcion": "Esquemas A a E con partículas y flechas a ambos lados de una membrana para el indicador 1.1-1."
+  },
+  {
+    "archivo": "65/corazon.svg",
+    "autor": "Aula ECEP",
+    "herramienta": "ChatGPT, dibujo original en código SVG",
+    "licencia": "Propia",
+    "fecha": "2026-12-29",
+    "descripcion": "Vista frontal esquemática de las cuatro cavidades, las válvulas y el sentido del flujo de la sangre. Indicador 1.2-1."
+  },
+  {
+    "archivo": "65/corazon-sin-rotulos.svg",
+    "autor": "Aula ECEP",
+    "herramienta": "ChatGPT, dibujo original en código SVG",
+    "licencia": "Propia",
+    "fecha": "2026-12-29",
+    "descripcion": "Esquema de cuatro cavidades y flechas con referencias de la A a la L. Indicador 1.2-1."
+  },
+  {
+    "archivo": "65/sistema-respiratorio.svg",
+    "autor": "Aula ECEP",
+    "herramienta": "ChatGPT, dibujo original en código SVG",
+    "licencia": "Propia",
+    "fecha": "2026-12-29",
+    "descripcion": "Sistema respiratorio con ampliación del intercambio de oxígeno y dióxido de carbono entre alvéolo y capilar. Indicador 1.2-1."
+  },
+  {
+    "archivo": "65/sistema-respiratorio-sin-rotulos.svg",
+    "autor": "Aula ECEP",
+    "herramienta": "ChatGPT, dibujo original en código SVG",
+    "licencia": "Propia",
+    "fecha": "2026-12-29",
+    "descripcion": "Dos estructuras ramificadas y una ampliación con dos flechas opuestas. Las partes se identifican de la A a la H. Indicador 1.2-1."
   }
 ]
