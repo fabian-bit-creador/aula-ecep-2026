@@ -209,7 +209,26 @@ if(typeof window!=='undefined'){
   didactica:{d:7,n:['7.1','7.2','7.3'],de:'Actividades, instrumentos y errores de estudiantes',p:[106,107,342,343]}}
  GUIA.note='Las cifras legales corresponden a diciembre de 2026 y son referencias de estudio. En la prueba manda siempre el dato del enunciado.'
  GUIA.previos={peso:'Cuántas preguntas suele traer cada dominio',repetidos:'Los contenidos que vuelven cada año'}
- window.guiaPartes={card,key,tallerBtn}
+ // Piezas comunes para las guías de las demás asignaturas. `temas` tiene [subdominio, nombre, …, preguntas en la forma 2024].
+ const partes=(code,temas)=>{
+  const ID=cursoDe(code)[0],max=Math.max(...temas.map(t=>t.at(-1)))
+  return {
+   tabla:(cab,filas)=>`<div class="gScroll"><div class="gTable gT${cab.length}${cab.length>2?' gPila':''}">${cab.map(c=>`<b>${mate(c)}</b>`).join('')}${filas.map(r=>r.map((c,i)=>`<span class="${i?'':'gStrong'}"${i&&cab.length>2?` data-c="${esc(cab[i])}"`:''}>${mate(c)}</span>`).join('')).join('')}</div></div>`,
+   puntos:ls=>key(ls.map(([a,b])=>`<b>${mate(a)}</b> ${mate(b)}`)),
+   sub:t=>`<h3 class="gSub">${t}</h3>`,
+   p:t=>`<p>${mate(t)}</p>`,
+   tema(n,titulo,cuerpo){
+    const nat=nacional(ID)[n],gens=Object.entries(TALLERES[code]||{}).filter(([,g])=>g.s===n),ids=topicIds(code,n)
+    return card(n,titulo,+n[0],`<p class="gDato">${nat?`Logro promedio del país en 2025: ${decimal(nat)} %. `:''}Preguntas en la forma 2024: ${temas.find(t=>t[0]===n).at(-1)}.</p>${cuerpo}`,
+     `<p>Hay ${ids.length} preguntas ${conPdf(code)?'propias de este tema':'de este tema, entre oficiales y propias'}.${gens.length?' En el taller cada ejercicio trae datos nuevos.':''}</p><div class="gActs">${btn(ic('zap',16)+'Practicar '+Math.min(12,ids.length)+' preguntas',`practiceTopic(${code},'${n}')`,'primary')}${gens.map(([k,g])=>btn(ic('calculator',16)+g.t,`tallerGo('${k}')`,'outline')).join('')}</div>`)
+   },
+   pesos(){
+    const nat=nacional(ID),filas=temas.map(t=>[t[0],t[1],t.at(-1),nat[t[0]]]).sort((a,b)=>a[3]-b[3])
+    return `<div class="gPeso" role="table" aria-label="Preguntas en 2024 y logro nacional de 2025 por subdominio"><div role="row"><b role="columnheader">Subdominio</b><b role="columnheader">Preguntas en 2024</b><b role="columnheader">Logro del país en 2025</b></div>
+    ${filas.map(([n,t,q,v])=>`<div role="row"><span role="cell">${n} ${esc(t)}</span><span role="cell"><i style="--v:${q/max}"></i>${q}</span><span role="cell"><i class="b" style="--v:${v/100}"></i>${decimal(v)} %</span></div>`).join('')}</div>`
+   }}
+ }
+ window.guiaPartes={card,key,tallerBtn,partes}
  // La guía abre en un índice y cada tema tiene su propia pantalla: leer, resolver preguntas oficiales y seguir practicando.
  let hoja=null
  window.guiaTema=''
@@ -225,7 +244,7 @@ if(typeof window!=='undefined'){
  }
  function indice(){
   const g=GUIAS[area],peso=subjects[area].peso
-  page('guia',`${volver()}<div class="intro"><h1>Guía de ${shortName(area)}</h1><p>Cada tema tiene tres pasos: lee lo esencial, resuelve preguntas oficiales ahí mismo y sigue practicando.</p></div>
+  page('guia',`${volver()}<div class="intro"><h1>Guía de ${shortName(area)}</h1><p>Cada tema tiene tres pasos: lee lo esencial, ${pdf()?'responde las preguntas oficiales con el cuadernillo en PDF':'resuelve preguntas oficiales ahí mismo'} y sigue practicando.</p></div>
   ${sugerido()}
   <div class="previos">${Object.entries(g.previos).map(([k,t])=>`<button class="card" onclick="guia('${k}')">${ic(g.sections.find(s=>s[0]===k)[2],21)}<span><b>${titulo(k)}</b><small>${t}</small></span>${ic('chevron-right',17)}</button>`).join('')}</div>
   <div class="guiaIndice">${dom.slice(1).map((n,j)=>{const ks=Object.keys(g.tema).filter(k=>g.tema[k].d===j+1)
@@ -234,6 +253,8 @@ if(typeof window!=='undefined'){
   <p class="tallerNote">${ic('info',16)} ${g.note}</p>`,4)
  }
  const origen=q=>{const m=q.id.match(/(20\d\d) · P(\d+)/);return 'Pregunta '+m[2]+' de la forma '+m[1]}
+ // Área donde la pregunta oficial se lee en el PDF.
+ const pdf=()=>conPdf(area)
  function oficial(){
   const {ids,k,a,listo,pista}=hoja,i=ids[k],q=bank[i]
   return `<div class="oficialNav" role="group" aria-label="Preguntas oficiales del tema">${ids.map((x,j)=>`<button class="${data.log[x]?data.log[x].last?'pass':'fail':''}" ${j===k?'aria-current="true"':''} aria-label="Pregunta ${j+1} de ${ids.length}" onclick="oficialVer(${j})">${j+1}</button>`).join('')}${saveButton(i)}</div>
@@ -268,7 +289,7 @@ if(typeof window!=='undefined'){
   page('guia',`<div class="narrow guiaTema ${t?'':'previo'}">${volver()}${btn(ic('arrow-left',16)+'Todos los temas','guia()','textlink')}
   <div class="intro"><h1>${/^\d/.test(id)?id+' ':''}${titulo(id)}</h1><p>${t?t.de+'.':G.previos[id]+'.'}</p></div>
   ${t?`<div class="tresPasos"><button onclick="guiaPaso(1)"><b>1</b>Lee lo esencial</button><button onclick="guiaPaso(2)"><b>2</b>Resuelve ${ids.length} oficiales</button><button onclick="guiaPaso(3)"><b>3</b>Practica más</button></div><div id="pide"></div><h2 class="pasoTitulo" id="paso1"><b>1</b>Lo esencial</h2>`:''}${cuerpo}
-  ${t?`<h2 class="pasoTitulo" id="paso2"><b>2</b>Preguntas oficiales con explicación</h2><section class="card question" id="oficial">${oficial()}</section>
+  ${t?`<h2 class="pasoTitulo" id="paso2"><b>2</b>Preguntas oficiales ${pdf()?'con el cuadernillo':'con explicación'}</h2><section class="card question" id="oficial">${oficial()}</section>
   <h2 class="pasoTitulo" id="paso3"><b>3</b>Practica más</h2><section class="card gCard">${acciones}</section>`:''}
   <nav class="guiaNav" aria-label="Otros temas">${ant?btn(ic('arrow-left',17)+`<span><small>Anterior</small>${titulo(ant)}</span>`,`guia('${ant}')`,'outline'):'<span></span>'}${sig?btn(`<span><small>Siguiente</small>${titulo(sig)}</span>`+ic('arrow-right',17),`guia('${sig}')`,'outline'):''}</nav>
   <p class="tallerNote">${ic('info',16)} ${G.note}</p></div>`,4)
