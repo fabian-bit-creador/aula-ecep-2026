@@ -19,7 +19,13 @@ const subjects = {
    temas:['Fracciones, enteros, proporciones, porcentajes y potencias','Patrones, expresiones, ecuaciones y funciones','Figuras, áreas, volúmenes y transformaciones','Gráficos, medidas de resumen y probabilidad','Actividades, errores de estudiantes y evaluación'],
    peso:[10,10,13,9,18],domains:['Números','Álgebra','Geometría','Datos y azar','Enseñanza-aprendizaje de la Matemática'],icons:['calculator','variable','triangle','chart-pie','graduation-cap'],
    // Preguntas del simulacro por subdominio, según el reparto de la forma 2024.
-   exam:{'1.1':3,'1.2':4,'1.3':3,'2.1':3,'2.2':3,'2.3':4,'3.1':4,'3.2':6,'3.3':3,'4.1':5,'4.2':4,'5.1':11,'5.2':3,'5.3':4},workshop:'Fracciones, ecuaciones, áreas y azar'},
+   exam:{'1.1':3,'1.2':4,'1.3':3,'2.1':3,'2.2':3,'2.3':4,'3.1':4,'3.2':6,'3.3':3,'4.1':5,'4.2':4,'5.1':11,'5.2':3,'5.3':4},datos:'Gráficos, tablas y figuras',workshop:'Fracciones, ecuaciones, áreas y azar'},
+  63: {name:'Lenguaje y Comunicación',short:'Lenguaje Básica',level:'Básica',icon:'scroll-text',
+   about:'Leer con atención textos literarios e informativos, escribir con coherencia y ortografía, y decidir cómo enseñarlo en Básica.',
+   temas:['Géneros, narradores, poemas, cómics, prensa, gráficos y afiches','Cohesión, conectores, tildes, letras y expresión oral','Actividades, errores de estudiantes y evaluación'],
+   peso:[31,11,18],domains:['Lectura','Escritura y comunicación oral','Enseñanza-aprendizaje de Lenguaje y Comunicación'],icons:['book-open','pen-line','graduation-cap'],
+   exam:{'1.1':19,'1.2':12,'2.1':5,'2.2':6,'3.1':10,'3.2':3,'3.3':5},datos:'Cómics, gráficos y tablas',observa:'Practica cómo leer imágenes, gráficos y tablas',
+   consejo:'Lee la pregunta antes que el texto. Así sabes qué buscar: un género, un propósito, una figura o un error.'},
   12: {name:'Matemática',short:'Matemática Media',level:'Media',icon:'variable',
    about:'Funciones, ecuaciones, geometría, vectores y probabilidad, y cómo enseñarlos en Media.',
    temas:['Sistemas numéricos, potencias, raíces y logaritmos','Funciones, ecuaciones, inecuaciones y sistemas','Circunferencia, semejanza, cuerpos y vectores','Estadística y probabilidad','Estrategias, aprendizaje y evaluación'],
@@ -29,7 +35,7 @@ const subjects = {
    temas:['Origen y evolución del Universo y del sistema solar','Movimiento, fuerzas, cuerpos rígidos y fluidos','Cargas, corriente, luz y ondas','Estructura y procesos del núcleo','Habilidades de investigación científica','Estrategias, aprendizaje y evaluación'],
    domains:['Tierra y universo','Mecánica clásica','Electromagnetismo y óptica','Núcleo atómico','Razonamiento científico','Enseñanza de la Física']}
 }
-const priority=[89,88,26,66,12,20]
+const priority=[89,88,26,66,63,12,20]
 let area=89, all=[], dom=[]
 const courseOf=i=>bank[i]?.subject||89
 const shortName=code=>subjects[code].label||subjects[code].short||subjects[code].name
@@ -50,8 +56,10 @@ function setCourse(code){
 // Cada asignatura tiene un color. Los valores están en style.css, en [data-area].
 function pintaArea(){document.documentElement?.setAttribute('data-area',isOwn()?'propia':area)}
 function useCourse(code){own=false;setCourse(code);home()}
+// Pauta comentada: la pregunta oficial se lee en el PDF y aquí solo están la clave y la explicación.
+const conPdf=code=>bank.some(q=>q.subject===code&&q.consulta)
 function originOptions(){
- return area===89?choice('CPEIP 2017–2023','oficial')+choice('Forma 2024','2024')+choice('Práctica adicional','nueva'):area===66?choice('Prueba oficial 2024','2024')+choice('Preguntas propias','propia'):choice('Adaptaciones 2020','adaptada')
+ return area===89?choice('CPEIP 2017–2023','oficial')+choice('Forma 2024','2024')+choice('Práctica adicional','nueva'):subjects[area].exam?choice(conPdf(area)?'Prueba oficial 2024, con el PDF':'Prueba oficial 2024','2024')+choice('Preguntas propias','propia'):choice('Adaptaciones 2020','adaptada')
 }
 function switcher(){
  const id=planId(),aparte=id&&!subjects[curso(id)[3]]
@@ -60,12 +68,12 @@ function switcher(){
 }
 // Portada de la asignatura: de qué trata y las cuatro formas de trabajarla, en orden.
 function puertas(){
- const g=GUIAS[area],t=TALLERES[area],id=cursoDe(area)[0],n=all.length+' preguntas explicadas'
+ const g=GUIAS[area],t=TALLERES[area],id=cursoDe(area)[0],n=all.filter(i=>!bank[i].consulta).length+' preguntas explicadas'
  return [
   g?['Estudia','Guía con '+Object.keys(g.tema).length+' temas','book-open','guia()']:['Revisa','Mapa del temario 2026','list-checks',`mapScreen('${id}')`],
   ['Practica',n,'zap','configure(0)'],
-  t?['Calcula','Taller con '+Object.keys(t).length+' ejercicios','calculator','taller()']:['Lee datos',dataTitle(),'chart-no-axes-column','calculatePractice()'],
-  g?['Ponte a prueba',area===66?'Prueba oficial 2024 o simulacro':'Simulacro de 60 preguntas','timer','exam()']:['Ponte a prueba','Cuadernillo de 2020','files',`openSheet('2020-${area}')`]]
+  t?['Calcula','Taller con '+Object.keys(t).length+' ejercicios','calculator','taller()']:[subjects[area].observa?'Observa':'Lee datos',dataTitle(),'chart-no-axes-column','calculatePractice()'],
+  g?['Ponte a prueba',subjects[area].exam?'Prueba oficial 2024 o simulacro':'Simulacro de 60 preguntas','timer','exam()']:['Ponte a prueba','Cuadernillo de 2020','files',`openSheet('2020-${area}')`]]
 }
 function courseIntro(){
  const s=subjects[area],tp=[89,88,26].includes(area)
@@ -77,12 +85,12 @@ function resourcesCard(){
  <button class="shortcut" onclick="catalogScreen()">${badge(7)}Explorar las 91 áreas ${ic('chevron-right',17)}</button></section>`
 }
 function calculatePractice(){
- const ids=all.filter(i=>bank[i].blocks?.some(b=>typeof b!=='string')||bank[i].choices)
+ const ids=all.filter(i=>bank[i].blocks?.some(b=>Array.isArray(b)||b.svg)||bank[i].choices)
  checkActive(()=>start(shuffle(ids.filter(i=>!bank[i].caution)).slice(0,10),dataTitle()))
 }
-const dataTitle=()=>area===66?'Gráficos, tablas y figuras':'Tablas y operaciones'
-// Preguntas de un indicador ('1.1-2') o de un subdominio completo ('1.1').
-const topicIds=(code,k)=>bank.map((q,i)=>i).filter(i=>courseOf(i)===code&&(bank[i].ind===k||bank[i].ind?.startsWith(k+'-')))
+const dataTitle=()=>subjects[area].datos||'Tablas y operaciones'
+// Preguntas de un indicador ('1.1-2') o de un subdominio completo ('1.1') que se resuelven sin abrir un PDF.
+const topicIds=(code,k)=>bank.map((q,i)=>i).filter(i=>courseOf(i)===code&&!bank[i].consulta&&(bank[i].ind===k||bank[i].ind?.startsWith(k+'-')))
 function practiceTopic(code,k){
  own=false;setCourse(code)
  checkActive(()=>start(shuffle(topicIds(code,k)).sort((i,j)=>Number(!!data.log[i])-Number(!!data.log[j])).slice(0,12),(k.includes('-')?'Indicador ':'Subdominio ')+k.replace('-','.')))
@@ -96,8 +104,11 @@ function matrix(rows,option=false){
  }
  return `<div class="tableWrap ${wide?'many':''} ${calendar?'calendar':''} ${breve?'breve':''}" tabindex="0" role="region" aria-label="Tabla de datos"><table><thead><tr>${rows[0].map(h=>'<th scope="col">'+mate(h)+'</th>').join('')}</tr></thead><tbody>${rows.slice(1).map(row=>'<tr>'+row.map(x=>'<td>'+mate(x)+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`
 }
+// Pasaje para leer. [[ ]] destaca una parte y `verso` conserva la disposición del poema.
+const pasaje=x=>`<blockquote class="cita ${x.verso?'verso':''}"><p>${esc(x.cita).replace(/\[\[(.+?)\]\]/g,'<mark>$1</mark>')}</p>${x.fuente?`<cite>${esc(x.fuente)}</cite>`:''}</blockquote>`
+const enPdf=q=>`<div class="enPdf">${ic('file-text',20)}<div><b>Lee la pregunta ${q.ref} en la página ${q.pag} del PDF</b><p>Vuelve aquí para marcar tu respuesta y ver la explicación.</p>${officialLink(archive[paperFor(q)].paper,'Abrir el cuadernillo '+q.anio)}</div></div>`
 function structuredStem(q){
- return '<div class="stem">'+q.blocks.map(x=>Array.isArray(x)?matrix(x):x.svg?figure(x):'<p>'+mate(x)+'</p>').join('')+'</div>'
+ return '<div class="stem">'+(q.consulta?enPdf(q):'')+q.blocks.map(x=>Array.isArray(x)?matrix(x):x.cita?pasaje(x):x.svg?figure(x):'<p>'+mate(x)+'</p>').join('')+'</div>'
 }
 function optionBody(q,j){
  const c=q.choices?.[j]

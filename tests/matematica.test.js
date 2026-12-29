@@ -26,7 +26,7 @@ const html=()=>node('main').innerHTML
 const limpio=(t,donde)=>assert.ok(!/undefined|NaN|\[object Object\]|\^\{|\{[^{}]*\|/.test(t),donde+': '+(t.match(/.{30}(undefined|NaN|\[object Object\]|\^\{|\{[^{}]*\|).{30}/s)||[''])[0])
 
 test('dos preguntas propias por cada indicador de Matemática Básica',()=>{
- const qs=run('bank').filter(q=>q.src==='propia'),inds=mapa.flatMap(d=>d[1]).flatMap(([n,,list])=>list.map((_,j)=>n+'-'+(j+1)))
+ const qs=run('bank').filter(q=>q.src==='propia'&&q.subject===66),inds=mapa.flatMap(d=>d[1]).flatMap(([n,,list])=>list.map((_,j)=>n+'-'+(j+1)))
  assert.equal(inds.length,49)
  assert.equal(qs.length,98)
  for(const k of inds)assert.equal(qs.filter(q=>q.ind===k).length,2,k)
@@ -38,10 +38,13 @@ test('dos preguntas propias por cada indicador de Matemática Básica',()=>{
   assert.equal(new Set(q.opts).size,4,q.id+' repite una alternativa')
   assert.ok(q.steps.length>=2&&q.hint,q.id)
   assert.ok(q.why.every((w,j)=>j===k?w==='':w.length>12),q.id+' sin explicación de un distractor')
-  for(const f of [...q.blocks,...(q.choices||[])].filter(b=>b.svg))assert.ok(f.alt.length>15&&f.svg.includes('viewBox')&&!/NaN|undefined/.test(f.svg),q.id)
+  for(const f of [...q.blocks,...(q.choices||[])].filter(b=>b.svg))assert.ok(f.alt.length>15&&/viewBox|<img /.test(f.svg)&&!/NaN|undefined/.test(f.svg),q.id)
  }
  const claves=[...'ABCD'].map(l=>qs.filter(q=>q.key===l).length)
  assert.ok(Math.min(...claves)>=18,'claves '+claves)
+ // En las preguntas de enseñanza, elegir siempre la alternativa más larga no debe servir.
+ const did=qs.filter(q=>q.d==='D5'),larga=did.filter(q=>{const n=q.opts.map(o=>o.length);return n['ABCD'.indexOf(q.key)]===Math.max(...n)}).length
+ assert.ok(larga<=did.length/2,'la clave es la más larga en '+larga+' de '+did.length)
 })
 
 test('las 60 preguntas oficiales de 2024 siguen la pauta y están en la guía',()=>{

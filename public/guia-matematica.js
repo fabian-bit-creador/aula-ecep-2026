@@ -2,7 +2,7 @@
 // Guía visual de Matemática de Educación Básica: un apartado por subdominio del temario 2026.
 // Los conteos son una clasificación propia de siete formas liberadas. Las de 2022 y 2023 traen el mismo cuadernillo y se cuentan una vez.
 if(typeof window!=='undefined'){
- const {card,key,tallerBtn}=window.guiaPartes,T=Dibujo,ID='educacion_basica_matematica'
+ const {card,partes}=window.guiaPartes,T=Dibujo
  const anios=[2017,2018,2019,2020,2021,2023,2024]
  const temas=[
   ['1.1','Sistemas numéricos',6,3,3,3,3,2,3],['1.2','Proporciones y porcentajes',3,4,4,4,4,3,4],['1.3','Potencias y raíces',3,3,3,3,3,3,3],
@@ -11,22 +11,12 @@ if(typeof window!=='undefined'){
   ['4.1','Estadística',5,3,5,5,5,5,5],['4.2','Probabilidad',4,7,4,4,3,4,4],
   ['5.1','Estrategias de enseñanza',8,6,8,11,8,7,11],['5.2','Aprendizaje',5,6,6,5,2,2,3],['5.3','Evaluación',3,4,4,4,3,3,4]]
  const letra=(x,y,t,o)=>T.texto(x,y,t,{w:700,...o}),fig=f=>figure(f)
- const tabla=(cab,filas)=>`<div class="gScroll"><div class="gTable gT${cab.length}${cab.length>2?' gPila':''}">${cab.map(c=>`<b>${mate(c)}</b>`).join('')}${filas.map(r=>r.map((c,i)=>`<span class="${i?'':'gStrong'}"${i&&cab.length>2?` data-c="${esc(cab[i])}"`:''}>${mate(c)}</span>`).join('')).join('')}</div></div>`
- const puntos=ls=>key(ls.map(([a,b])=>`<b>${mate(a)}</b> ${mate(b)}`))
- const sub=t=>`<h3 class="gSub">${t}</h3>`
- const p=t=>`<p>${mate(t)}</p>`
- function tema(n,titulo,cuerpo){
-  const nat=nacional(ID)[n],gens=Object.entries(TALLERES[66]).filter(([,g])=>g.s===n)
-  return card(n,titulo,+n[0],`<p class="gDato">${nat?`Logro promedio del país en 2025: ${decimal(nat)} %. `:''}Preguntas en la forma 2024: ${temas.find(t=>t[0]===n).at(-1)}.</p>${cuerpo}`,
-   `<p>Hay ${topicIds(66,n).length} preguntas de este tema, entre oficiales y propias.${gens.length?' En el taller cada ejercicio trae datos nuevos.':''}</p><div class="gActs">${btn(ic('zap',16)+'Practicar '+Math.min(12,topicIds(66,n).length)+' preguntas',`practiceTopic(66,'${n}')`,'primary')}${gens.map(([k,g])=>btn(ic('calculator',16)+g.t,`tallerGo('${k}')`,'outline')).join('')}</div>`)
- }
+ const {tabla,puntos,sub,p,tema,pesos}=partes(66,temas)
 
  function peso(){
-  const nat=nacional(ID),filas=temas.map(t=>[t[0],t[1],t.at(-1),nat[t[0]]]).sort((a,b)=>a[3]-b[3])
   return card('peso','Los tres subdominios que más costaron sumaron 20 de las 60 preguntas de 2024',0,
    `<p>Ordenados desde el que tuvo menor logro promedio en el país en 2025. Si tienes pocas semanas, parte por arriba.</p>
-   <div class="gPeso" role="table" aria-label="Preguntas en 2024 y logro nacional de 2025 por subdominio"><div role="row"><b role="columnheader">Subdominio</b><b role="columnheader">Preguntas en 2024</b><b role="columnheader">Logro del país en 2025</b></div>
-   ${filas.map(([n,t,q,v])=>`<div role="row"><span role="cell">${n} ${esc(t)}</span><span role="cell"><i style="--v:${q/11}"></i>${q}</span><span role="cell"><i class="b" style="--v:${v/100}"></i>${decimal(v)} %</span></div>`).join('')}</div>`+
+   ${pesos()}`+
    puntos([['Enseñanza-aprendizaje pesa cerca de un tercio.','Fueron 18 de las 60 preguntas de 2024. No basta con dominar el contenido.'],['Estadística tuvo el menor logro.','Suele tener cinco preguntas por forma y pide interpretar, más que calcular.'],['Son datos distintos.','El logro nacional viene del informe de 2025. Los conteos son de la forma liberada de 2024, porque la de 2025 no está publicada.']]))
  }
  function repetidos(){
@@ -150,6 +140,6 @@ if(typeof window!=='undefined'){
   render:{peso,repetidos,...secciones},
   previos:{peso:'Los temas que más costaron en el país y cuánto pesan',repetidos:'Cuántas preguntas trajo cada tema por año'},
   // Todas las preguntas de la forma 2024, clasificadas por subdominio.
-  tema:Object.fromEntries(temas.map(([n])=>[n,{d:+n[0],de:de[n],p:bank.map((q,i)=>i).filter(i=>bank[i].anio===2024&&bank[i].ind.startsWith(n+'-'))}])),
+  tema:Object.fromEntries(temas.map(([n])=>[n,{d:+n[0],de:de[n],p:bank.map((q,i)=>i).filter(i=>bank[i].subject===66&&bank[i].anio===2024&&bank[i].ind.startsWith(n+'-'))}])),
   note:'Material propio de Aula ECEP. No reemplaza el temario oficial ni las Bases Curriculares.'}
 }

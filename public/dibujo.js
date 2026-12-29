@@ -78,6 +78,24 @@ const Dibujo=(()=>{
   else if(unidad)s.push(texto(x0-46,18,unidad,{anchor:'start',size:12.5,fill:gris,w:450}))
   return lienzo(w,h,alt,s.join(''))
  }
- return {tinta,gris,azul,naranja,verde,texto,linea,poligono,punto,circulo,arco,lienzo,recta,plano,barras,coma}
+ // Cómic de viñetas propias. Cada viñeta mide 240 × 200 y se apila en el teléfono.
+ // viñeta: {fondo, personas:[{x,y,cara,color,brazo}], globos:[{t:[líneas],x,y,a:[x,y],size}], extra, cartel}
+ function persona({x,y=196,cara='calma',color=azul,alto=74,mira=0}){
+  const cy=y-alto,ojos=[-6,6].map(d=>`<circle cx="${n1(x+d+mira*3)}" cy="${n1(cy-3)}" r="2.2" fill="${tinta}"/>`).join('')
+  const boca={calma:`M${x-5+mira*3} ${cy+7}h10`,feliz:`M${x-7+mira*3} ${cy+4}q7 8 14 0`,triste:`M${x-6+mira*3} ${cy+9}q6 -6 12 0`,habla:`M${x-4+mira*3} ${cy+7}a4 4 0 1 0 8 0a4 4 0 1 0 -8 0`}[cara]
+  return `<path d="M${n1(x-24)} ${y}q0 ${n1(-alto*.62)} 24 ${n1(-alto*.62)}t24 ${n1(alto*.62)}z" fill="${color}" stroke="${tinta}" stroke-width="2" stroke-linejoin="round"/>`+
+   `<circle cx="${x}" cy="${n1(cy)}" r="19" fill="#fff" stroke="${tinta}" stroke-width="2"/>${ojos}<path d="${boca}" fill="${cara==='habla'?tinta:'none'}" stroke="${tinta}" stroke-width="2" stroke-linecap="round"/>`
+ }
+ // El globo se ajusta a sus líneas. `a` es el punto al que apunta la cola.
+ function globo({t,x,y,a,size=14}){
+  const an=Math.max(...t.map(s=>s.length))*size*.56+22,al=t.length*(size+4)+14,x0=Math.min(Math.max(x-an/2,4),236-an),cx=Math.min(Math.max(a?a[0]:x,x0+18),x0+an-18)
+  return `<rect x="${n1(x0)}" y="${y}" width="${n1(an)}" height="${n1(al)}" rx="13" fill="#fff" stroke="${tinta}" stroke-width="2"/>`+
+   (a?`<path d="M${n1(cx-7)} ${n1(y+al-1)}L${n1(a[0])} ${n1(a[1])}L${n1(cx+7)} ${n1(y+al-1)}z" fill="#fff" stroke="${tinta}" stroke-width="2" stroke-linejoin="round"/><path d="M${n1(cx-6)} ${n1(y+al-1.5)}h12" stroke="#fff" stroke-width="3"/>`:'')+
+   t.map((s,i)=>texto(x0+an/2,y+size+8+i*(size+4),s,{size,w:600})).join('')
+ }
+ const comic=(vinetas,alt)=>({alt,svg:`<div class="tira" role="img" aria-label="${esc(alt)}">${vinetas.map(v=>`<svg class="fig" viewBox="0 0 240 200" aria-hidden="true"><rect x="1" y="1" width="238" height="198" rx="6" fill="${v.fondo||'#fff'}"/>${v.atras||''}${(v.personas||[]).map(persona).join('')}${v.extra||''}${(v.globos||[]).map(globo).join('')}<rect x="1" y="1" width="238" height="198" rx="6" fill="none" stroke="${tinta}" stroke-width="2"/></svg>`).join('')}</div>`})
+ // Imagen guardada en public/img. Se usa igual que un dibujo. Cada archivo se registra en public/img/creditos.json.
+ const imagen=(archivo,alt,w,h,max=w)=>({alt,svg:`<img class="fig" src="/img/${esc(archivo)}" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async" style="max-width:min(100%,${max}px)">`})
+ return {tinta,gris,azul,naranja,verde,texto,linea,poligono,punto,circulo,arco,lienzo,recta,plano,barras,comic,imagen,coma}
 })()
 if(typeof module!=='undefined')module.exports={mate,llano,Dibujo}

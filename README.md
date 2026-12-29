@@ -2,7 +2,7 @@
 
 Preparación para la Evaluación de Conocimientos Específicos y Pedagógicos de Chile. Usa los temarios de 2026 y arma un plan hasta la siguiente prueba.
 
-[Estudiar en la aplicación](https://aula-ecep-2026.vercel.app/) · [Fuentes y descargas](fuentes/README.md) · [Guía para Claude y colaboradores](CLAUDE.md)
+[Estudiar en la aplicación](https://aula-ecep-2026.vercel.app/) · [Fuentes y descargas](fuentes/README.md) · [Guía técnica](CLAUDE.md) · [Indicaciones para ChatGPT y colaboradores](AGENTS.md)
 
 ## Mapa y plan semanal
 
@@ -16,12 +16,12 @@ Preparación para la Evaluación de Conocimientos Específicos y Pedagógicos de
 
 - En **Áreas**, busca por nombre o nivel entre 91 temarios de 2026. Puedes leer los dominios, descargar el texto o consultar el PDF oficial. Hay cuadernillos relacionados para 89 áreas.
 - En **Pruebas anteriores**, pulsa **Responder** para ver el PDF original y marcar A, B, C o D. Al entregar, compara tus respuestas con la pauta y revisa las explicaciones disponibles. Si el visor falla, pulsa **Abrir PDF aparte**. En **Progreso** puedes reanudar una hoja.
-- En **Inicio**, elige Recursos Humanos, Logística, Contabilidad, Matemática Básica, Matemática Media o Física para hacer una práctica guiada. **Tablas y operaciones**, o **Gráficos, tablas y figuras** en Matemática Básica, reúne hasta diez ejercicios con datos o alternativas organizadas. En cada ejercicio puedes pedir una pista antes de contestar.
+- En **Inicio**, elige Recursos Humanos, Logística, Contabilidad, Matemática Básica, Lenguaje Básica, Matemática Media o Física para hacer una práctica guiada. **Tablas y operaciones**, **Gráficos, tablas y figuras** en Matemática Básica o **Cómics, gráficos y tablas** en Lenguaje, reúne hasta diez ejercicios con datos o alternativas organizadas. En cada ejercicio puedes pedir una pista antes de contestar.
 - Para repasar importaciones, elige Recursos Humanos y busca `2022 · P25` en **Preguntas**. Compara en cada alternativa el valor afecto y el impuesto. La explicación muestra cómo se obtiene la base del IVA.
 
 ## Matemática de Educación Básica
 
-Es la primera asignatura completa. Sirve de modelo para las siguientes.
+Es la primera asignatura completa.
 
 - **60 preguntas oficiales** de la forma 2024, con el enunciado, las alternativas y la clave del CPEIP. Las figuras se volvieron a dibujar. La pista, la solución y el análisis de cada alternativa son propios. Cinco se marcan como casos con reservas (P7, P8, P31, P49 y P52) y la explicación dice por qué. Las imágenes de la P51 solo se describen, con enlace al cuadernillo.
 - **98 preguntas propias**, dos por cada uno de los 49 indicadores del temario 2026. Cada una trae pista, solución paso a paso y el error que explica cada alternativa incorrecta. No son preguntas oficiales ni copias de un cuadernillo, y la página lo indica en cada una.
@@ -32,11 +32,20 @@ Es la primera asignatura completa. Sirve de modelo para las siguientes.
 
 Los resultados se comprobaron con un cálculo independiente. Antes de ofrecerla a otros docentes, conviene que la revise una persona especialista en Matemática.
 
+## Lenguaje y Comunicación de Educación Básica
+
+- **96 preguntas propias**, al menos dos por cada uno de los 30 indicadores del temario 2026. Incluyen cómics, un afiche, un gráfico, un diagrama y textos literarios de dominio público. Cada una explica por qué falla cada alternativa.
+- **Pauta comentada de 2024.** Las 60 preguntas se leen en el cuadernillo oficial, porque incluye obras de otros autores. La aplicación indica la página, corrige y explica cada clave con palabras propias. Cinco se marcan como casos con reservas (P3, P47, P53, P55 y P56).
+- **Guía práctica** con 7 temas, qué priorizar y cómo leer cada tipo de pregunta.
+- **Prueba** oficial junto al PDF o simulacro propio de 60 preguntas en 2 h 30 min, con la misma cantidad por subdominio que en 2024.
+
+La cantidad de preguntas por tema es una clasificación propia. Antes de ofrecerla a otros docentes, conviene que la revise una persona especialista en Lenguaje.
+
 ## Cobertura
 
 El archivo enlaza 602 cuadernillos de 2017 a 2024. Hay 588 con corrección automática y 14 para consulta manual. Las 33.423 respuestas de las pautas son posiciones corregibles. Una pregunta puede repetirse entre años.
 
-El banco guiado contiene 566 preguntas explicadas. Recursos Humanos conserva 322 preguntas históricas y 38 de práctica. Matemática Básica tiene 60 oficiales de 2024 y 98 propias. Logística, Contabilidad, Matemática Media y Física tienen 12 adaptaciones cada una de las formas de 2020. Las explicaciones son material de estudio propio. Los criterios y las cifras de las pruebas históricas pueden diferir de los actuales.
+El banco guiado contiene 662 preguntas explicadas y 60 entradas que comentan la forma 2024 de Lenguaje. Recursos Humanos conserva 322 preguntas históricas y 38 de práctica. Matemática Básica tiene 60 oficiales de 2024 y 98 propias. Lenguaje Básica tiene 96 propias. Logística, Contabilidad, Matemática Media y Física tienen 12 adaptaciones cada una de las formas de 2020. Las explicaciones son material de estudio propio. Los criterios y las cifras de las pruebas históricas pueden diferir de los actuales.
 
 Recursos Humanos tiene además simulacros de 60 preguntas y un [solucionario en PDF](public/Solucionario-ECEP-2026.pdf) del banco original. Su taller genera 12 tipos de ejercicios sobre remuneraciones, finiquitos, impuesto único, seguro de cesantía, honorarios, IVA e importaciones. La UF, la UTM, los topes y las comisiones son datos del ejercicio. Los intentos del taller se guardan solo en el navegador.
 
