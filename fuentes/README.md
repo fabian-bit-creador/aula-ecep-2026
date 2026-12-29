@@ -60,3 +60,5 @@ La opción completa puede consumir varios GB y depende de los límites de los se
 - En Educación Parvularia, el gráfico muestra 7,5 % en Desarrollo socioemocional y 6,8 % en Desarrollo psicomotriz. Están fuera de la lista porque difieren mucho del resto y falta confirmarlos. La página lo advierte.
 - En las pruebas técnico-profesionales, EPJA, lengua indígena y algunas de Educación Especial y Media, el informe publica solo el dominio pedagógico.
 - No hay datos para Francés, Asistencia en Geología, Muebles y Terminaciones en Madera, Pesquería, Quechua ni Rapa Nui.
+
+Consulta el [refuerzo visual por indicador](refuerzo-visual.md) para ver los ejercicios complementarios, las fuentes de las láminas y el uso de los SVG de Ciencias Naturales.

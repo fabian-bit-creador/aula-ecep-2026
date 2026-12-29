@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" role="img" aria-labelledby="titulo descripcion" font-family="Arial, sans-serif" font-size="22">
+  <title id="titulo">Recorrido de la sangre por el corazón</title>
+  <desc id="descripcion">Vista frontal esquemática. Las flechas resumen el recorrido en distintas fases del latido. Las válvulas permiten el paso en un solo sentido.</desc>
+  <defs><marker id="punta" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 14 7 0 14Z" fill="#162340"/></marker></defs>
+  <rect width="600" height="400" fill="#fff"/>
+  <g stroke="#162340" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M159 178 Q149 101 218 105 Q260 106 297 131 Q331 99 383 107 Q455 114 442 197 C466 278 405 335 343 382 Q312 388 230 332 Q138 263 159 178Z" fill="#e4e7fa"/>
+    <path stroke-linecap="butt" d="M275 202 V50 Q275 27 251 27 H202" fill="none" stroke-width="37"/><path stroke-linecap="butt" d="M275 202 V50 Q275 27 251 27 H202" stroke="#bddffb" stroke-width="32" fill="none"/>
+    <path stroke-linecap="butt" d="M325 202 V50 Q325 27 349 27 H398" fill="none" stroke-width="37"/><path stroke-linecap="butt" d="M325 202 V50 Q325 27 349 27 H398" stroke="#ffe1a0" stroke-width="32" fill="none"/>
+    <path d="M191 199 Q151 272 253 326 L303 354 Q275 312 291 215 V160 H259 V199 H235 V199" fill="#bddffb"/>
+    <path d="M309 160 V218 Q303 308 339 354 Q423 288 408 215 L400 201 H363 V201 H341 V160 H309" fill="#ffe1a0"/>
+    <path d="M191 201 V185 Q159 175 170 137 H151 V111 H182 C219 88 249 114 249 148 Q250 177 235 185 V202" fill="#bddffb"/>
+    <path d="M363 201 V185 Q345 163 353 136 Q364 93 405 110 H447 V136 H431 Q440 172 400 185 V201" fill="#ffe1a0"/>
+    <path d="M191 185 Q183 205 197 216 L202 193Z M235 185 Q241 203 228 216 L224 193Z M363 185 Q357 204 369 216 L373 193Z M400 185 Q407 205 395 216 L390 193Z" fill="white"/>
+    <path d="M261 160 H289" stroke="#bddffb" stroke-width="4" stroke-linecap="butt"/>
+    <path d="M311 160 H339" stroke="#ffe1a0" stroke-width="4" stroke-linecap="butt"/>
+    <g transform="translate(275 89)"><path d="M-15 3 Q-7 0 -7 -12 Q-20 -8 -15 3 M15 3 Q7 0 7 -12 Q20 -8 15 3" fill="#fff"/></g>
+    <g transform="translate(325 89)"><path d="M-15 3 Q-7 0 -7 -12 Q-20 -8 -15 3 M15 3 Q7 0 7 -12 Q20 -8 15 3" fill="#fff"/></g>
+    <path d="M160 124 H201 Q213 124 213 144 V167" fill="none" stroke-width="4" marker-end="url(#punta)"/>
+    <path d="M440 123 H396 Q382 123 382 141 V167" fill="none" stroke-width="4" marker-end="url(#punta)"/>
+    <path d="M213 185 V239 Q214 271 250 291" fill="none" stroke-width="4" marker-end="url(#punta)"/>
+    <path d="M382 185 V241 Q382 273 357 296" fill="none" stroke-width="4" marker-end="url(#punta)"/>
+    <path d="M263 274 Q275 257 275 229 V107" fill="none" stroke-width="4" marker-end="url(#punta)"/>
+    <path d="M342 281 Q325 252 325 226 V107" fill="none" stroke-width="4" marker-end="url(#punta)"/>
+    <path d="M275 68 V49 Q275 27 254 27 H221" fill="none" stroke-width="4" marker-end="url(#punta)"/>
+    <path d="M325 68 V49 Q325 27 346 27 H379" fill="none" stroke-width="4" marker-end="url(#punta)"/>
+    <path d="M203 76 H241 L262 83" fill="none" stroke-width="2.4"/>
+    <circle cx="262" cy="83" r="3.5" fill="#162340" stroke="none"/>
+    <path d="M397 77 H359 L338 83" fill="none" stroke-width="2.4"/>
+    <circle cx="338" cy="83" r="3.5" fill="#162340" stroke="none"/>
+    <path d="M132 169 H180" fill="none" stroke-width="2.4"/>
+    <circle cx="180" cy="169" r="3.5" fill="#162340" stroke="none"/>
+    <path d="M469 169 H418" fill="none" stroke-width="2.4"/>
+    <circle cx="418" cy="169" r="3.5" fill="#162340" stroke="none"/>
+    <path d="M135 222 H159 L192 201" fill="none" stroke-width="2.4"/>
+    <circle cx="192" cy="201" r="3.5" fill="#162340" stroke="none"/>
+    <path d="M465 222 H441 L400 201" fill="none" stroke-width="2.4"/>
+    <circle cx="400" cy="201" r="3.5" fill="#162340" stroke="none"/>
+    <path d="M138 283 H182 L219 278" fill="none" stroke-width="2.4"/>
+    <circle cx="219" cy="278" r="3.5" fill="#162340" stroke="none"/>
+    <path d="M462 283 H422 L391 273" fill="none" stroke-width="2.4"/>
+    <circle cx="391" cy="273" r="3.5" fill="#162340" stroke="none"/>
+  </g>
+  <g fill="#162340" font-weight="bold">
+    <text x="142" y="123" text-anchor="end">Venas cavas</text>
+    <text x="126" y="165" text-anchor="end">Aurícula <tspan x="126" dy="24">derecha</tspan></text>
+    <text x="131" y="221" text-anchor="end">Válvula <tspan x="131" dy="24">tricúspide</tspan></text>
+    <text x="129" y="283" text-anchor="end">Ventrículo <tspan x="129" dy="24">derecho</tspan></text>
+    <text x="194" y="82" text-anchor="end">Válvula pulmonar</text>
+    <text x="191" y="23" text-anchor="end">Arteria <tspan x="191" dy="24">pulmonar</tspan></text>
+    <text x="461" y="110" text-anchor="start">Venas <tspan x="461" dy="24">pulmonares</tspan></text>
+    <text x="475" y="165" text-anchor="start">Aurícula <tspan x="475" dy="24">izquierda</tspan></text>
+    <text x="470" y="221" text-anchor="start">Válvula <tspan x="470" dy="24">mitral</tspan></text>
+    <text x="469" y="283" text-anchor="start">Ventrículo <tspan x="469" dy="24">izquierdo</tspan></text>
+    <text x="406" y="82" text-anchor="start">Válvula aórtica</text>
+    <text x="410" y="35" text-anchor="start">Aorta</text>
+  </g>
+</svg>

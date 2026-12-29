@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" role="img" aria-labelledby="titulo detalle" font-family="Arial, sans-serif" font-size="22">
+  <title id="titulo">Transporte a través de la membrana plasmática</title>
+  <desc id="detalle">Cada fila es un ejemplo independiente de ingreso a la célula. En las cuatro primeras, la flecha indica el flujo neto. En la última se observa cómo la membrana rodea material del exterior y forma una vesícula.</desc>
+  <defs>
+    <g id="unidad" stroke-width="1.6">
+      <path d="M-13 -3 L-9 -3 -6 -1 -2 -3 M-13 3 L-8 3 -5 5 -2 3 M13 -3 L9 -3 6 -1 2 -3 M13 3 L8 3 5 5 2 3" fill="none"/>
+      <circle cx="-17" r="5.3" fill="#bfc9f6"/>
+      <circle cx="17" r="5.3" fill="#bfc9f6"/>
+    </g>
+    <g id="banda">
+      <path d="M-17 -32 H17 V32 H-17Z" fill="#eff1ff" stroke="none"/>
+      <use href="#unidad" y="-26"/><use href="#unidad" y="-13"/>
+      <use href="#unidad" y="13"/><use href="#unidad" y="26"/>
+    </g>
+    <circle id="punto" r="6.1" fill="#ffcb71"/>
+    <path id="figura" d="M-7 0 -3.5 -6.5 H3.5 L7 0 3.5 6.5 H-3.5Z" fill="#b4a1ef"/>
+    <path id="gota" d="M0 -12 C-2 -8 -8 -2 -8 2 A8 8 0 0 0 8 2 C8 -2 2 -8 0 -12Z" fill="#72caff"/>
+    <rect id="cuadro" x="-6" y="-6" width="12" height="12" rx="1" fill="#ffcb71"/>
+    <path id="rayo" d="M-1 -12 H9 L2 -2 H9 L-6 13 -2 3 H-9Z" fill="#ffd05b"/>
+    <g id="flecha" fill="#162340" stroke="none">
+      <path d="M-57 -2.3 H41 V-9 L59 0 41 9 V2.3 H-57Z"/>
+    </g>
+    <g id="paso">
+      <use href="#banda"/>
+      <path d="M-33 -20 Q-26 -31 -13 -23 Q0 -17 13 -23 Q26 -31 33 -20 L33 -11 Q31 -6 23 -8 Q0 -13 -23 -8 Q-31 -6 -33 -11Z" fill="#c1b2f4"/>
+      <path d="M-33 20 Q-26 31 -13 23 Q0 17 13 23 Q26 31 33 20 L33 11 Q31 6 23 8 Q0 13 -23 8 Q-31 6 -33 11Z" fill="#c1b2f4"/>
+      <use href="#flecha"/>
+    </g>
+    <path id="grupo" d="M-12 -4 Q-10 -13 -2 -10 Q6 -15 9 -6 Q18 0 10 6 Q7 14 -2 10 Q-12 14 -12 5 Q-18 1 -12 -4Z" fill="#ffcb71"/>
+  </defs>
+  <rect width="600" height="400" fill="#fff"/>
+  <g fill="#f1f4fb">
+    <rect x="5" y="34" width="590" height="64" rx="12"/>
+    <rect x="5" y="162" width="590" height="64" rx="12"/>
+    <rect x="5" y="290" width="590" height="64" rx="12"/>
+  </g>
+  <g stroke="#162340" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(366 66)">
+      <use href="#banda"/>
+      <use href="#punto" x="-151" y="-12"/><use href="#punto" x="-143" y="14"/>
+      <use href="#punto" x="-119" y="-17"/><use href="#punto" x="-111" y="6"/>
+      <use href="#punto" x="-82" y="-9"/><use href="#punto" x="-72" y="16"/>
+      <use href="#punto" x="92" y="7"/><use href="#punto" x="169" y="-12"/>
+      <use href="#unidad"/>
+      <path d="M-55 0 H45" stroke="white" stroke-width="8"/>
+      <use href="#flecha"/>
+    </g>
+    <g transform="translate(366 130)">
+      <use href="#paso"/>
+      <use href="#figura" x="-149" y="10"/><use href="#figura" x="-127" y="-14"/>
+      <use href="#figura" x="-113" y="14"/><use href="#figura" x="-96" y="-5"/>
+      <use href="#figura" x="-68" y="-16"/><use href="#figura" x="-77" y="13"/>
+      <use href="#figura" x="105" y="-11"/><use href="#figura" x="186" y="9"/>
+    </g>
+    <g transform="translate(366 194)">
+      <use href="#paso"/>
+      <use href="#cuadro" x="-135" y="-10"/>
+      <use href="#gota" x="-81" y="1"/><use href="#gota" x="82" y="1"/>
+      <use href="#cuadro" x="118" y="-13"/><use href="#cuadro" x="127" y="13"/>
+      <use href="#cuadro" x="153" y="-5"/><use href="#cuadro" x="188" y="-15"/>
+      <use href="#cuadro" x="198" y="12"/>
+    </g>
+    <g transform="translate(366 258)">
+      <use href="#banda"/>
+      <use href="#figura" x="-133" y="8"/><use href="#figura" x="-85" y="-12"/>
+      <path d="M-34 -12 Q-43 -27 -21 -27 Q-11 -27 -6 -21 L9 -24 Q36 -31 36 -15 L30 0 Q43 10 34 21 Q26 31 9 24 L-6 20 Q-22 31 -34 21 Q-41 15 -31 0Z" fill="#c1b2f4"/>
+      <path d="M-30 -13 Q-6 0 12 -10 L28 -13 M-30 13 Q-6 0 12 10 L28 13" fill="none"/>
+      <use href="#flecha"/>
+      <use href="#rayo" transform="translate(62 17) scale(.92)"/>
+      <use href="#figura" x="83" y="-13"/><use href="#figura" x="99" y="12"/>
+      <use href="#figura" x="118" y="-8"/><use href="#figura" x="143" y="11"/>
+      <use href="#figura" x="164" y="-15"/><use href="#figura" x="193" y="5"/>
+    </g>
+    <g transform="translate(366 322)">
+      <path d="M-22 -31 Q-22 -17 0 -17 H25 A17 17 0 0 1 25 17 H0 Q-22 17 -22 31 H22 V25 H25 A25 25 0 0 0 25 -25 H22 V-31Z" fill="#bfc9f6"/>
+      <use href="#grupo" x="-112"/>
+      <use href="#flecha" transform="translate(-47 0) scale(.7 1)"/>
+      <use href="#grupo" x="24"/>
+      <path d="M55 -2 H69 V-7 L81 0 69 7 V2 H55Z" fill="#162340" stroke="none"/>
+      <use href="#rayo" transform="translate(60 18) scale(.88)"/>
+      <circle cx="110" r="26" fill="#bfc9f6"/>
+      <circle cx="110" r="19" fill="#fff"/>
+      <use href="#grupo" x="110"/>
+    </g>
+  </g>
+  <g fill="#162340" font-weight="bold">
+    <g text-anchor="middle">
+      <text x="17" text-anchor="start" y="25">Mecanismo</text>
+      <text x="245" y="25">Exterior</text>
+      <text x="366" y="25">Membrana</text>
+      <text x="502" y="25">Interior</text>
+    </g>
+    <text x="17" y="61">Difusión<tspan x="17" dy="24">simple</tspan></text>
+    <text x="17" y="125">Difusión<tspan x="17" dy="24">facilitada</tspan></text>
+    <text x="17" y="202">Ósmosis</text>
+    <text x="17" y="253">Transporte<tspan x="17" dy="24">activo</tspan></text>
+    <text x="17" y="330">Endocitosis</text>
+    <text x="507" y="330" font-weight="normal">Vesícula</text>
+  </g>
+  <g transform="translate(0 378)" stroke="#162340" stroke-width="2.2" stroke-linejoin="round">
+    <use href="#gota" x="20"/><use href="#cuadro" x="130"/><use href="#rayo" x="247"/>
+    <use href="#flecha" transform="translate(455 0) scale(.35 .8)"/>
+    <g fill="#162340" stroke="none">
+      <text x="37" y="7">Agua</text><text x="146" y="7">Soluto</text>
+      <text x="264" y="7">Energía (ATP)</text><text x="482" y="7">Flujo neto</text>
+    </g>
+  </g>
+</svg>

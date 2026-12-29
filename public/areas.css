@@ -264,3 +264,30 @@ sup{font-size:.72em;line-height:0;vertical-align:.48em}
  .tira{grid-template-columns:minmax(0,300px);justify-content:center}
  .cita{padding:12px 14px}
 }
+
+/* Refuerzo visual y ampliación de figuras */
+.accesoVisual{width:100%;text-align:left}
+.accesoVisual .domainText{display:grid;flex:1}
+.visual{max-width:760px}
+.visual>.spread,.visual .spread{flex-wrap:wrap;gap:10px}
+.visual select{max-width:100%}
+.visual .card{padding:clamp(14px,3vw,30px);margin:16px 0;overflow-wrap:anywhere}
+.visual h1{font-size:clamp(23px,4vw,30px);margin:10px 0}
+.visual p,.visual .docs,.visual .marks,.visual h3{margin:14px 0;line-height:1.6}
+.visual details{padding:12px 0}
+.visual summary{cursor:pointer;font-weight:600;color:var(--fuerte)}
+.visual .marks{flex-wrap:wrap}
+.visual article>.figura{margin:20px auto}
+.visual .fig{margin:auto}
+.visual .option:disabled{opacity:1;cursor:default}
+.visual .option .letter{flex:none}
+.ampliable figcaption{margin-top:5px;text-align:center}
+.ampliable figcaption .textlink{font-size:14px;padding:7px}
+dialog:has(.lupaVisual){width:min(96%,1040px);padding:16px}
+.lupaVisual{max-height:64dvh;overflow:auto;background:white;overscroll-behavior:contain}
+.lupaVisual .fig{max-width:none!important;width:max(100%,680px);height:auto}
+.lupaVisual .tira{display:grid;grid-template-columns:1fr;width:max(100%,680px)}
+@media(max-width:520px){
+ .visual article>.figura,.visual details>.figura{margin-inline:-13px}
+ .visual .docs button{white-space:normal}
+}
