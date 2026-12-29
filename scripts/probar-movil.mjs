@@ -68,7 +68,7 @@ try {
   await page.locator('#oficial #feedback').waitFor()
   assert.equal(await page.evaluate(()=>Object.keys(data.log).length>0),true)
   await fits('Tema de la guía')
-  for(const code of [89,63,66]){
+  for(const code of [89,63,65,66]){
    const temas=await page.evaluate(c=>{setCourse(c);return Object.keys(GUIAS[c].render)},code)
    for(const k of temas){await page.evaluate(k=>guia(k),k);await fits('Guía '+k)}
   }
@@ -85,7 +85,7 @@ try {
   await page.getByRole('button',{name:'Repasar en la guía'}).click()
   await page.getByRole('button',{name:'Volver a mi práctica'}).click()
   await page.locator('#feedback').waitFor()
-  const anchas=await page.evaluate(()=>bank.map((q,i)=>i).filter(i=>[66,63].includes(bank[i].subject)).filter(i=>{
+  const anchas=await page.evaluate(()=>bank.map((q,i)=>i).filter(i=>[66,63,65].includes(bank[i].subject)).filter(i=>{
    data.s=null;start([i],'Prueba');pick((ans(i)+1)%4);check()
    return document.documentElement.scrollWidth-innerWidth>1
   }).map(i=>bank[i].id))

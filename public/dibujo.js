@@ -21,6 +21,16 @@ const Dibujo=(()=>{
   const q=t=>[c[0]+r*Math.cos(t*Math.PI/180),c[1]-r*Math.sin(t*Math.PI/180)].map(n1).join(' ')
   return `<path d="M${q(a)}A${r} ${r} 0 ${b-a>180?1:0} 0 ${q(b)}" fill="none" stroke="${o.color||naranja}" stroke-width="${o.ancho||2.5}"/>`
  }
+ // Piezas para esquemas de Ciencias: cajas, trazos, flechas, ampolletas y pilas.
+ const rect=(x,y,w,h,o={})=>`<rect x="${n1(x)}" y="${n1(y)}" width="${n1(w)}" height="${n1(h)}" rx="${o.r??8}" fill="${o.relleno||'#fff'}" stroke="${o.color||tinta}" stroke-width="${o.ancho||2}"/>`
+ const trazo=(d,o={})=>`<path d="${d}" fill="${o.relleno||'none'}" stroke="${o.color||tinta}" stroke-width="${o.ancho||2}" stroke-linejoin="round" stroke-linecap="round" ${o.trazo?`stroke-dasharray="${o.trazo}"`:''}/>`
+ const flecha=(a,b,o={})=>{
+  const g=Math.atan2(b[1]-a[1],b[0]-a[0]),c=o.color||tinta,l=12,q=d=>[b[0]-l*Math.cos(g+d),b[1]-l*Math.sin(g+d)]
+  return linea(a,[b[0]-8*Math.cos(g),b[1]-8*Math.sin(g)],{color:c,ancho:o.ancho||3})+poligono([b,q(.45),q(-.45)],{relleno:c,color:c,ancho:1})
+ }
+ const foco=(x,y,on=true)=>circulo([x,y],15,{relleno:on?'#ffe9a8':'#fff'})+linea([x-10,y-10],[x+10,y+10])+linea([x-10,y+10],[x+10,y-10])
+ // Pila sobre un cable horizontal: la línea larga es el polo positivo.
+ const pila=(x,y)=>rect(x-6,y-3,12,6,{color:'#fff',r:0})+linea([x-6,y-15],[x-6,y+15],{ancho:3})+linea([x+6,y-8],[x+6,y+8],{ancho:5})
  // Envuelve el contenido. El texto alternativo describe la figura completa.
  const lienzo=(w,h,alt,contenido,max=w)=>({svg:`<svg class="fig" viewBox="0 0 ${w} ${h}" style="max-width:${max}px" role="img" aria-label="${esc(alt)}">${contenido}</svg>`,alt})
 
@@ -36,18 +46,19 @@ const Dibujo=(()=>{
   return lienzo(w,h,alt,linea([6,y],[w-6,y],{ancho:1.8})+marcas.join('')+tr+puntos.map(([v,n])=>punto([x(v),y])+texto(x(v),y-14,n,{w:700,fill:azul})).join(''))
  }
  // Plano cartesiano con cuadrícula. rectas:[m,n], curvas:función, tramos:lista de puntos.
- function plano({x=[-5,5],y=[-5,5],u=30,rectas=[],curvas=[],tramos=[],puntos=[],poligonos=[],alt,ejes=['x','y'],rot=1,rotX,rotY,cuadros=true,max}){
-  const m=ejes[1].length>2?46:24,w=(x[1]-x[0])*u+m+34,h=(y[1]-y[0])*u+(rot&&ejes[0].length>2?68:54),X=v=>m+(v-x[0])*u,Y=v=>26+(y[1]-v)*u,s=[]
+ // abajo:true deja los números del eje horizontal bajo la cuadrícula cuando hay valores negativos.
+ function plano({x=[-5,5],y=[-5,5],u=30,rectas=[],curvas=[],tramos=[],puntos=[],poligonos=[],alt,ejes=['x','y'],rot=1,rotX,rotY,cuadros=true,abajo=false,max}){
+  const m=ejes[1].length>2?46:24,w=(x[1]-x[0])*u+m+34,h=(y[1]-y[0])*u+(rot&&ejes[0].length>2?68:54),X=v=>m+(v-x[0])*u,Y=v=>26+(y[1]-v)*u,pie=Y(abajo?y[0]:0),s=[]
   if(cuadros){
    for(let i=Math.ceil(x[0]);i<=x[1];i++)s.push(linea([X(i),Y(y[0])],[X(i),Y(y[1])],{color:'#dfe5f0',ancho:1}))
    for(let i=Math.ceil(y[0]);i<=y[1];i++)s.push(linea([X(x[0]),Y(i)],[X(x[1]),Y(i)],{color:'#dfe5f0',ancho:1}))
   }
   s.push(linea([X(x[0]),Y(0)],[X(x[1])+8,Y(0)],{ancho:1.8}),linea([X(0),Y(y[0])],[X(0),Y(y[1])-8],{ancho:1.8}))
   if(rot){
-   for(let i=Math.ceil(x[0]);i<=x[1];i++)if(i&&i%rot===0)s.push(texto(X(i),Y(0)+17,rotX?rotX(i):coma(i),{size:12,fill:gris,w:450}))
+   for(let i=Math.ceil(x[0]);i<=x[1];i++)if(i&&i%rot===0)s.push(texto(X(i),pie+17,rotX?rotX(i):coma(i),{size:12,fill:gris,w:450}))
    for(let i=Math.ceil(y[0]);i<=y[1];i++)if(i&&i%rot===0)s.push(texto(X(0)-7,Y(i)+4,rotY?rotY(i):coma(i),{size:12,fill:gris,w:450,anchor:'end'}))
   }
-  s.push(texto(X(x[1])+14,Y(0)+(ejes[0].length>2?rot?34:20:5),ejes[0],{anchor:ejes[0].length>2?'end':'start',size:14}),texto(ejes[1].length>2?4:X(0),12,ejes[1],{anchor:ejes[1].length>2?'start':'middle',size:14}))
+  s.push(texto(X(x[1])+14,pie+(ejes[0].length>2?rot?34:20:5),ejes[0],{anchor:ejes[0].length>2?'end':'start',size:14}),texto(ejes[1].length>2?4:X(0),12,ejes[1],{anchor:ejes[1].length>2?'start':'middle',size:14}))
   for(const p of poligonos)s.push(poligono(p.p.map(([a,b])=>[X(a),Y(b)]),{relleno:p.relleno||'#3157e722',color:p.color||azul}),...(p.v||[]).map(([a,b,t])=>texto(X(a),Y(b),t,{size:14,fill:p.color||azul,w:700})))
   for(const [a,b] of rectas){
    const ps=[[x[0],a*x[0]+b],[x[1],a*x[1]+b],...(a?[[(y[0]-b)/a,y[0]],[(y[1]-b)/a,y[1]]]:[])].filter(([p,q])=>p>=x[0]-1e-9&&p<=x[1]+1e-9&&q>=y[0]-1e-9&&q<=y[1]+1e-9).sort((p,q)=>p[0]-q[0])
@@ -96,6 +107,6 @@ const Dibujo=(()=>{
  const comic=(vinetas,alt)=>({alt,svg:`<div class="tira" role="img" aria-label="${esc(alt)}">${vinetas.map(v=>`<svg class="fig" viewBox="0 0 240 200" aria-hidden="true"><rect x="1" y="1" width="238" height="198" rx="6" fill="${v.fondo||'#fff'}"/>${v.atras||''}${(v.personas||[]).map(persona).join('')}${v.extra||''}${(v.globos||[]).map(globo).join('')}<rect x="1" y="1" width="238" height="198" rx="6" fill="none" stroke="${tinta}" stroke-width="2"/></svg>`).join('')}</div>`})
  // Imagen guardada en public/img. Se usa igual que un dibujo. Cada archivo se registra en public/img/creditos.json.
  const imagen=(archivo,alt,w,h,max=w)=>({alt,svg:`<img class="fig" src="/img/${esc(archivo)}" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async" style="max-width:min(100%,${max}px)">`})
- return {tinta,gris,azul,naranja,verde,texto,linea,poligono,punto,circulo,arco,lienzo,recta,plano,barras,comic,imagen,coma}
+ return {tinta,gris,azul,naranja,verde,texto,linea,poligono,punto,circulo,arco,rect,trazo,flecha,foco,pila,lienzo,recta,plano,barras,comic,imagen,coma}
 })()
 if(typeof module!=='undefined')module.exports={mate,llano,Dibujo}

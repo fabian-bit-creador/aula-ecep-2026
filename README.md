@@ -16,7 +16,7 @@ Preparación para la Evaluación de Conocimientos Específicos y Pedagógicos de
 
 - En **Áreas**, busca por nombre o nivel entre 91 temarios de 2026. Puedes leer los dominios, descargar el texto o consultar el PDF oficial. Hay cuadernillos relacionados para 89 áreas.
 - En **Pruebas anteriores**, pulsa **Responder** para ver el PDF original y marcar A, B, C o D. Al entregar, compara tus respuestas con la pauta y revisa las explicaciones disponibles. Si el visor falla, pulsa **Abrir PDF aparte**. En **Progreso** puedes reanudar una hoja.
-- En **Inicio**, elige Recursos Humanos, Logística, Contabilidad, Matemática Básica, Lenguaje Básica, Matemática Media o Física para hacer una práctica guiada. **Tablas y operaciones**, **Gráficos, tablas y figuras** en Matemática Básica o **Cómics, gráficos y tablas** en Lenguaje, reúne hasta diez ejercicios con datos o alternativas organizadas. En cada ejercicio puedes pedir una pista antes de contestar.
+- En **Inicio**, elige Recursos Humanos, Logística, Contabilidad, Matemática Básica, Lenguaje Básica, Ciencias Básica, Matemática Media o Física para hacer una práctica guiada. **Tablas y operaciones**, **Gráficos, tablas y figuras** en Matemática Básica, **Cómics, gráficos y tablas** en Lenguaje o **Experimentos, gráficos y esquemas** en Ciencias, reúne hasta diez ejercicios con datos o alternativas organizadas. En cada ejercicio puedes pedir una pista antes de contestar.
 - Para repasar importaciones, elige Recursos Humanos y busca `2022 · P25` en **Preguntas**. Compara en cada alternativa el valor afecto y el impuesto. La explicación muestra cómo se obtiene la base del IVA.
 
 ## Matemática de Educación Básica
@@ -41,11 +41,21 @@ Los resultados se comprobaron con un cálculo independiente. Antes de ofrecerla 
 
 La cantidad de preguntas por tema es una clasificación propia. Antes de ofrecerla a otros docentes, conviene que la revise una persona especialista en Lenguaje.
 
+## Ciencias Naturales de Educación Básica
+
+- **100 preguntas propias**, al menos dos por cada uno de los 43 indicadores del temario 2026. Incluyen gráficos, tablas de experimentos y esquemas de circuitos, fuerzas, placas y sistemas del cuerpo. Los datos de los experimentos son casos creados para estudiar.
+- **Pauta comentada de 2024.** Las 60 preguntas se leen en el cuadernillo oficial. La aplicación indica la página, corrige y explica cada clave con palabras propias. Diez se marcan como casos con reservas (P6, P12, P15, P22, P23, P24, P29, P41, P42 y P57).
+- **Guía práctica** con 14 temas, qué priorizar y cómo leer un experimento, un gráfico o una tabla.
+- **Taller** con 11 tipos de ejercicios de datos al azar: energía de una porción, ciclo, poblaciones, partículas, gases, peso, fuerza neta, circuitos, suelos y promedios.
+- **Prueba** oficial junto al PDF o simulacro propio de 60 preguntas en 2 h 30 min, con la misma cantidad por subdominio que en 2024.
+
+La cantidad de preguntas por tema es una clasificación propia. Antes de ofrecerla a otros docentes, conviene que la revise una persona especialista en Ciencias Naturales.
+
 ## Cobertura
 
 El archivo enlaza 602 cuadernillos de 2017 a 2024. Hay 588 con corrección automática y 14 para consulta manual. Las 33.423 respuestas de las pautas son posiciones corregibles. Una pregunta puede repetirse entre años.
 
-El banco guiado contiene 662 preguntas explicadas y 60 entradas que comentan la forma 2024 de Lenguaje. Recursos Humanos conserva 322 preguntas históricas y 38 de práctica. Matemática Básica tiene 60 oficiales de 2024 y 98 propias. Lenguaje Básica tiene 96 propias. Logística, Contabilidad, Matemática Media y Física tienen 12 adaptaciones cada una de las formas de 2020. Las explicaciones son material de estudio propio. Los criterios y las cifras de las pruebas históricas pueden diferir de los actuales.
+El banco guiado contiene 762 preguntas explicadas y 120 entradas que comentan las formas 2024 de Lenguaje y de Ciencias Naturales. Recursos Humanos conserva 322 preguntas históricas y 38 de práctica. Matemática Básica tiene 60 oficiales de 2024 y 98 propias. Lenguaje Básica tiene 96 propias y Ciencias Naturales Básica, 100. Logística, Contabilidad, Matemática Media y Física tienen 12 adaptaciones cada una de las formas de 2020. Las explicaciones son material de estudio propio. Los criterios y las cifras de las pruebas históricas pueden diferir de los actuales.
 
 Recursos Humanos tiene además simulacros de 60 preguntas y un [solucionario en PDF](public/Solucionario-ECEP-2026.pdf) del banco original. Su taller genera 12 tipos de ejercicios sobre remuneraciones, finiquitos, impuesto único, seguro de cesantía, honorarios, IVA e importaciones. La UF, la UTM, los topes y las comisiones son datos del ejercicio. Los intentos del taller se guardan solo en el navegador.
 

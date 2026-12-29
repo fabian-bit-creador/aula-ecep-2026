@@ -87,6 +87,8 @@
 .fig [fill="#aebbdc"]{fill:rgba(var(--rgb),.34)}
 @media(max-width:900px){
  .courses{display:grid;grid-template-columns:repeat(4,1fr)}
+ /* Si «Todas las áreas» queda sola en una fila, ocupa todo el ancho. */
+ .courses .catalogLink:nth-child(4n+1){grid-column:1/-1;flex-direction:row;min-height:44px;justify-content:center}
  .puertas{grid-template-columns:1fr 1fr}
  .portadaTexto{grid-template-columns:auto 1fr}
  .portadaTexto p{grid-column:1/-1;margin-top:10px}

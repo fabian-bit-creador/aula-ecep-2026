@@ -26,6 +26,13 @@ const subjects = {
    peso:[31,11,18],domains:['Lectura','Escritura y comunicación oral','Enseñanza-aprendizaje de Lenguaje y Comunicación'],icons:['book-open','pen-line','graduation-cap'],
    exam:{'1.1':19,'1.2':12,'2.1':5,'2.2':6,'3.1':10,'3.2':3,'3.3':5},datos:'Cómics, gráficos y tablas',observa:'Practica cómo leer imágenes, gráficos y tablas',
    consejo:'Lee la pregunta antes que el texto. Así sabes qué buscar: un género, un propósito, una figura o un error.'},
+  65: {name:'Ciencias Naturales',short:'Ciencias Básica',level:'Básica',icon:'leaf',
+   about:'Explicar cómo funcionan los seres vivos, la materia, la energía y la Tierra, diseñar experimentos y decidir cómo enseñarlo en Básica.',
+   temas:['Célula, sistemas del cuerpo, defensas, nutrición y sexualidad','Fotosíntesis, poblaciones y uso de especies','Átomo, gases y separación de mezclas','Peso, fuerzas, calor y circuitos','Suelos, océanos, placas y erosión','Variables, diseños experimentales y mejoras','Actividades, errores de estudiantes y evaluación'],
+   peso:[15,3,5,10,4,5,18],domains:['Seres vivos','Organismo y ambiente','Materia','Fuerza y energía','Tierra','Razonamiento científico','Enseñanza de las Ciencias Naturales'],icons:['users-round','leaf','atom','zap','layers','search','graduation-cap'],
+   exam:{'1.1':3,'1.2':6,'1.3':3,'1.4':3,'2.1':1,'2.2':2,'3.1':5,'4.1':3,'4.2':7,'5.1':4,'6.1':5,'7.1':9,'7.2':5,'7.3':4},datos:'Experimentos, gráficos y esquemas',observa:'Practica cómo leer experimentos, gráficos y esquemas',
+   workshop:'Peso, energía, gases y circuitos',
+   consejo:'Ante un experimento, anota qué se cambia, qué se mide y qué se mantiene igual. Con eso se responden muchas preguntas.'},
   12: {name:'Matemática',short:'Matemática Media',level:'Media',icon:'variable',
    about:'Funciones, ecuaciones, geometría, vectores y probabilidad, y cómo enseñarlos en Media.',
    temas:['Sistemas numéricos, potencias, raíces y logaritmos','Funciones, ecuaciones, inecuaciones y sistemas','Circunferencia, semejanza, cuerpos y vectores','Estadística y probabilidad','Estrategias, aprendizaje y evaluación'],
@@ -35,7 +42,7 @@ const subjects = {
    temas:['Origen y evolución del Universo y del sistema solar','Movimiento, fuerzas, cuerpos rígidos y fluidos','Cargas, corriente, luz y ondas','Estructura y procesos del núcleo','Habilidades de investigación científica','Estrategias, aprendizaje y evaluación'],
    domains:['Tierra y universo','Mecánica clásica','Electromagnetismo y óptica','Núcleo atómico','Razonamiento científico','Enseñanza de la Física']}
 }
-const priority=[89,88,26,66,63,12,20]
+const priority=[89,88,26,66,63,65,12,20]
 let area=89, all=[], dom=[]
 const courseOf=i=>bank[i]?.subject||89
 const shortName=code=>subjects[code].label||subjects[code].short||subjects[code].name

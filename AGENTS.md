@@ -11,7 +11,7 @@ Escribe en español de Chile, con coma decimal, punto de miles y el signo `$` an
 3. **Revisión**: errores de contenido, claves discutibles, alternativas que se descartan solas y frases difíciles de leer.
 4. **Apartados de guía** con tablas y ejemplos propios.
 
-El orden de asignaturas es Ciencias Naturales de Educación Básica, Educación Parvularia y Matemática de Educación Media. Matemática y Lenguaje de Educación Básica están completas y sirven de modelo.
+El orden de asignaturas es Educación Parvularia y Matemática de Educación Media. Matemática, Lenguaje y Ciencias Naturales de Educación Básica están completas y sirven de modelo.
 
 ## Derechos: qué se puede publicar
 
@@ -22,7 +22,7 @@ La aplicación se quiere vender, así que esta regla no tiene excepciones.
 - Para citar una obra literaria usa autores fallecidos hace más de 70 años, comprueba el texto en una edición confiable y anota autor y título. Si no puedes comprobarlo, escribe un texto propio.
 - No uses logos, escudos ni la apariencia del Mineduc, el CPEIP, la Agencia de Calidad o Docentemás. No imites personajes, marcas ni el estilo de un artista vivo.
 - No uses fotografías de personas reales ni de estudiantes.
-- El contenido oficial está en archivos separados (`matematica-oficial.js`, `bank.js`, `formatos.js`, `seleccion.js`). No lo mezcles con el propio. `lenguaje-2024.js` comenta la prueba sin reproducirla, y así debe seguir.
+- El contenido oficial está en archivos separados (`matematica-oficial.js`, `bank.js`, `formatos.js`, `seleccion.js`). No lo mezcles con el propio. `lenguaje-2024.js` y `ciencias-2024.js` comentan la prueba sin reproducirla, y así deben seguir.
 
 ## Imágenes
 
@@ -30,8 +30,8 @@ La aplicación se quiere vender, así que esta regla no tiene excepciones.
 
 | Necesitas | Usa |
 | --- | --- |
-| Gráficos, rectas, planos, figuras geométricas, cómics simples, esquemas con texto | `Dibujo`, en `public/dibujo.js`. Se ve nítido en cualquier tamaño y toma el color de la asignatura |
-| Diagramas con rótulos: célula, corazón, circuitos, capas de la Tierra | Un archivo SVG con texto real |
+| Gráficos, rectas, planos, figuras geométricas, cómics simples, circuitos y esquemas con flechas | `Dibujo`, en `public/dibujo.js`. Se ve nítido en cualquier tamaño y toma el color de la asignatura |
+| Diagramas con más detalle: célula, corazón, aparato digestivo, capas de la Tierra | Un archivo SVG con texto real |
 | Escenas ilustradas: un aula, un paisaje, un experimento | Una imagen WebP |
 
 Los generadores de imágenes suelen equivocarse con letras, números y detalles científicos. Genera la escena **sin texto** y agrega los rótulos en SVG o en la pregunta. Si un diagrama es la base de la respuesta, dibújalo en SVG.
@@ -52,6 +52,7 @@ Los generadores de imágenes suelen equivocarse con letras, números y detalles 
 | Contabilidad | 26 | `#00749b` | `#e6f4fa` |
 | Matemática Básica | 66 | `#7a3fd0` | `#f3edfd` |
 | Lenguaje Básica | 63 | `#63300f` | `#f8f0e9` |
+| Ciencias Básica | 65 | `#123c69` | `#eaf1f8` |
 | Matemática Media | 12 | `#b5307c` | `#fceef6` |
 | Física | 20 | `#5c6b10` | `#f3f6e2` |
 
@@ -77,7 +78,7 @@ Si la imagen viene de un banco libre, anota autor, enlace y licencia. Acepta dom
 
 ### Encargos listos
 
-Todos son de Ciencias Naturales de Educación Básica. Entrégalos en SVG con rótulos y también en una versión sin rótulos, para preguntar por las partes.
+Todos son para la guía de Ciencias Naturales de Educación Básica, `public/guia-ciencias.js`. La guía ya tiene esquemas simples de la membrana, las hormonas del ciclo, los circuitos y las placas. En esos temas la imagen debe aportar más detalle. Entrégalos en SVG con rótulos y también en una versión sin rótulos, para preguntar por las partes.
 
 1. Transporte a través de la membrana: difusión simple, difusión facilitada, ósmosis, transporte activo y vesículas.
 2. Corazón con cuatro cavidades, válvulas y sentido del flujo.
@@ -103,7 +104,7 @@ Antes de entregar, revisa la cantidad de dedos, las conexiones de los circuitos,
 
 ## Preguntas
 
-Escribe dos por indicador en `public/<asignatura>-basica.js`, con el formato de `public/lenguaje-basica.js`:
+Escribe dos por indicador en `public/<asignatura>-basica.js`, con el formato de `public/lenguaje-basica.js` o de `public/ciencias-basica.js`:
 
 ```js
 P('1.2-1','Título breve',
