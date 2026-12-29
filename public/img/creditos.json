@@ -1,1 +1,18 @@
-[]
+[
+  {
+    "archivo": "65/transporte-membrana.svg",
+    "autor": "Aula ECEP",
+    "herramienta": "ChatGPT, dibujo original en código SVG",
+    "licencia": "Propia",
+    "fecha": "2026-12-29",
+    "descripcion": "Cinco mecanismos de transporte a través de la membrana plasmática para el indicador 1.1-1 de Ciencias Naturales."
+  },
+  {
+    "archivo": "65/transporte-membrana-sin-rotulos.svg",
+    "autor": "Aula ECEP",
+    "herramienta": "ChatGPT, dibujo original en código SVG",
+    "licencia": "Propia",
+    "fecha": "2026-12-29",
+    "descripcion": "Esquemas A a E con partículas y flechas a ambos lados de una membrana para el indicador 1.1-1."
+  }
+]
